@@ -59,7 +59,7 @@ export default {
     const p = u.pathname;
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
 
-    if (p === '/api/health') return J({ ok: true, worker: 'spark-invite-preview', v: 3 });
+    if (p === '/api/health') return J({ ok: true, worker: 'spark-invite-preview', v: 4 });
 
     if (p === '/api/seed') {
       const S = [
