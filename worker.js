@@ -30,6 +30,21 @@ async function ipHash(req) {
   const ip = req.headers.get('cf-connecting-ip') || '0.0.0.0';
   return sha256hex(ip + '|spark');
 }
+const DEFAULT_PRICING = {
+  currency: 'ج.م',
+  hidePrices: false,
+  discountType: 'pct',
+  discountAll: 0,
+  base: 499,
+  addImage: 150,
+  addAudio: 300,
+  addVideo: 450,
+  driveStorage: 99,
+  disc: { base: 0, addImage: 0, addAudio: 0, addVideo: 0, driveStorage: 0 },
+  tiers: [499, 749, 899, 1499],
+  note: ''
+};
+
 async function adminFrom(req, env) {
   const h = req.headers.get('authorization') || '';
   const t = h.replace(/^Bearer\s+/i, '');
@@ -155,6 +170,7 @@ export default {
       const S2 = [
         "CREATE TABLE IF NOT EXISTS admins (id TEXT PRIMARY KEY, username TEXT UNIQUE, pass_hash TEXT, salt TEXT, iters INTEGER, created_at TEXT DEFAULT (datetime('now')));",
         "CREATE TABLE IF NOT EXISTS admin_sessions (id TEXT PRIMARY KEY, admin_id TEXT, token_hash TEXT UNIQUE, expires_at TEXT, ip_hash TEXT, created_at TEXT DEFAULT (datetime('now')));",
+        "CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT);",
         "CREATE TABLE IF NOT EXISTS login_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, ip_hash TEXT, ok INTEGER, at TEXT DEFAULT (datetime('now')));"
       ].join(' ');
       await env.DB.exec(S2);
@@ -165,6 +181,34 @@ export default {
       const t = p.slice(11);
       const g = await env.DB.prepare('SELECT name,status,seats,code FROM guests WHERE token=?').bind(t).first();
       return g ? J({ guest: g }) : J({ error: 'not_found' }, 404);
+    }
+
+    if (p === '/api/settings') {
+      try {
+        const row = await env.DB.prepare("SELECT v FROM settings WHERE k='pricing'").first();
+        const v = row && row.v ? JSON.parse(row.v) : DEFAULT_PRICING;
+        return J({ settings: Object.assign({}, DEFAULT_PRICING, v) });
+      } catch (e) { return J({ settings: DEFAULT_PRICING }); }
+    }
+
+    if (p === '/api/admin/settings' && req.method === 'POST') {
+      if (u.searchParams.get('key') !== 'sparkdash2027') return J({ error: 'unauthorized' }, 401);
+      let body = {};
+      try { body = await req.json(); } catch (e) { return J({ error: 'bad_json' }, 400); }
+      const merged = Object.assign({}, DEFAULT_PRICING, body || {});
+      merged.disc = Object.assign({}, DEFAULT_PRICING.disc, (body && body.disc) || {});
+      merged.base = Math.max(0, Number(merged.base) || 0);
+      merged.addImage = Math.max(0, Number(merged.addImage) || 0);
+      merged.addAudio = Math.max(0, Number(merged.addAudio) || 0);
+      merged.addVideo = Math.max(0, Number(merged.addVideo) || 0);
+      merged.driveStorage = Math.max(0, Number(merged.driveStorage) || 0);
+      merged.discountAll = Math.min(100, Math.max(0, Number(merged.discountAll) || 0));
+      merged.hidePrices = !!merged.hidePrices;
+      if (Array.isArray(merged.tiers)) merged.tiers = merged.tiers.slice(0,4).map(function(x){return Math.max(0,Number(x)||0)});
+      else merged.tiers = DEFAULT_PRICING.tiers;
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)").run();
+      await env.DB.prepare("INSERT OR REPLACE INTO settings (k,v) VALUES ('pricing',?)").bind(JSON.stringify(merged)).run();
+      return J({ ok: true, settings: merged });
     }
 
     if (p === '/api/dash') {
