@@ -64,6 +64,38 @@ a{color:inherit;text-decoration:none}
 .ft{text-align:center;padding:26px 20px 40px;font-size:10.5px;opacity:.6}
 .ft b{display:block;font-family:var(--fd);font-size:14px;opacity:.95;margin-bottom:5px}
 
+
+/* ===== body skins — كل تصميم بيقسّم أقسامه بطريقته، مش قالب واحد ===== */
+.inv.sk-letters .sec{padding:34px 26px}
+.inv.sk-letters .vrs{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.inv.sk-letters .map,.inv.sk-letters .cd div{background:transparent}
+.inv.sk-letters .gift{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.inv.sk-letters .mom img{border-radius:0}
+.inv.sk-stubs .sec{padding:22px 18px}
+.inv.sk-stubs .cd div,.inv.sk-stubs .vrs{border-radius:4px}
+.inv.sk-stubs .btn{border-radius:4px;letter-spacing:.08em}
+.inv.sk-stubs .gift{border-radius:3px}
+.inv.sk-chapters .sec{padding:30px 24px 30px 40px}
+.inv.sk-chapters .sec:before{content:"";position:absolute;right:13px;top:34px;bottom:34px;width:1px;background:var(--line)}
+.inv.sk-chapters h4{letter-spacing:.3em}
+.inv.sk-bands .sec{border-top:1px solid var(--line)}
+.inv.sk-bands .sec:nth-child(even){background:var(--sf)}
+.inv.sk-bands .vrs{border:0;border-radius:0;background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.inv.sk-frames .sec{padding:20px 17px}
+.inv.sk-frames h4:before{content:"";display:inline-block;width:14px;height:1px;background:var(--ac);vertical-align:middle;margin-left:8px}
+.inv.sk-frames .cd div{border-radius:7px}
+.inv.sk-minimal .sec{padding:26px 24px;border-top:1px solid var(--line)}
+.inv.sk-minimal .vrs,.inv.sk-minimal .map,.inv.sk-minimal .gift{background:transparent;border:0;border-radius:0}
+.inv.sk-minimal .cd div{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0}
+.inv.sk-minimal .cd div:first-child{border-left:0}
+.inv.sk-minimal .btn{border-radius:0;background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.inv.sk-minimal .mom img{border-radius:0}
+.inv.sk-mosaic .sec{padding:28px 20px}
+.inv.sk-mosaic .vrs{border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.inv.sk-mosaic .cd div{border-radius:2px}
+.inv.sk-mosaic .btn{border-radius:2px}
+.inv.sk-mosaic .map{border-radius:2px}
+
 /* ============ 1. frame — برواز مؤرّخ ============ */
 .cv{position:relative;overflow:hidden}
 .cv-frame{min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 26px 0;background:radial-gradient(120% 90% at 50% 8%,#1b1712 0%,#0c0a08 55%,#070605 100%)}
@@ -735,12 +767,12 @@ var DES = [
     tag:'دعوة فرح', note:'كتاب مخيط وبالونات وصفحة بتتقلب' },
 
   /* ===== دفعة كلاسيك — ١ ===== */
-  { id:'ivory', nm:'قصر عاجي', cat:'كلاسيك', price:279, lay:'palace', cov:'curtain', body:'cards',
+  { id:'ivory', nm:'قصر عاجي', cat:'كلاسيك', price:279, lay:'palace', cov:'curtain', body:'chapters',
     p:{bg:'#fbf6ec', ink:'#3b2b18', ac:'#a8863f', sf:'rgba(168,134,63,.08)', line:'rgba(120,95,50,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
     tag:'دعوة فرح', note:'صورة كاملة وش curtain ستان' },
 
-  { id:'nile', nm:'ليل النيل', cat:'كلاسيك', price:279, lay:'nile', cov:'fan', body:'cards',
+  { id:'nile', nm:'ليل النيل', cat:'كلاسيك', price:279, lay:'nile', cov:'fan', body:'bands',
     p:{bg:'#062a30', ink:'#eaf7f4', ac:'#c9a44c', sf:'rgba(201,164,76,.1)', line:'rgba(201,164,76,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
     tag:'دعوة فرح', note:'شريط صورة بموج نيل وكروت بتتفتح' },
@@ -750,12 +782,12 @@ var DES = [
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
     tag:'دعوة فرح', note:'نص الصفحة مقسوم وحرير بيتزحلق' },
 
-  { id:'lily', nm:'زنبق', cat:'كلاسيك', price:279, lay:'circle', cov:'bloom', body:'cards',
+  { id:'lily', nm:'زنبق', cat:'كلاسيك', price:279, lay:'circle', cov:'bloom', body:'frames',
     p:{bg:'#f8faf6', ink:'#22321f', ac:'#5d7a4e', sf:'rgba(93,122,78,.08)', line:'rgba(93,122,78,.22)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
     tag:'دعوة فرح', note:'دائرة صورة وفروع زنبق وورق بيتفتّح' },
 
-  { id:'marmar', nm:'مرمر', cat:'كلاسيك', price:279, lay:'marble', cov:'gates', body:'cards',
+  { id:'marmar', nm:'مرمر', cat:'كلاسيك', price:279, lay:'marble', cov:'gates', body:'minimal',
     p:{bg:'#f4f2ee', ink:'#1e1c19', ac:'#8b8377', sf:'rgba(139,131,119,.1)', line:'rgba(90,86,78,.26)'},
     fd:"'Reem Kufi',sans-serif", fb:"'IBM Plex Sans Arabic',sans-serif", img:'arch',
     tag:'دعوة فرح', note:'مرمر وأسود وأبيض وبوابتين حديد' },
@@ -766,32 +798,32 @@ var DES = [
     tag:'دعوة فرح', note:'أخضر زمردي وتاج ذهبي وشعاع بيتفتح' },
 
   /* ===== دفعة كلاسيك — ٢ ===== */
-  { id:'bahja', nm:'بهجة', cat:'كلاسيك', price:279, lay:'banner', cov:'ribbon', body:'cards',
+  { id:'bahja', nm:'بهجة', cat:'كلاسيك', price:279, lay:'banner', cov:'ribbon', body:'mosaic',
     p:{bg:'#fdf6ea', ink:'#3d2a17', ac:'#c2703f', sf:'rgba(194,112,63,.08)', line:'rgba(140,90,50,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
     tag:'دعوة فرح', note:'ورق كريمي وكونفيتي وشريط اسم' },
 
-  { id:'sadaf', nm:'صدف', cat:'كلاسيك', price:279, lay:'shell', cov:'mirror', body:'cards',
+  { id:'sadaf', nm:'صدف', cat:'كلاسيك', price:279, lay:'shell', cov:'mirror', body:'mosaic',
     p:{bg:'#eef4f6', ink:'#1d2f36', ac:'#9c7f4e', sf:'rgba(156,127,78,.1)', line:'rgba(70,100,110,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
     tag:'دعوة فرح', note:'صدف ولؤلؤ وقوس محاري' },
 
-  { id:'nujum', nm:'نجوم', cat:'كلاسيك', price:279, lay:'constellation', cov:'starwish', body:'cards',
+  { id:'nujum', nm:'نجوم', cat:'كلاسيك', price:279, lay:'constellation', cov:'starwish', body:'bands',
     p:{bg:'#0a1030', ink:'#eef1ff', ac:'#d9c07a', sf:'rgba(217,192,122,.1)', line:'rgba(217,192,122,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
     tag:'دعوة فرح', note:'كوكبة نجوم وخطوط بتوصل بينها' },
 
-  { id:'aqd', nm:'عقد', cat:'كلاسيك', price:279, lay:'necklace', cov:'beads', body:'cards',
+  { id:'aqd', nm:'عقد', cat:'كلاسيك', price:279, lay:'necklace', cov:'beads', body:'letters',
     p:{bg:'#2a1420', ink:'#f7e9ee', ac:'#d8b0a0', sf:'rgba(216,176,160,.1)', line:'rgba(216,176,160,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
     tag:'دعوة فرح', note:'خلفية نبيتي وصورة بيضاوية وخرز لؤلؤي' },
   /* ===== دفعة كلاسيك — ٣ ===== */
-  { id:'mihrab', nm:'محراب', cat:'كلاسيك', price:279, lay:'niche', cov:'niche', body:'cards',
+  { id:'mihrab', nm:'محراب', cat:'كلاسيك', price:279, lay:'niche', cov:'niche', body:'bands',
     p:{bg:'#0d2b2b', ink:'#f6efdd', ac:'#c8a75e', sf:'rgba(200,167,94,.1)', line:'rgba(200,167,94,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
     tag:'دعوة فرح', note:'محراب أخضر غامق وعمودين ذهب' },
 
-  { id:'khatm', nm:'خاتم', cat:'كلاسيك', price:279, lay:'medallion', cov:'star8', body:'cards',
+  { id:'khatm', nm:'خاتم', cat:'كلاسيك', price:279, lay:'medallion', cov:'star8', body:'frames',
     p:{bg:'#f2e9d6', ink:'#2a2118', ac:'#a8763a', sf:'rgba(168,118,58,.1)', line:'rgba(120,85,40,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
     tag:'دعوة فرح', note:'نجمة ثمانية بتلف ورا الصورة' },
@@ -801,22 +833,22 @@ var DES = [
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
     tag:'دعوة فرح', note:'عمودين على الجناب وصورة شريط فوق' },
 
-  { id:'mawj', nm:'موج', cat:'كلاسيك', price:279, lay:'wave', cov:'wave', body:'cards',
+  { id:'mawj', nm:'موج', cat:'كلاسيك', price:279, lay:'wave', cov:'wave', body:'minimal',
     p:{bg:'#eaf2f4', ink:'#123039', ac:'#2e7f8f', sf:'rgba(46,127,143,.09)', line:'rgba(46,127,143,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
     tag:'دعوة فرح', note:'صورة بحرف موجة وموج تحت' },
 
-  { id:'qamar', nm:'قمر', cat:'كلاسيك', price:279, lay:'moon', cov:'crescent', body:'cards',
+  { id:'qamar', nm:'قمر', cat:'كلاسيك', price:279, lay:'moon', cov:'crescent', body:'bands',
     p:{bg:'#0b1226', ink:'#f6f0e0', ac:'#e2c98a', sf:'rgba(226,201,138,.1)', line:'rgba(226,201,138,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
     tag:'دعوة فرح', note:'هلال كبير والصورة جواه' },
 
-  { id:'zahra', nm:'زهرة', cat:'كلاسيك', price:279, lay:'petal', cov:'spin', body:'cards',
+  { id:'zahra', nm:'زهرة', cat:'كلاسيك', price:279, lay:'petal', cov:'spin', body:'frames',
     p:{bg:'#fdeeea', ink:'#3a2028', ac:'#c4727f', sf:'rgba(196,114,127,.09)', line:'rgba(196,114,127,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
     tag:'دعوة فرح', note:'بتلات بتلف حوالين الدايرة' },
 
-  { id:'nada', nm:'ندى', cat:'كلاسيك', price:279, lay:'droplet', cov:'rain', body:'cards',
+  { id:'nada', nm:'ندى', cat:'كلاسيك', price:279, lay:'droplet', cov:'rain', body:'minimal',
     p:{bg:'#e9f3ee', ink:'#17332a', ac:'#6d9e86', sf:'rgba(109,158,134,.1)', line:'rgba(109,158,134,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
     tag:'دعوة فرح', note:'زجاج مخضر وقطرات ندى بتقع' },
