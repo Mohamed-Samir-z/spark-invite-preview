@@ -423,6 +423,14 @@ document.getElementById('note').oninput = function(){ S.note = this.value; save(
       });
       if (s.currency) P.currency = s.currency;
       if (s.tiers) P.tiers = s.tiers;
+      if (s.featuresOff && s.featuresOff.length){
+        s.featuresOff.forEach(function(k){ S.feats[k] = false; });
+      }
+      if (s.effects && s.effects.length){
+        FX = s.effects.map(function(f){ return { k:f.k, em:f.em, nm:f.nm, on:f.on !== false }; });
+        S.effects = {}; FX.forEach(function(f){ S.effects[f.k] = f.on; });
+        renderFx();
+      }
       renderFeats(); paintPrice();
     })
     .catch(function(){});
