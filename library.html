@@ -740,7 +740,7 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 43. projector — بروجيكتور ============ */
 .cv-prj{min-height:672px;padding:0 20px 34px;background:#0a0908;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-end;justify-content:center}
-.cv-prj .beam{position:absolute;top:26px;left:-80px;width:480px;height:330px;background:radial-gradient(circle at 0% 50%,rgba(255,242,205,.62),rgba(255,242,205,.2) 40%,rgba(255,242,205,0) 76%);filter:blur(11px);animation:flick 3.8s ease-in-out infinite}
+.cv-prj .beam{position:absolute;top:50%;left:-14px;width:436px;height:330px;margin-top:-165px;background:radial-gradient(ellipse 100% 44% at 0% 50%,rgba(255,242,205,.66),rgba(255,242,205,.26) 44%,rgba(255,242,205,0) 80%);filter:blur(7px);animation:flick 3.8s ease-in-out infinite}
 .cv-prj:before{content:'';position:absolute;left:10px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff3cf;box-shadow:0 0 26px 12px rgba(255,236,180,.65);animation:flick 3.8s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:.9}50%{opacity:.55}}
 .cv-prj .dust{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,240,210,.8);animation:mote 9s linear infinite}
@@ -801,7 +801,7 @@ a{color:inherit;text-decoration:none}
 @keyframes clap{0%,70%{transform:rotate(0)}79%{transform:rotate(-20deg)}88%,100%{transform:rotate(0)}}
 .cv-clp .body{background:#141418;border:1px solid rgba(216,178,100,.35);padding:10px}
 .cv-clp .body img{display:block;width:100%;height:268px;object-fit:cover}
-.cv-clp .meta{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:#9a9184;padding:9px 2px 0}
+.cv-clp .meta{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:#9a9184;padding:9px 2px 0;direction:ltr;unicode-bidi:isolate}
 .cv-clp .cap{position:relative;z-index:3;margin-top:24px}
 .cv-clp .ey{color:#d8b264;letter-spacing:.3em}
 .cv-clp .nm{color:#f6efdd}
@@ -1679,7 +1679,7 @@ function renderCover(d){
         '<div class="foot">دعوة فرح · ٢٠٢٧</div></div>';
     }
     case 'filmstrip': return '<div class="cv cv-fst"><div class="strip"></div>' +
-      '<div class="frm"><img src="' + img + '" alt=""><span>١٨ / ٢٤</span></div>' +
+      '<div class="frm"><img src="' + img + '" alt=""><span dir="ltr">&#x200E;١٨ / ٢٤&#x200E;</span></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'spotlight': return '<div class="cv cv-spt"><div class="beam"></div>' +
       '<div class="port"><img src="' + img + '" alt=""></div>' +
