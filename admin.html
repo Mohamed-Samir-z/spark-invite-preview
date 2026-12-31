@@ -185,7 +185,7 @@ function viewHome(){
     '</div>' +
     '<div class="kpi">' +
       '<div><b>' + DESIGNS.length + '</b><span>تصميم في المكتبة</span></div>' +
-      '<div><b>' + off + '</b><span>تصميم متوقف</span></div>' +
+      '<div><b>' + off + '</b><span>تصميم مقفول (مش ظاهر للعميل)</span></div>' +
       '<div><b>' + (S.currency || 'ج.م') + '</b><span>العملة</span></div>' +
     '</div>' +
     '<div class="hint">البريميوم لازم يبقى أرخص من مجموع أجزائه: مميز + فيديو = ' + (t[1] + (S.addVideo || 0)) + ' ' + (S.currency || 'ج.م') + '، والبريميوم ' + t[2] + '.</div>';
@@ -195,9 +195,9 @@ function viewPricing(){
   return '<h2>الأسعار والباقات</h2><div class="hint">كل سعر هنا هو المصدر الوحيد. أي صفحة في الموقع بتقرأ من D1.</div>' +
     '<div class="grid">' +
       fld('base','سعر التصميم الأساسي', S.base) +
-      fld('addImage','إضافة ألبوم صور', S.addImage) +
-      fld('addAudio','إضافة رسالة صوتية', S.addAudio) +
-      fld('addVideo','إضافة فيديو', S.addVideo) +
+      fld('addImage','ألبوم اللحظات (٥٠ صورة)', S.addImage) +
+      fld('addAudio','رسالة صوتية', S.addAudio) +
+      fld('addVideo','فيديو قصير', S.addVideo) +
       fld('driveStorage','تخزين على درايف', S.driveStorage) +
       fld('discountAll','خصم عام %', S.discountAll) +
       fld('tier0','باقة أساسية', (S.tiers||[])[0]) +
