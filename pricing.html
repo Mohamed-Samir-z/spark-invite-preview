@@ -211,5 +211,26 @@
   calc();
 })();
 </script>
+<script>
+(function(){
+  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  fetch(API+'/api/settings').then(function(r){return r.json()}).then(function(d){
+    var S=d.settings||{};
+    var cur=S.currency||'ج.م';
+    document.querySelectorAll('.price span').forEach(function(sp){ sp.textContent=cur });
+    var nums=document.querySelectorAll('.price .num');
+    (S.tiers||[]).forEach(function(v,i){ if(nums[i]){ var old=Number(nums[i].textContent)||v;
+      var net=Math.round(v*(1-(Number(S.discountAll)||0)/100));
+      if(S.discountType==='amount') net=Math.max(0,Math.round(v-(Number(S.discountAll)||0)));
+      if(net<v){ nums[i].innerHTML='<span style="text-decoration:line-through;color:var(--mu);font-size:13px;font-weight:400;margin-inline-end:6px">'+v+'</span>'+net; }
+      else { nums[i].textContent=v; }
+    }});
+    if(S.hidePrices){
+      document.querySelectorAll('.price').forEach(function(el){ el.innerHTML='<b class="num">كلّمنا</b> <span>على واتساب</span>' });
+      document.querySelectorAll('a[href*="start"],button').forEach(function(b){ if(/ابدأ|اطلب|اشتري/.test(b.textContent)) { b.textContent='كلّمنا على واتساب'; b.setAttribute('href','https://wa.me/201007569287?text='+encodeURIComponent('عايز أعرف سعر دعوة فرح')); } });
+    }
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
