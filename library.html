@@ -2347,6 +2347,11 @@ function rsvp(d){
   var ink = cs ? (cs.getPropertyValue('--ink') || '').trim() || '#20180f' : '#20180f';
   var btn = document.getElementById('rsvpBtn');
   var name = (d && d.cat === 'عيد ميلاد') ? DATA.g : (DATA.g + (DATA.b ? ' و' + DATA.b : ''));
+  if (window.confetti){
+    var burst = {particleCount: 120, spread: 78, startVelocity: 42, origin: { y: .62 }, colors: [ac, '#ffffff', ink], disableForReducedMotion: true};
+    window.confetti(burst);
+    setTimeout(function(){ window.confetti({particleCount: 70, spread: 110, startVelocity: 30, origin: { y: .55 }, colors: [ac, '#ffffff'], disableForReducedMotion: true}); }, 260);
+  }
   if (!window.Swal){
     if (btn){ btn.textContent = 'تم تأكيد حضورك'; btn.style.opacity = '.75'; }
     return;
@@ -2552,6 +2557,7 @@ document.addEventListener('click', function(e){
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" onload="if(window.lucide){try{lucide.createIcons();document.documentElement.classList.add('has-icons');}catch(e){}}"></script>
 </body>
 </html>
