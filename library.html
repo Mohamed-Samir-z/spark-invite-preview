@@ -43,6 +43,7 @@ a{color:inherit;text-decoration:none}
 .inv .vrs{border:1px solid var(--line);background:var(--sf);border-radius:13px;padding:17px 15px 15px;text-align:center}
 .inv .vrs p{opacity:1}
 .nm{font-family:var(--fd);font-size:41px;line-height:1.4}
+.agep{display:inline-block;margin-top:12px;padding:5px 15px;border-radius:999px;font-size:10.5px;letter-spacing:.18em;border:1px solid var(--line);background:var(--sf);color:var(--ac)}
 .nm i{font-style:normal;color:var(--ac);font-size:26px;padding:0 4px;vertical-align:middle}
 .ey{font-size:9.5px;letter-spacing:.28em;opacity:.72;margin-bottom:9px}
 .dt{font-size:12px;opacity:.82;margin-top:9px;line-height:1.9}
@@ -970,6 +971,63 @@ a{color:inherit;text-decoration:none}
 .cv-cft .dt{color:#a85c38}
 .cv-cft .vnu{font-size:10.5px;color:#bb7a55;margin-top:9px}
 
+
+/* ============ 58. bunting — زينة ============ */
+.cv-bnt{min-height:672px;padding:0 22px 40px;background:linear-gradient(180deg,#fffaf0,#fdf0dc 62%,#f7e2c6);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-bnt .string{position:absolute;left:-10%;right:-10%;height:2px;background:rgba(150,110,70,.4);border-radius:2px}
+.cv-bnt .sw1{top:26px;transform:rotate(-2deg)}
+.cv-bnt .sw2{top:96px;transform:rotate(1.6deg)}
+.cv-bnt .flags{position:absolute;left:0;right:0;top:0;height:150px;overflow:hidden}
+.cv-bnt .flags i{position:absolute;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #e2683f;transform-origin:50% 0;animation:flagSw 4.5s ease-in-out infinite}
+@keyframes flagSw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.cv-bnt .ph{position:relative;z-index:2;width:238px;padding:12px 12px 40px;background:#fff;box-shadow:0 20px 44px rgba(150,100,60,.24);transform:rotate(-2.4deg);margin-top:44px}
+.cv-bnt .ph img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 28%}
+.cv-bnt .ph .tape{position:absolute;left:50%;top:-13px;width:86px;height:26px;margin-left:-43px;background:rgba(226,104,63,.28);border-left:1px dashed rgba(255,255,255,.6);border-right:1px dashed rgba(255,255,255,.6);transform:rotate(1.5deg)}
+.cv-bnt .cap{position:relative;z-index:3;margin-top:26px}
+.cv-bnt .ey{color:#c05a33;letter-spacing:.3em}
+.cv-bnt .nm{color:#8f3a1e}
+.cv-bnt .dt{color:#a85c38}
+.cv-bnt .vnu{font-size:10.5px;color:#bb7a55;margin-top:9px}
+
+/* ============ 59. number — رقم العمر ============ */
+.cv-num{min-height:672px;padding:34px 22px 40px;background:radial-gradient(80% 60% at 50% 26%,#fff2f8,#ffe0ee 56%,#f8c9dd);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-num .big{position:relative;z-index:2;font-family:'Aref Ruqaa',serif;font-size:168px;line-height:1;color:transparent;background:linear-gradient(165deg,#ff9ec4,#e2683f 55%,#c94f7c);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 16px 26px rgba(201,79,124,.28));animation:numPop 6.4s ease-in-out infinite}
+@keyframes numPop{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.045) rotate(1deg)}}
+.cv-num .halo{position:absolute;left:50%;top:26%;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),transparent 66%);filter:blur(10px);animation:auraB 7s ease-in-out infinite}
+.cv-num .cap{position:relative;z-index:3;margin-top:12px}
+.cv-num .ey{color:#c94f7c;letter-spacing:.3em}
+.cv-num .nm{color:#8f2f56}
+.cv-num .dt{color:#a84a6c}
+.cv-num .vnu{font-size:10.5px;color:#bd6a8b;margin-top:9px}
+
+/* ============ 60. polaroid — بولارويد ============ */
+.cv-plr{min-height:672px;padding:34px 22px 40px;background:linear-gradient(160deg,#f3efe7,#e7dfd1 60%,#ddd2c0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-plr .stack{position:relative;z-index:2;width:236px;height:290px;margin-bottom:8px}
+.cv-plr .card{position:absolute;inset:0;background:#fff;padding:11px 11px 34px;box-shadow:0 16px 36px rgba(90,70,50,.26)}
+.cv-plr .card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cv-plr .card:nth-child(1){transform:rotate(-8deg) translate(-14px,6px)}
+.cv-plr .card:nth-child(2){transform:rotate(5deg) translate(12px,-4px)}
+.cv-plr .card:nth-child(3){transform:rotate(-1.5deg);animation:plrSway 7s ease-in-out infinite}
+@keyframes plrSway{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-7px)}}
+.cv-plr .cap{position:relative;z-index:3;margin-top:22px}
+.cv-plr .ey{color:#8a7256;letter-spacing:.3em}
+.cv-plr .nm{color:#3f3427}
+.cv-plr .dt{color:#5c4d3c}
+.cv-plr .vnu{font-size:10.5px;color:#7c6b57;margin-top:9px}
+
+/* ============ 61. sparkler — شمعة نجوم ============ */
+.cv-spk2{min-height:672px;padding:34px 22px 40px;background:radial-gradient(75% 55% at 50% 34%,#1c1a2e,#0d0c18 62%,#050409);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-spk2 .stick{position:relative;z-index:2;width:4px;height:150px;background:linear-gradient(180deg,#9a9aa8,#4a4a56);border-radius:2px;margin-bottom:12px}
+.cv-spk2 .stick:before{content:'';position:absolute;left:50%;top:-8px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle,#fffbe8,#ffd166 52%,rgba(255,180,60,.1));box-shadow:0 0 26px rgba(255,214,120,.9);animation:spkGlow 1.4s ease-in-out infinite}
+@keyframes spkGlow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.25);opacity:1}}
+.cv-spk2 .bits i{position:absolute;left:50%;top:34%;width:3px;height:3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px rgba(255,220,130,.9);animation:spkBurst 2.6s linear infinite}
+@keyframes spkBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.cv-spk2 .cap{position:relative;z-index:3;margin-top:16px}
+.cv-spk2 .ey{color:#b9a2e8;letter-spacing:.3em}
+.cv-spk2 .nm{color:#fbf7ff}
+.cv-spk2 .dt{color:#cfc6e2}
+.cv-spk2 .vnu{font-size:10.5px;color:#9a92b0;margin-top:9px}
+
 /* ============ opener v2 — card + design-specific reveal ============ */
 .op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
 .op .art{position:absolute;inset:0;background-size:cover;background-position:50% 38%;filter:blur(6px) brightness(.5);transform:scale(1.06)}
@@ -1504,6 +1562,26 @@ var DES = [
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
     tag:'دعوة فرح', note:'كريدت بيجري تحت الصورة' },
 
+  { id:'bunting', nm:'زينة', cat:'عيد ميلاد', price:279, lay:'bunting', cov:'ribbon', body:'cards',
+    p:{bg:'#fffaf0', ink:'#8f3a1e', ac:'#e2683f', sf:'rgba(226,104,63,.1)', line:'rgba(226,104,63,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
+    tag:'عيد ميلاد', note:'سلاسل زينة وفلاجز بتتحرك' },
+
+  { id:'number', nm:'رقم العمر', cat:'عيد ميلاد', price:279, lay:'number', cov:'star8', body:'minimal',
+    p:{bg:'#fff2f8', ink:'#8f2f56', ac:'#c94f7c', sf:'rgba(201,79,124,.1)', line:'rgba(201,79,124,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hero',
+    tag:'عيد ميلاد', note:'رقم العمر بخط كبير ودهبي وردي' },
+
+  { id:'polaroid', nm:'بولارويد', cat:'عيد ميلاد', price:279, lay:'polaroid', cov:'panel', body:'cards',
+    p:{bg:'#f3efe7', ink:'#3f3427', ac:'#8a7256', sf:'rgba(138,114,86,.1)', line:'rgba(138,114,86,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
+    tag:'عيد ميلاد', note:'كوّم بولارويد مايل بيتمايل' },
+
+  { id:'sparkler', nm:'شمعة نجوم', cat:'عيد ميلاد', price:449, lay:'sparkler', cov:'sparks', body:'letters',
+    p:{bg:'#0d0c18', ink:'#fbf7ff', ac:'#b9a2e8', sf:'rgba(185,162,232,.1)', line:'rgba(185,162,232,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'عيد ميلاد', note:'شمعة نجوم بتنطّط شرار' },
+
   { id:'cake', nm:'تورتة', cat:'عيد ميلاد', price:449, lay:'cake', cov:'bloom', body:'cards',
     p:{bg:'#fff4f7', ink:'#7d2b4b', ac:'#e2683f', sf:'rgba(226,104,63,.1)', line:'rgba(226,104,63,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
@@ -1530,6 +1608,24 @@ var DES = [
     tag:'دعوة فرح', note:'دخان بيتحرك حوالين الصورة' }
 
 ];
+
+
+var BDAY = {
+  g: 'توتو', b: '', age: '١٩ سنة حلوة',
+  date: '2027-06-12T19:00:00',
+  arDate: '١٢ يونيو ٢٠٢٧', day: 'الجمعة', time: '٧ مساءً',
+  venue: 'كافيه سيلان — مدينة نصر، القاهرة',
+  mapUrl: 'https://maps.google.com/?q=Silane+Cafe+Nasr+City+Cairo',
+  verse: null, verseRef: null,
+  prog: [['٧:٠٠ م','استقبال الأصحاب'],['٨:٠٠ م','تورتة وشمع'],['٩:٣٠ م','عشاء وسناكس'],['١١:٠٠ م','صور وكاريوكي']],
+  thanks: [['أحمد سامي','كل سنة وأنت طيب يا توتو'],['سارة فؤاد','عقبال ١٠٠ سنة'],['خالد','أحلى ليلة في السنة']]
+};
+function isBday(d){ return d && d.cat === 'عيد ميلاد'; }
+function withBday(d, fn){
+  if (!isBday(d)) return fn();
+  var sv = DATA; DATA = BDAY;
+  try { return fn(); } finally { DATA = sv; }
+}
 
 var DATA = {
   g: 'محمد', b: 'نور',
@@ -1585,9 +1681,14 @@ function lotusSVG(){
 }
 
 function renderCover(d){
+  if (isBday(d)) return withBday(d, function(){ return renderCoverCore(d); });
+  return renderCoverCore(d);
+}
+function renderCoverCore(d){
   var p = d.p, img = IMG[d.img] || IMG.couple;
-  var nm = '<div class="nm">' + DATA.g + '<i>و</i>' + DATA.b + '</div>';
-  var dt = '<div class="dt">' + DATA.day + ' — ' + DATA.arDate + '<br>' + DATA.time + '</div>';
+  var nm = '<div class="nm">' + DATA.g + (DATA.b ? '<i>و</i>' + DATA.b : '') + '</div>';
+  var dt = (DATA.age ? '<div class="agep">' + DATA.age + '</div>' : '') +
+    '<div class="dt">' + DATA.day + ' — ' + DATA.arDate + '<br>' + DATA.time + '</div>';
   switch(d.lay){
     case 'frame': return '<div class="cv cv-frame">' +
       '<div class="brz"><img src="' + img + '" alt=""></div>' +
@@ -1837,6 +1938,35 @@ function renderCover(d){
         '<div class="roll"><div class="in">' + rl + rl + '</div></div>' +
         '<div class="vnu" style="position:relative;z-index:3;font-size:10.5px;color:#9a9a9a;margin-top:8px">' + DATA.venue + '</div></div>';
     }
+    case 'bunting': {
+      var fl = '', fcols = ['#e2683f','#f2b48f','#8fd0c0','#c9a0dc','#f7c948','#e2683f','#8fd0c0'];
+      for (var fi = 0; fi < 7; fi++){
+        fl += '<i style="left:' + (fi * 14 + 3) + '%;border-top-color:' + fcols[fi] + ';animation-delay:-' + (fi * 0.28).toFixed(2) + 's"></i>';
+      }
+      for (var fj = 0; fj < 6; fj++){
+        fl += '<i style="left:' + (fj * 16 + 6) + '%;top:70px;border-top-color:' + fcols[(fj + 3) % 7] + ';animation-delay:-' + (fj * 0.35).toFixed(2) + 's"></i>';
+      }
+      return '<div class="cv cv-bnt"><div class="string sw1"></div><div class="string sw2"></div><div class="flags">' + fl + '</div>' +
+        '<div class="ph"><div class="tape"></div><img src="' + img + '" alt=""></div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    }
+    case 'number': return '<div class="cv cv-num"><div class="halo"></div><div class="big">١٩</div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'polaroid': return '<div class="cv cv-plr"><div class="stack">' +
+      '<div class="card"><img src="' + img + '" alt=""></div>' +
+      '<div class="card"><img src="' + img + '" alt=""></div>' +
+      '<div class="card"><img src="' + img + '" alt=""></div></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'sparkler': {
+      var sp = '';
+      for (var si3 = 0; si3 < 26; si3++){
+        var ang = si3 * 13.8, rad = 60 + (si3 % 5) * 26;
+        var dx = (Math.cos(ang * Math.PI / 180) * rad).toFixed(0), dy = (Math.sin(ang * Math.PI / 180) * rad).toFixed(0);
+        sp += '<i style="--dx:' + dx + 'px;--dy:' + dy + 'px;animation-delay:-' + (si3 * 0.1).toFixed(2) + 's"></i>';
+      }
+      return '<div class="cv cv-spk2"><div class="bits">' + sp + '</div><div class="stick"></div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    }
     case 'cake': {
       var cf = '', ccols = ['#f19bb4','#f7c948','#8fd0c0','#c9a0dc','#f2a65a'];
       for (var ci = 0; ci < 16; ci++){
@@ -1887,9 +2017,9 @@ function renderBody(d){
   var mom = ['couple','hall','hands','table'].map(function(k){ return '<img src="' + IMG[k] + '" alt="">'; }).join('');
   var thanks = DATA.thanks.map(function(t){ return '<div class="gift" style="display:block"><b>' + t[0] + '</b><span style="opacity:.8">' + t[1] + '</span></div>'; }).join('');
   return '' +
-    '<div class="sec" data-sec="verse"><h4>الآية</h4><div class="vrs">' +
+    (DATA.verse ? '<div class="sec" data-sec="verse"><h4>الآية</h4><div class="vrs">' +
       '<p style="font-family:\'Aref Ruqaa\',serif;font-size:15px;line-height:2.35;color:var(--vink);opacity:1">' + DATA.verse + '</p>' +
-      '<p style="font-size:10.5px;color:var(--vink);opacity:.8;margin-top:9px;letter-spacing:.06em">' + DATA.verseRef + '</p></div></div>' +
+      '<p style="font-size:10.5px;color:var(--vink);opacity:.8;margin-top:9px;letter-spacing:.06em">' + DATA.verseRef + '</p></div></div>' : '') +
     '<div class="sec" data-sec="count"><h4>الوقت الباقي</h4><div class="cd" id="cd"><div><b>—</b><span>يوم</span></div><div><b>—</b><span>ساعة</span></div><div><b>—</b><span>دقيقة</span></div><div><b>—</b><span>ثانية</span></div></div></div>' +
     '<div class="sec" data-sec="album"><h4>لحظات مميزة</h4><div class="mom">' + mom + '</div></div>' +
     '<div class="sec" data-sec="program"><h4>برنامج اليوم</h4>' + rows + '</div>' +
@@ -1898,7 +2028,7 @@ function renderBody(d){
     '<div class="sec" data-sec="rsvp"><h4>تأكيد الحضور</h4><p>يسعدنا نعرف لو هتيجي، اضغط تحت وأكد معانا.</p><button class="btn">أكد حضورك</button></div>' +
     '<div class="sec" data-sec="wish"><h4>المباركات</h4>' + thanks +
       '<button class="lheart" id="lh" aria-label="إعجاب"><span class="hf"></span><span class="hi">♡</span><span class="cnt">١٢</span></button></div>' +
-    '<div class="ft"><b>' + DATA.g + ' و' + DATA.b + '</b>' + DATA.arDate + '</div>';
+    '<div class="ft"><b>' + DATA.g + (DATA.b ? ' و' + DATA.b : '') + '</b>' + DATA.arDate + '</div>';
 }
 
 function applyFeatOff(html){
@@ -1913,6 +2043,10 @@ function applyFeatOff(html){
 }
 
 function renderInvite(d){
+  if (isBday(d)) return withBday(d, function(){ return renderInviteCore(d); });
+  return renderInviteCore(d);
+}
+function renderInviteCore(d){
   var p = d.p;
   var vink = safeInk(p.ink, p.bg);
   var st = '--bg:' + p.bg + ';--ink:' + p.ink + ';--vink:' + vink + ';--ac:' + p.ac + ';--sf:' + p.sf + ';--line:' + p.line + ';--fd:' + d.fd + ';--fb:' + d.fb;
@@ -1921,6 +2055,10 @@ function renderInvite(d){
 
 /* ===== opener ===== */
 function renderOpener(d){
+  if (isBday(d)) return withBday(d, function(){ return renderOpenerCore(d); });
+  return renderOpenerCore(d);
+}
+function renderOpenerCore(d){
   var img = IMG[d.img] || IMG.couple, p = d.p, inner = '';
   var envcls = d.cov === 'envelope' ? ' envcard' : '';
   var card = '<div class="ocard' + envcls + '" style="background:' + p.bg + ';color:' + p.ink + ';--ac:' + p.ac + ';--fd:' + d.fd + '">' +
