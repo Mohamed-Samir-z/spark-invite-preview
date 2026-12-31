@@ -490,6 +490,47 @@ a{color:inherit;text-decoration:none}
 .cv-crest .vnu{font-size:10.5px;color:#c9bda3;margin-top:10px;letter-spacing:.1em}
 .cv-crest .ey{color:#c9a45c}
 
+
+/* ============ 29. khayamiya — خيامية ============ */
+.cv-khay{min-height:650px;padding:26px 20px;background:#7a1f1a;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cv-khay:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,rgba(240,220,180,.12) 0 2px,transparent 2px 22px),
+ repeating-linear-gradient(0deg,rgba(240,220,180,.12) 0 2px,transparent 2px 22px);opacity:.5}
+.cv-khay .band{position:absolute;left:0;right:0;height:54px;background:#3d0f0c;
+ background-image:repeating-linear-gradient(45deg,rgba(240,220,180,.35) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,rgba(240,220,180,.35) 0 6px,transparent 6px 12px)}
+.cv-khay .band.t{top:0}.cv-khay .band.b{bottom:0}
+.cv-khay .band:after{content:"";position:absolute;left:0;right:0;height:3px;background:#d9b46a}
+.cv-khay .band.t:after{bottom:0}.cv-khay .band.b:after{top:0}
+.cv-khay .plaque{position:relative;z-index:3;background:#f3e7cd;padding:16px 16px 20px;border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 6px #7a1f1a,0 0 0 7px rgba(217,180,106,.6);text-align:center;max-width:296px}
+.cv-khay .ph{width:100%;height:196px;overflow:hidden;border:3px solid #7a1f1a}
+.cv-khay .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.92)}
+.cv-khay .cap{position:relative;z-index:3;margin-top:14px}
+.cv-khay .nm{color:#3d0f0c;font-size:36px}
+.cv-khay .rule2{width:70px;height:2px;background:#7a1f1a;margin:10px auto;opacity:.65}
+.cv-khay .vnu{font-size:10.5px;color:#5d3630;margin-top:8px}
+.cv-khay .ey{color:#8c3a2e}
+.cv-khay .dt{color:#4a2620}
+
+/* ============ 30. papyrus — فرعوني ============ */
+.cv-pap{min-height:650px;padding:30px 22px;background:#efe3c8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-pap:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(120,90,45,.05) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,rgba(120,90,45,.04) 0 1px,transparent 1px 9px)}
+.cv-pap .edge{position:absolute;left:0;right:0;height:16px;background:#e2d2b0}
+.cv-pap .edge.t{top:0;border-radius:0 0 50% 50%/0 0 100% 100%}
+.cv-pap .edge.b{bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.cv-pap .glyphs{position:relative;z-index:2;display:flex;gap:9px;font-size:14px;color:#8a6a34;opacity:.85;margin-bottom:16px;letter-spacing:.1em}
+.cv-pap .sunwrap{position:relative;width:250px;height:250px;display:flex;align-items:center;justify-content:center}
+.cv-pap .sun{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(212,160,60,.35),rgba(212,160,60,0) 68%)}
+.cv-pap .disc{position:relative;width:180px;height:180px;border-radius:50%;overflow:hidden;border:1px solid rgba(120,85,35,.55);box-shadow:0 14px 30px rgba(110,80,35,.25)}
+.cv-pap .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.22) saturate(.9) contrast(1.03)}
+.cv-pap .lotus{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:22px;color:#9a7638;opacity:.8}
+.cv-pap .cap{position:relative;z-index:3;margin-top:16px}
+.cv-pap .nm{color:#4a3418;font-size:40px}
+.cv-pap .rule2{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto}
+.cv-pap .rule2:before,.cv-pap .rule2:after{content:"";width:46px;height:1px;background:#a3813f}
+.cv-pap .vnu{font-size:10.5px;color:#6b5330;margin-top:8px}
+.cv-pap .ey{color:#8a6a34}
+.cv-pap .dt{color:#5b4525}
+
 /* ============ opener v2 — card + design-specific reveal ============ */
 .op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
 .op .art{position:absolute;inset:0;background-size:cover;background-position:50% 38%;filter:blur(6px) brightness(.5);transform:scale(1.06)}
@@ -647,6 +688,16 @@ a{color:inherit;text-decoration:none}
 .op.go .cs i{transform:scaleX(1);transition:transform .8s cubic-bezier(.6,0,.2,1)}
 .op.go .cs:before,.op.go .cs:after{transform:scaleY(1);transition:transform .9s .1s cubic-bezier(.6,0,.2,1)}
 .op.go .cs{transform:translate(-50%,-50%) scale(1.06);opacity:0;transition-delay:.25s}
+/* ==== opener batch 4: panel / scroll ==== */
+.op .pn{position:absolute;inset:0;z-index:3;background:#3d0f0c;
+ background-image:repeating-linear-gradient(45deg,rgba(240,220,180,.28) 0 7px,transparent 7px 14px),repeating-linear-gradient(-45deg,rgba(240,220,180,.28) 0 7px,transparent 7px 14px);
+ transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.op.go .pn{transform:translateY(-102%)}
+.op .scr{position:absolute;top:0;bottom:0;left:50%;width:min(340px,86vw);margin-left:-170px;z-index:3;
+ background:#efe3c8;background-image:repeating-linear-gradient(0deg,rgba(120,90,45,.07) 0 1px,transparent 1px 7px);
+ transform:scaleY(0);transform-origin:50% 50%;transition:transform 1.05s cubic-bezier(.6,0,.2,1);
+ box-shadow:0 0 0 1px rgba(120,85,35,.25),0 20px 50px rgba(0,0,0,.4)}
+.op.go .scr{transform:scaleY(1)}
 /* petals / bubbles / lanterns */
 .op .petal{position:absolute;width:11px;height:11px;border-radius:50% 50% 50% 0;background:#c9a06a;z-index:6;animation:fall 5.5s linear infinite;opacity:.9}
 @keyframes fall{0%{transform:translateY(-60px) rotate(0);opacity:0}15%{opacity:.95}100%{transform:translateY(105vh) rotate(340deg);opacity:0}}
@@ -892,7 +943,17 @@ var DES = [
   { id:'sultani', nm:'سلطاني', cat:'كلاسيك', price:449, lay:'crest', cov:'crest', body:'stubs',
     p:{bg:'#1b1410', ink:'#f6ecd6', ac:'#c9a45c', sf:'rgba(201,164,92,.1)', line:'rgba(201,164,92,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
-    tag:'دعوة فرح', note:'شعار ملكي بدون صورة وخطوط ذهب' }
+    tag:'دعوة فرح', note:'شعار ملكي بدون صورة وخطوط ذهب' },
+  /* ===== دفعة مصري — ١ ===== */
+  { id:'khayamiya', nm:'خيامية', cat:'مصري', price:449, lay:'khayamiya', cov:'panel', body:'bands',
+    p:{bg:'#7a1f1a', ink:'#f6ecd6', ac:'#d9b46a', sf:'rgba(217,180,106,.12)', line:'rgba(217,180,106,.3)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
+    tag:'دعوة فرح', note:'خيامية حمرا وذهبي ولوحة نصوص' },
+
+  { id:'papyrus', nm:'فرعوني', cat:'مصري', price:449, lay:'papyrus', cov:'scroll', body:'frames',
+    p:{bg:'#efe3c8', ink:'#4a3418', ac:'#a3813f', sf:'rgba(163,129,63,.1)', line:'rgba(120,85,35,.28)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
+    tag:'دعوة فرح', note:'ورق بردي ورموز فرعونية وشمس' }
 ];
 
 var DATA = {
@@ -1056,6 +1117,15 @@ function renderCover(d){
       '<div class="mono">م<span style="font-size:22px;opacity:.8">و</span>ن</div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
       '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'khayamiya': return '<div class="cv cv-khay"><div class="band t"></div><div class="band b"></div>' +
+      '<div class="plaque"><div class="ph"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
+      '<div class="vnu">' + DATA.venue + '</div></div></div></div>';
+    case 'papyrus': return '<div class="cv cv-pap"><div class="edge t"></div><div class="edge b"></div>' +
+      '<div class="glyphs">𓂀 𓆣 𓋹 𓇳 𓁹 𓆇</div>' +
+      '<div class="sunwrap"><div class="sun"></div><div class="disc"><img src="' + img + '" alt=""></div><span class="lotus">𓆸</span></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
+      '<div class="vnu">' + DATA.venue + '</div></div></div>';
   }
   return '<div class="cv">' + nm + '</div>';
 }
@@ -1136,6 +1206,8 @@ function renderOpener(d){
   else if (d.cov === 'rain'){ var rs = [[9,14],[21,10],[34,16],[47,11],[60,18],[72,10],[85,15],[93,12]];
     rs.forEach(function(r, i){ inner += '<span class="dr" style="left:' + r[0] + '%;width:' + (7 + r[1]) + 'px;height:' + (11 + r[1]) + 'px;animation-delay:' + (i * 0.42) + 's"></span>'; }); }
   else if (d.cov === 'crest') inner = '<div class="cs"><i></i><i></i></div>';
+  else if (d.cov === 'panel') inner = '<div class="pn"></div>';
+  else if (d.cov === 'scroll') inner = '<div class="scr"></div>';
   else if (d.cov === 'envelope') inner = '<div class="envwrap"><div class="envback"></div><div class="envfront"></div><div class="envseal">✦</div><div class="flap"></div></div>';
   else if (d.cov === 'shutter') inner = '<div class="shut"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   else if (d.cov === 'iris') inner = '<div class="iris"></div>';
