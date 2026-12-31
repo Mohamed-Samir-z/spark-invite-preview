@@ -27,6 +27,17 @@
   .n{background:#241a1a;color:#d98a8a}
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
   .out{background:transparent;border:1px solid #3a312c;color:#fbf3ea;border-radius:10px;padding:7px 12px;font-size:12px;cursor:pointer}
+  .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .fils{display:flex;gap:6px;flex-wrap:wrap}
+  .fils button{background:transparent;border:1px solid #3a312c;color:#fbf3ea;border-radius:999px;padding:5px 11px;font-size:11.5px;cursor:pointer}
+  .fils button.on{background:#ff6b3d;color:#1a0d07;border-color:#ff6b3d}
+  #q,.addrow input{background:#0c0908;border:1px solid #3a312c;color:#fbf3ea;border-radius:10px;padding:8px 10px;font-size:12.5px;min-width:0}
+  #q{flex:1;min-width:140px}
+  .addrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .addrow input{flex:1;min-width:120px}
+  .addrow button{background:#ff6b3d;color:#1a0d07;border:0;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .addrow button.ghost2{background:transparent;color:#fbf3ea;border:1px solid #3a312c;font-weight:400}
+  @media(max-width:520px){.adm{padding:16px 12px 60px}.kpi b{font-size:22px}th,td{font-size:11.5px;padding:7px 4px}}
   .err{background:#2a1414;border:1px solid #5a2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:12.5px;margin-bottom:12px}
 </style>
 </head>
@@ -42,6 +53,21 @@
   <div id="err" class="err" hidden></div>
   <div class="kpis" id="kpis"></div>
   <div class="tblw">
+    <div class="bar2">
+      <div class="fils" id="fils">
+        <button type="button" class="on" data-f="all">الكل</button>
+        <button type="button" data-f="yes">مؤكد</button>
+        <button type="button" data-f="pending">لسه مردّش</button>
+        <button type="button" data-f="no">معتذر</button>
+      </div>
+      <input id="q" type="search" placeholder="دوّر باسم الضيف" />
+    </div>
+    <div class="addrow">
+      <input id="nn" placeholder="اسم الضيف" />
+      <input id="np" placeholder="رقم الموبايل (اختياري)" inputmode="tel" />
+      <button type="button" id="addg">ضيف جديد</button>
+      <button type="button" id="csv" class="ghost2">تصدير Excel</button>
+    </div>
     <table>
       <thead><tr><th>الضيف</th><th>الحالة</th><th>أفراد</th><th>الكود</th><th>آخر تأكيد</th><th>عدد الأحداث</th></tr></thead>
       <tbody id="g"></tbody>
@@ -81,10 +107,7 @@
         .map(function(k){return '<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join('');
     }).catch(function(){ fail('مش قادر أوصل للسيرفر'); });
     fetch(API+'/api/admin/guests',{headers:hdr()}).then(function(r){return r.json()}).then(function(j){
-      var rows=(j.guests||[]).map(function(g){
-        return '<tr><td>'+esc(g.name)+'</td><td><span class="pill2 '+(C[g.status]||'p')+'">'+(L[g.status]||g.status)+'</span></td><td>'+(g.seats||0)+'</td><td>'+esc(g.code)+'</td><td>'+(g.responded_at||'—')+'</td><td>'+(g.events||0)+'</td></tr>';
-      }).join('');
-      document.getElementById('g').innerHTML=rows||'<tr><td colspan="6" style="opacity:.6">مفيش ضيوف</td></tr>';
+      all=j.guests||[]; paint();
     }).catch(function(){});
     fetch(API+'/api/admin/invitations',{headers:hdr()}).then(function(r){return r.json()}).then(function(j){
       var rows=(j.invitations||[]).map(function(v){
@@ -93,6 +116,40 @@
       document.getElementById('i').innerHTML=rows||'<tr><td colspan="4" style="opacity:.6">جدول الدعوات لسه فاضي</td></tr>';
     }).catch(function(){});
   }
+  var all=[], fil='all', qq='';
+  function paint(){
+    var rows=all.filter(function(g){
+      if(fil!=='all' && g.status!==fil) return false;
+      if(qq && (g.name||'').toLowerCase().indexOf(qq)<0) return false;
+      return true;
+    }).map(function(g){
+      return '<tr><td>'+esc(g.name)+'</td><td><span class="pill2 '+(C[g.status]||'p')+'">'+(L[g.status]||g.status)+'</span></td><td>'+(g.seats||0)+'</td><td>'+esc(g.code)+'</td><td>'+(g.responded_at||'—')+'</td><td>'+(g.events||0)+'</td></tr>';
+    }).join('');
+    document.getElementById('g').innerHTML=rows||'<tr><td colspan="6" style="opacity:.6">مفيش نتايج</td></tr>';
+  }
+  document.getElementById('fils').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    fil=b.dataset.f;
+    document.querySelectorAll('#fils button').forEach(function(x){x.classList.toggle('on',x===b)});
+    paint();
+  });
+  document.getElementById('q').addEventListener('input',function(e){ qq=e.target.value.trim().toLowerCase(); paint(); });
+  document.getElementById('addg').addEventListener('click',function(){
+    var nm=document.getElementById('nn').value.trim();
+    if(nm.length<2){ document.getElementById('err').hidden=false; document.getElementById('err').textContent='اكتب اسم الضيف'; return; }
+    fetch(API+'/api/admin/guest',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({name:nm,phone:document.getElementById('np').value.trim()})})
+      .then(function(r){return r.json()}).then(function(j){
+        if(j&&j.ok){ document.getElementById('nn').value=''; document.getElementById('np').value=''; document.getElementById('err').hidden=true; load(); }
+        else { document.getElementById('err').hidden=false; document.getElementById('err').textContent='مش قادر أضيف الضيف'; }
+      }).catch(function(){});
+  });
+  document.getElementById('csv').addEventListener('click',function(){
+    var rows=[['الاسم','الحالة','أفراد','الكود','آخر تأكيد']].concat(all.map(function(g){return [g.name,L[g.status]||g.status,g.seats||0,g.code,g.responded_at||''];}));
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',')}).join('\n');
+    var a=document.createElement('a');
+    a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+    a.download='guests.csv'; a.click();
+  });
   document.getElementById('lo').addEventListener('click',function(){
     var t=sessionStorage.getItem('sk');
     sessionStorage.removeItem('sk');
