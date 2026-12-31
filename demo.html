@@ -33,7 +33,9 @@
   .row .tm{color:var(--ac);font-weight:600;font-size:12px}
   .mom{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
   .mom img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
-  .mp{height:150px;border-radius:14px;margin-top:12px;background:repeating-linear-gradient(45deg,#EFE7DA 0 9px,#E7DDCD 9px 18px);display:flex;align-items:center;justify-content:center;color:#8B7C68;font-size:12px}
+  .mp{height:126px;border-radius:14px;margin-top:12px;background:var(--sf);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--mu);font-size:11.5px}
+  .mp .pin{font-size:20px;color:var(--ac)}
+  .mp b{color:var(--tx);font-size:12.5px}
   .btn{display:block;text-align:center;background:var(--ac);color:var(--ac-ink,#fff);border-radius:12px;padding:13px;font-size:14px;font-weight:600;margin-top:12px;text-decoration:none}
   .gtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
   .gtab{font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:5px 13px;background:var(--sf);cursor:pointer}
@@ -155,7 +157,7 @@
     var four=[0,1,2,3].map(function(i){return mi[i]||dset[i]});
     h+='<div class="sec"><h4>MOMENTS</h4><h2>لحظات مميزة</h2><div class="mom">'+four.map(function(u){return '<img src="'+u+'" alt="">'}).join('')+'</div></div>';
   }
-  if(secs.indexOf('venue')>-1) h+='<div class="sec"><h4>VENUE</h4><h2>المكان</h2><div style="font-size:13px">'+esc(vn)+'</div><div class="mp">خريطة المكان</div></div>';
+  if(secs.indexOf('venue')>-1) h+='<div class="sec"><h4>VENUE</h4><h2>المكان</h2><div style="font-size:13px">'+esc(vn)+'</div><div class="mp"><span class="pin">◎</span><b>'+esc(vn)+'</b><span>افتح الخريطة</span></div></div>';
   if(secs.indexOf('rsvp')>-1) h+='<div class="sec"><h4>RSVP</h4><h2>هتحضر؟</h2><a class="btn" style="background:#1FA855" href="https://wa.me/'+esc(wa)+'?text='+encodeURIComponent('أكد حضورى لحفل '+n1+' و '+n2)+'">أكد حضورك على واتساب</a></div>';
   if(secs.indexOf('thx')>-1) h+='<div class="sec"><h4>GREETINGS</h4><h2>المباركات</h2><div class="gtabs"><span class="gtab on">كتابة</span><span class="gtab">صورة</span><span class="gtab">صوت</span></div><div class="thx"><b>منة وعبد الله</b>ألف مبروك، ربنا يسعدكم 🤍</div><div class="thx"><b>كريم</b>عقبال ١٠٠ سنة</div><button class="up">اكتب تهنئتك</button></div>';
   if(secs.indexOf('guests')>-1) h+='<div class="sec"><h4>PHOTOS</h4><h2>صور الضيوف</h2><button class="up">ارفع صورك من الفرح</button></div>';
