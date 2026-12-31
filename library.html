@@ -20,6 +20,15 @@ a{color:inherit;text-decoration:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chip{border:1px solid #d8cfc0;background:#fff;border-radius:99px;padding:8px 15px;font-size:12.5px;font-family:inherit;cursor:pointer;color:#3a3226}
 .chip.on{background:#20180f;color:#fff;border-color:#20180f}
+.ic{width:15px;height:15px;stroke-width:2;display:inline-block;vertical-align:-3px;flex:0 0 auto}
+.cat h1{display:flex;align-items:center;gap:10px}
+.cat h1 .ic{width:27px;height:27px;stroke-width:1.5;color:#8a6a2f}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sbtn .ic{width:18px;height:18px}
+.sbtn2{display:inline-flex;align-items:center;gap:7px}
+.lheart .hi{display:flex;align-items:center;justify-content:center;height:54px;line-height:1}
+.lheart .hi .ic{width:22px;height:22px;stroke-width:1.7}
+html.has-icons .fb{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .card{background:#fff;border:1px solid #e2d9c9;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(60,40,20,.14)}
@@ -2221,7 +2230,7 @@ function renderBody(d){
       '<a class="btn" href="' + DATA.mapUrl + '" target="_blank" rel="noopener">افتح في الخرائط</a></div></div>' +
     '<div class="sec" data-sec="rsvp"><h4>تأكيد الحضور</h4><p>يسعدنا نعرف لو هتيجي، اضغط تحت وأكد معانا.</p><button class="btn">أكد حضورك</button></div>' +
     '<div class="sec" data-sec="wish"><h4>المباركات</h4>' + thanks +
-      '<button class="lheart" id="lh" aria-label="إعجاب"><span class="hf"></span><span class="hi">♡</span><span class="cnt">١٢</span></button></div>' +
+      '<button class="lheart" id="lh" aria-label="إعجاب"><span class="hf"></span><span class="hi"><i data-lucide="heart"></i><span class="fb">♡</span></span><span class="cnt">١٢</span></button></div>' +
     '<div class="ft"><b>' + DATA.g + (DATA.b ? ' و' + DATA.b : '') + '</b>' + DATA.arDate + '</div>';
 }
 
@@ -2327,14 +2336,20 @@ function tick(){
 }
 
 /* ===== catalogue ===== */
+function icons(){
+  if (!window.lucide) return;
+  try { window.lucide.createIcons(); document.documentElement.classList.add('has-icons'); } catch (e) {}
+}
+
 function renderSkeleton(){
   var one = '<div class="skel"><div class="sh t"></div><div class="sh a"></div><div class="sh b"></div></div>';
   var html = '';
   for (var i = 0; i < 6; i++) html += one;
   document.getElementById('app').innerHTML =
-    '<div class="cat"><h1>مكتبة التصميمات</h1>' +
+    '<div class="cat"><h1><i data-lucide="sparkles"></i>مكتبة التصميمات</h1>' +
     '<p class="sub">بيحمّل التصميمات…</p>' +
     '<div class="grid">' + html + '</div></div>';
+  icons();
 }
 
 var SORT = 'default';
@@ -2355,11 +2370,11 @@ function renderCat(){
       '<div class="meta"><b>' + d.nm + '</b><span>' + d.note + '</span><div class="pr" data-pr="' + (d.price >= PRICE.top ? 'top' : (d.price > PRICE.basic ? 'premium' : 'basic')) + '">… ج.م</div></div></div>';
   }).join('');
   document.getElementById('app').innerHTML =
-    '<div class="cat"><h1>مكتبة التصميمات</h1>' +
+    '<div class="cat"><h1><i data-lucide="sparkles"></i>مكتبة التصميمات</h1>' +
     '<p class="sub">' + DES.length + ' تصميم — كل تصميم لوحة كاملة بفكرتها وأنيميشن غلافها الخاص.</p>' +
     '<div class="tools">' +
-      '<div class="sbar" id="sbar"><button class="sbtn" id="sbtn" aria-label="بحث">⌕</button><input class="sinput" id="sq" placeholder="دوّر على تصميم…"></div>' +
-      '<div class="mwrap"><button class="sbtn2" id="sortBtn">ترتيب</button>' +
+      '<div class="sbar" id="sbar"><button class="sbtn" id="sbtn" aria-label="بحث"><i data-lucide="search"></i><span class="fb">⌕</span></button><input class="sinput" id="sq" placeholder="دوّر على تصميم…"></div>' +
+      '<div class="mwrap"><button class="sbtn2" id="sortBtn"><i data-lucide="arrow-up-down"></i>ترتيب</button>' +
         '<div class="menu" id="sortMenu">' +
           '<button data-s="default" class="on">الأحدث</button>' +
           '<button data-s="low">الأرخص الأول</button>' +
@@ -2372,6 +2387,7 @@ function renderCat(){
     c.addEventListener('click', function(){ location.href = c.dataset.h; });
   });
   paintPrices();
+  icons();
 
   /* velocity tilt */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2495,10 +2511,12 @@ document.addEventListener('click', function(e){
     var d = DES.filter(function(x){ return x.id === id; })[0] || DES[0];
     document.getElementById('app').innerHTML = renderInvite(d) + (studio ? '' : renderOpener(d));
     if (!studio) mountOpener();
+    icons();
     tick(); setInterval(tick, 1000);
   });
 })();
 
 </script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" onload="if(window.lucide){try{lucide.createIcons();document.documentElement.classList.add('has-icons');}catch(e){}}"></script>
 </body>
 </html>
