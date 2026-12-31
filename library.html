@@ -2335,6 +2335,7 @@ function mountOpener(){
     if (op.classList.contains('go')) return;
     op.classList.add('go');
     setTimeout(function(){
+      motionCascade('.inv .sec', 70);
       var c = op.querySelector('.ocard');
       if (c){ c.style.transition = 'opacity .45s'; c.style.opacity = '0'; }
       op.style.transition = 'opacity .6s'; op.style.opacity = '0';
@@ -2424,6 +2425,20 @@ function icons(){
   try { window.lucide.createIcons(); document.documentElement.classList.add('has-icons'); } catch (e) {}
 }
 
+/* ===== motion one ===== */
+function motionCascade(sel, gapMs){
+  if (!window.Motion || !window.Motion.animate) return false;
+  var els = document.querySelectorAll(sel);
+  if (!els.length) return false;
+  Array.prototype.forEach.call(els, function(el){ el.style.animation = 'none'; });
+  try {
+    var st = window.Motion.stagger ? window.Motion.stagger((gapMs || 40) / 1000) : 0;
+    window.Motion.animate(els, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] },
+      { duration: 0.5, delay: st, easing: [0.16, 1, 0.3, 1] });
+    return true;
+  } catch (e) { return false; }
+}
+
 function renderSkeleton(){
   var one = '<div class="skel"><div class="sh t"></div><div class="sh a"></div><div class="sh b"></div></div>';
   var html = '';
@@ -2510,6 +2525,7 @@ function renderCat(){
       if (d && hitCat && hitQ){ if (card.parentNode !== gridEl) gridEl.appendChild(card); }
       else if (card.parentNode === gridEl){ card.parentNode.removeChild(card); }
     });
+    motionCascade('#grid > .card', 22);
   }
   document.querySelectorAll('.chip').forEach(function(b){
     b.addEventListener('click', function(){
@@ -2611,6 +2627,7 @@ document.addEventListener('click', function(e){
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.5.1/embla-carousel.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.min.js"></script>
 <script type="module">
 import autoAnimate from 'https://cdn.jsdelivr.net/npm/@formkit/auto-animate@0.8.2/index.min.js';
 window.__aa = autoAnimate;
