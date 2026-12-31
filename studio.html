@@ -367,8 +367,19 @@
     {id:'wa',nm:'تأكيد عبر واتساب',on:false},
     {id:'gift',nm:'هدايا',on:false}
   ];
-  var BASE=499;
+  var BASE=499, CUR='ج.م', HIDEP=false;
   var THX=[['كتابة',true,0],['صورة',false,150],['صوت',false,300],['فيديو',false,450]];
+  // prices come from D1 settings (admin can change them any time, no code)
+  fetch('https://spark-invite-preview.mo2868417.workers.dev/api/settings').then(function(r){return r.json()}).then(function(d){
+    var S=d.settings||{}; if(!S.base) return;
+    var dis=function(p,disc){var v=p*(1-(Number(disc)||0)/100); if(Number(S.discountAll)>0){v=S.discountType==='amount'?Math.max(0,v-Number(S.discountAll)):v*(1-Number(S.discountAll)/100)} return Math.round(v)};
+    BASE=dis(S.base,(S.disc||{}).base);
+    THX[1][2]=dis(S.addImage,(S.disc||{}).addImage);
+    THX[2][2]=dis(S.addAudio,(S.disc||{}).addAudio);
+    THX[3][2]=dis(S.addVideo,(S.disc||{}).addVideo);
+    CUR=S.currency||'ج.م'; HIDEP=!!S.hidePrices;
+    try{ render(); }catch(e){}
+  }).catch(function(){});
   var S={cov:'envelope',cdDir:'auto',cdTxt:'',anim:'soft',gm2:'drive',driveUrl:'',mom:[null,null,null,null],fAll:'',fNm:'',fDt:'',fHd:'',fTx:'',des:0,thx:THX.map(function(t){return t[1]}),snd:false,after:'عدّى على فرحتنا',img:null,imgs:[],aud:null,col:null,wa:'',insta:'',vf:'',giftMode:'both',dens:{},gt:'كتابة'};
   var K='spark-studio-v1';
   var $=function(id){return document.getElementById(id)};
@@ -413,10 +424,10 @@
     // thx types
     $('thx').innerHTML=THX.map(function(t,i){
       return '<div class="sec-row"><button class="sw '+(S.thx[i]?'on':'')+'" data-thx="'+i+'"></button><span class="nm">'+t[0]+'</span>'+
-        (t[2]?'<span class="pill">+ '+t[2]+' ج.م</span>':'<span class="pill" style="background:#EAF3EC;color:#3E7A4E">ضمن الباقة</span>')+'</div>';
+        (t[2]?'<span class="pill">'+(HIDEP?'على واتساب':'+ '+t[2]+' '+CUR)+'</span>':'<span class="pill" style="background:#EAF3EC;color:#3E7A4E">ضمن الباقة</span>')+'</div>';
     }).join('');
     var tot=BASE+THX.reduce(function(a,t,i){return a+(S.thx[i]?t[2]:0)},0);
-    if($('tot')) $('tot').innerHTML='الإجمالي: <span style="color:var(--ac)">'+tot+'</span> ج.م';
+    if($('tot')) $('tot').innerHTML=HIDEP?'السعر على واتساب — كلّمنا':'الإجمالي: <span style="color:var(--ac)">'+tot+'</span> '+CUR;
     $('swSnd').className='sw '+(S.snd?'on':'');
 
     // preview
@@ -509,7 +520,7 @@
     var tot=BASE+THX.reduce(function(a,t,i){return a+(S.thx[i]?t[2]:0)},0);
     L.push('واتساب التأكيد: '+(d.wa||'—'));
     L.push('الهدايا: '+(d.giftMode==='vf'?'فودافون كاش '+(d.vf||'—'):d.giftMode==='insta'?'إنستاباي '+(d.insta||'—'):'إنستاباي '+(d.insta||'—')+' / فودافون '+(d.vf||'—')));
-    L.push('السعر التقديري: '+tot+' ج.م');
+    L.push(HIDEP?'السعر: كلّمنا على واتساب ونجهزلك العرض':'السعر التقديري: '+tot+' '+CUR);
     L.push('صور الضيوف: '+(S.gm2==='drive'?('درايف العميل — '+S.driveUrl):'درايف سبارك (خدمة مدفوعة)'));
     L.push('الصور: '+(S.imgs.length?S.imgs.length+' صورة — هبعتها هنا في نفس المحادثة':'هبعتها هنا في نفس المحادثة'));
     return L.join('\n');
