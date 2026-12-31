@@ -85,8 +85,8 @@
       <div id="done" hidden style="margin-top:12px;text-align:center">
         <div style="font-size:13px">تم التأكيد. كارت الدخول بتاعك جاهز:</div>
         <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-top:10px">
-          <img src="qr.png" alt="باركود الدخول" style="width:82px;height:82px;background:#fff;padding:4px;border-radius:6px">
-          <div style="text-align:start;font-size:11.5px" class="muted">GW-2027-<span id="code">0481</span><br>اعرض الكارت على البوابة</div>
+          <span id="entryqr" style="display:inline-block;width:90px;height:90px;background:#fff;padding:4px;border-radius:6px"></span>
+          <div style="text-align:start;font-size:11.5px" class="muted"><span id="code">GW-0000</span><br>اعرض الباركود على البوابة</div>
         </div>
       </div>
     </div>
@@ -125,6 +125,7 @@
   <a class="go" href="#rsvp">أكد حضورك</a>
 </div>
 
+<script src="qrlib.js"></script>
 <script src="app.js"></script>
 <script>
 (function(){
@@ -145,7 +146,7 @@
   var gtok=params.get('g');
   var API='https://spark-invite-preview.mo2868417.workers.dev';
   var apiGuest=null;
-  if(gtok){ fetch(API+'/api/guest/'+encodeURIComponent(gtok)).then(function(r){return r.json()}).then(function(j){ if(j&&j.guest){ apiGuest=j.guest; me=me||{name:j.guest.name,status:j.guest.status,seats:j.guest.seats||2,id:null,token:gtok}; } }).catch(function(){}); }
+  if(gtok){ fetch(API+'/api/guest/'+encodeURIComponent(gtok)).then(function(r){return r.json()}).then(function(j){ if(j&&j.guest){ apiGuest=j.guest; document.getElementById('code').textContent=j.guest.code; drawQR(j.guest.code); me=me||{name:j.guest.name,status:j.guest.status,seats:j.guest.seats||2,id:null,token:gtok}; } }).catch(function(){}); }
   var all=SparkStore.get().guests||[];
   var me=null;
   if(gtok){ me=all.find(function(g){return String(g.id)===gtok;})||null; }
@@ -156,8 +157,18 @@
     box.innerHTML='أهلًا <b>'+me.name+'</b> · الدعوة باسمك، والتأكيد بيتسجل على طول.';
   }
 
+  function drawQR(code){
+    var box=document.getElementById('entryqr');
+    if(!box||!window.qrcode) return;
+    try{
+      var q=qrcode(0,'M'); q.addData(String(code)); q.make();
+      box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+      var svg=box.querySelector('svg'); if(svg){svg.setAttribute('width','90');svg.setAttribute('height','90');}
+    }catch(e){}
+  }
   var v=null, seats=(me&&me.seats)||2;
   document.getElementById('seats').textContent=seats;
+  if(me&&me.code){ document.getElementById('code').textContent=me.code; drawQR(me.code); }
   if(me&&me.status==='yes'){ v='yes'; }
   if(v){ document.querySelectorAll('.yn button').forEach(function(b){ if(b.dataset.v===v) b.classList.add('on'); }); document.getElementById('seatsRow').hidden=false; }
   var row=document.getElementById('seatsRow'), seatsEl=document.getElementById('seats');
@@ -186,7 +197,7 @@
       .then(function(r){return r.json()})
       .then(function(j){
         if(j&&j.ok){
-          document.getElementById('code').textContent=String(j.code||'').replace('GW-','');
+          document.getElementById('code').textContent=j.code||''; drawQR(j.code||'');
           SparkToast('تم التأكيد على السيرفر ✓');
         } else { SparkToast('التأكيد محتاج مراجعة، جرّب تاني'); }
       })
