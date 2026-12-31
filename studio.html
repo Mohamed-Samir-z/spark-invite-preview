@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="ui-fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600&family=Cairo:wght@400;600&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
   body{background:#FAF6F0}
@@ -79,6 +80,34 @@
   .rate button{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:15px;line-height:1;cursor:pointer;color:#D8CBB8}
   .rate button.on{color:#E8A33D;border-color:#E8A33D}
 
+
+  .pv .gtabs{display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+  .pv .gtab{font-size:10px;border:1px solid rgba(0,0,0,.14);border-radius:99px;padding:4px 10px;cursor:pointer;background:var(--psf,#fff)}
+  .pv .gtab.on{background:var(--pac);color:#fff;border-color:var(--pac)}
+  .pv .upbox{border:1px dashed var(--pac);border-radius:10px;padding:16px;text-align:center;font-size:11px;color:var(--pac);background:var(--psf,#fff)}
+  .uprow{display:flex;gap:8px;margin-top:6px}
+  .upbtn{flex:1;text-align:center;border:1px solid var(--ac);color:var(--ac);border-radius:11px;padding:10px;font-size:12px;font-weight:600;cursor:pointer;background:transparent}
+  .upbtn.alt{background:var(--ac);color:#fff;border-color:var(--ac)}
+  .audinfo{font-size:10.5px;color:var(--mu);margin-top:6px}
+  .pv .nm{font-family:var(--f-nm,inherit)}
+  .pv .dt{font-family:var(--f-dt,inherit)}
+  .pv h4,.pv .bignum{font-family:var(--f-hd,inherit)}
+  .pv .sec,.pv .thx,.pv .row{font-family:var(--f-tx,inherit)}
+  .pv .audio{display:flex;align-items:center;gap:8px;background:var(--psf,#fff);border:1px solid rgba(0,0,0,.09);border-radius:99px;padding:7px 11px}
+  .pv .audio span{width:20px;height:20px;border-radius:50%;background:var(--pac);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;flex:none}
+  .pv .audio .wave{flex:1;display:flex;align-items:center;gap:2px;height:16px}
+  .pv .audio .wave i{flex:1;background:var(--pac);opacity:.45;border-radius:2px;height:60%}
+  .pv .audio .wave i:nth-child(3n){height:95%}
+  .pv .audio .wave i:nth-child(4n){height:35%}
+  .pv .vidbox{border-radius:10px;background:#1B1512;color:#fff;text-align:center;padding:26px 0;font-size:14px}
+  .pv .locked{font-size:10.5px;background:#FBEDEA;color:#B4451F;border-radius:9px;padding:9px}
+  .pv .pay{display:flex;justify-content:space-between;background:var(--psf,#fff);border:1px solid rgba(0,0,0,.09);border-radius:9px;padding:8px 10px;font-size:11px;margin-top:6px}
+  .pv .pay b{color:var(--pac);font-weight:600}
+  .pv .sec.dens-c{padding:11px 18px}
+  .pv .sec.dens-c h4{margin-bottom:5px}
+  .pv .sec.dens-b{padding:26px 18px}
+  .pv .sec.dens-b h4{font-size:14px}
+  .pv .sec.dens-b .thx,.pv .sec.dens-b .row{font-size:12.5px}
   /* --- layouts: each design is a real layout, not a recolour --- */
   .pv[data-lay="door"] .cov{min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 26px;background-size:cover;background-position:50% 50%;position:relative;text-align:center}
   .pv[data-lay="door"] .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;z-index:0}
@@ -157,7 +186,12 @@
       <div class="fld"><label>المكان</label><input id="vn" value="قصر المنى، القاهرة"></div>
       <div class="fld"><label>جملة الترحيب</label><textarea id="ms" rows="2">بنتشرف بحضوركم حفل زفافنا</textarea></div>
       <div class="fld"><label>صورك من تليفونك (الغلاف + معرض الضيوف)</label>
-        <input id="img" type="file" accept="image/*" multiple capture="environment">
+        <div class="uprow">
+          <label class="upbtn" for="img">اختار من المعرض</label>
+          <label class="upbtn alt" for="imgcam">التقط صورة</label>
+        </div>
+        <input id="img" type="file" accept="image/*" multiple hidden>
+        <input id="imgcam" type="file" accept="image/*" capture="environment" hidden>
         <div style="font-size:10.5px;color:var(--mu);margin-top:5px">الصور بتتصغّر تلقائي على جهازك (أقصى ١٦٠٠px) وبتتحفظ في المتصفح — مش بترفع على أي سيرفر.</div>
         <div id="thumbs" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>
       </div>
@@ -170,13 +204,60 @@
     </div>
 
     <div class="card">
+      <h3>التواصل والهدايا</h3>
+      <div class="hint">الضيوف بيبعتوا تأكيد الحضور على واتساب، والهدايا على إنستاباي أو فودافون كاش.</div>
+      <div class="fld"><label>رقم واتساب للتأكيد</label><input id="wa" type="tel" inputmode="tel" placeholder="2010xxxxxxxx" value=""></div>
+      <div class="fld"><label>رقم إنستاباي</label><input id="insta" type="tel" inputmode="tel" placeholder="2010xxxxxxxx" value=""></div>
+      <div class="sec-row" style="border:0;padding-top:0">
+        <span class="nm">نفس الرقم للاتنين</span>
+        <button class="sw" id="swSame"></button>
+      </div>
+      <div class="fld" id="vfWrap"><label>رقم فودافون كاش</label><input id="vf" type="tel" inputmode="tel" placeholder="2010xxxxxxxx" value=""></div>
+      <div class="fld"><label>القسم يعرض إيه</label>
+        <select id="giftMode">
+          <option value="both">الاتنين</option>
+          <option value="insta">إنستاباي بس</option>
+          <option value="vf">فودافون كاش بس</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>الخطوط</h3>
+      <div class="hint">غيّر خط الدعوة كلها مرة واحدة، أو خط عنصر واحد بس (الأسماء، التاريخ، العناوين، النص).</div>
+      <div class="fld"><label>خط التصميم كله</label>
+        <select id="fAll">
+          <option value="">زي التصميم</option>
+          <option value="Aref Ruqaa">عارف رقعة</option>
+          <option value="Noto Kufi Arabic">نوتو كوفي</option>
+          <option value="IBM Plex Sans Arabic">IBM بلكس</option>
+          <option value="Cairo">القاهرة</option>
+          <option value="Amiri">أميري</option>
+          <option value="Reem Kufi">ريم كوفي</option>
+          <option value="Tajawal">تجوّل</option>
+          <option value="Almarai">المراعي</option>
+        </select>
+      </div>
+      <div class="two">
+        <div class="fld"><label>خط الأسماء</label><select id="fNm" class="fe"></select></div>
+        <div class="fld"><label>خط التاريخ</label><select id="fDt" class="fe"></select></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label>خط العناوين</label><select id="fHd" class="fe"></select></div>
+        <div class="fld"><label>خط النص</label><select id="fTx" class="fe"></select></div>
+      </div>
+    </div>
+
+    <div class="card">
       <h3>الصوت</h3>
       <div class="hint">اختار ملف صوتي من تليفونك يشتغل مع الدعوة. لو مش عايز صوت، الأيقونة بتتشال خالص.</div>
       <div class="sec-row" style="border:0">
         <span class="nm">موسيقى الدعوة</span>
         <button class="sw" id="swSnd"></button>
       </div>
-      <input id="aud" type="file" accept="audio/*" style="margin-top:8px">
+      <div class="uprow"><label class="upbtn" for="aud">اختار ملف صوت</label></div>
+      <input id="aud" type="file" accept="audio/*" hidden>
+      <div id="audinfo" class="audinfo">مفيش ملف صوت مختار</div>
     </div>
 
     <div class="card">
@@ -238,7 +319,7 @@
   ];
   var BASE=499;
   var THX=[['كتابة',true,0],['صورة',false,150],['صوت',false,300],['فيديو',false,450]];
-  var S={des:0,thx:THX.map(function(t){return t[1]}),snd:false,after:'عدّى على فرحتنا',img:null,imgs:[],aud:null,col:null};
+  var S={fAll:'',fNm:'',fDt:'',fHd:'',fTx:'',des:0,thx:THX.map(function(t){return t[1]}),snd:false,after:'عدّى على فرحتنا',img:null,imgs:[],aud:null,col:null,wa:'',insta:'',vf:'',giftMode:'both',dens:{},gt:'كتابة'};
   var K='spark-studio-v1';
   var $=function(id){return document.getElementById(id)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -252,7 +333,8 @@
     return {des:d[0],bg:d[1],tx:d[2],ac:d[3],fd:d[4],lay:d[5],
       n1:val('n1'),n2:val('n2'),dt:val('dt'),tm:val('tm'),vn:val('vn'),ms:val('ms'),
       secs:SECS.filter(function(s){return s.on}).map(function(s){return s.id}),
-      snd:S.snd,thx:THX.filter(function(t,i){return S.thx[i]}).map(function(t){return t[0]})};
+      snd:S.snd,thx:THX.filter(function(t,i){return S.thx[i]}).map(function(t){return t[0]}),
+      wa:S.wa,insta:S.insta,vf:S.vf,giftMode:S.giftMode,dens:S.dens};
   }
 
   function daysTo(){
@@ -269,8 +351,12 @@
     }).join('');
     // sections
     $('secs').innerHTML=SECS.map(function(s,i){
+      var dv=S.dens[s.id]||'n';
       return '<div class="sec-row"><button class="sw '+(s.on?'on':'')+'" data-sec="'+s.id+'"></button>'+
         '<span class="nm">'+esc(s.nm)+(s.req?' <span class="req">مطلوب</span>':'')+'</span>'+
+        '<select data-dens="'+s.id+'" style="font-size:10.5px;border:1px solid var(--line);border-radius:7px;padding:3px 5px;background:#fff;color:var(--mu)">'+
+          ['n|عادي','c|مضغوط','b|كبير'].map(function(o){var k=o.split('|');return '<option value="'+k[0]+'" '+(dv===k[0]?'selected':'')+'>'+k[1]+'</option>'}).join('')+
+        '</select>'+
         (s.req?'':'<button class="mv" data-up="'+i+'" '+(i<=1?'disabled':'')+'>▲</button><button class="mv" data-dn="'+i+'" '+(i>=SECS.length-1?'disabled':'')+'>▼</button>')+
         '</div>';
     }).join('');
@@ -295,7 +381,12 @@
       }
     }
     var lay=d.lay||'center';
-    p.setAttribute('data-lay',lay); p.classList.toggle('hasimg',!!S.img);
+    p.setAttribute('data-lay',lay);
+    var fam=function(x){return x?"'"+x+"',serif":''};
+    p.style.setProperty('--f-nm',fam(S.fNm||S.fAll)||'inherit');
+    p.style.setProperty('--f-dt',fam(S.fDt||S.fAll)||'inherit');
+    p.style.setProperty('--f-hd',fam(S.fHd||S.fAll)||'inherit');
+    p.style.setProperty('--f-tx',fam(S.fTx||S.fAll)||'inherit'); p.classList.toggle('hasimg',!!S.img);
     var dayNum=(d.dt||'').slice(8,10)||'19';
     var h='';
     h+='<div class="cov">'+(S.img?'<img src="'+S.img+'" alt="">':'')+
@@ -309,14 +400,32 @@
     if(d.secs.indexOf('prog')>-1) h+='<div class="sec"><h4>PROGRAM</h4><div class="row"><span>استقبال الضيوف</span><span class="tm">7:30 م</span></div><div class="row"><span>دخول العروسين</span><span class="tm">8:30 م</span></div><div class="row"><span>العشاء</span><span class="tm">9:15 م</span></div></div>';
     if(d.secs.indexOf('venue')>-1) h+='<div class="sec"><h4>VENUE</h4><div style="font-size:11.5px">'+esc(d.vn)+'</div><div class="mp">خريطة المكان</div></div>';
     if(d.secs.indexOf('rsvp')>-1) h+='<div class="sec"><h4>RSVP</h4><div style="font-size:11.5px">هتحضر؟</div><span class="btn">أكد حضورك</span></div>';
-    if(d.secs.indexOf('thx')>-1) h+='<div class="sec"><h4>GREETINGS</h4><div class="thx"><b>منة وعبد الله</b>ألف مبروك، ربنا يسعدكم 🤍</div><div class="thx"><b>كريم</b>عقبال ١٠٠ سنة</div><span class="btn" style="background:#fff;color:var(--pac);border:1px solid var(--pac)">اكتب تهنئتك</span></div>';
+    if(d.secs.indexOf('thx')>-1){
+      var types=d.thx.length?d.thx:['كتابة'];
+      var tabs=types.map(function(t){return '<span class="gtab'+(t===S.gt?' on':'')+'" data-gt="'+t+'">'+t+'</span>'}).join('');
+      var body='';
+      if(S.gt==='كتابة') body='<div class="thx"><b>منة وعبد الله</b>ألف مبروك، ربنا يسعدكم 🤍</div><div class="thx"><b>كريم</b>عقبال ١٠٠ سنة</div><div class="thx" style="border:1px dashed var(--pac);color:var(--pac);text-align:center">اكتب تهنئتك…</div>';
+      else if(S.gt==='صورة') body=(S.img?'<img src="'+S.img+'" style="width:100%;height:110px;object-fit:cover;border-radius:10px">':'')+'<div class="upbox">📷<br>ارفع صورة من الفرح</div>';
+      else if(S.gt==='صوت') body=(S.aud?'<div class="audio"><span>♪</span><div class="wave">'+Array(14).join('<i></i>')+'</div><small>'+esc(S.audName||'صوت')+'</small></div><audio controls src="'+S.aud+'" style="width:100%;margin-top:6px;height:32px"></audio>':'<div class="audio"><span>▶</span><div class="wave">'+Array(14).join('<i></i>')+'</div><small>0:12</small></div>')+'<div style="font-size:10px;color:var(--pac);margin-top:5px">سجّل صوتك من هنا</div>';
+      else body='<div class="vidbox">▶<br><small>فيديو التهنئة</small></div>';
+      h+='<div class="sec"><h4>GREETINGS</h4><div class="gtabs">'+tabs+'</div>'+body+'<div style="font-size:9.5px;opacity:.6;margin-top:6px">مباركة واحدة من كل نوع · تقدر تعدّل أو تحذف</div></div>';
+    }
     if(d.secs.indexOf('guests')>-1){
       var g=S.imgs.slice(1,5).map(function(u){return '<img src="'+u+'" style="width:48%;height:74px;object-fit:cover;border-radius:8px">'}).join('');
       h+='<div class="sec"><h4>PHOTOS</h4><div style="display:flex;flex-wrap:wrap;gap:6px">'+(g||'<div style="font-size:11.5px">ارفعوا صور الفرح من هنا</div>')+'</div><span class="btn" style="background:#fff;color:var(--pac);border:1px solid var(--pac)">ارفع صورة</span></div>';
     }
-    if(d.secs.indexOf('wa')>-1) h+='<div class="sec"><h4>WHATSAPP</h4><span class="btn" style="background:#1FA855">أكد على واتساب</span></div>';
-    if(d.secs.indexOf('gift')>-1) h+='<div class="sec"><h4>GIFTS</h4><div style="font-size:11.5px">لو حابب تهدي</div></div>';
+    if(d.secs.indexOf('wa')>-1){
+      if(d.wa) h+='<div class="sec"><h4>WHATSAPP</h4><span class="btn" style="background:#1FA855">أكد حضورك على واتساب</span><div style="font-size:10px;opacity:.65;margin-top:5px">هيوصل لـ '+esc(d.wa)+'</div></div>';
+      else h+='<div class="sec"><h4>WHATSAPP</h4><div class="locked">محتاج تحط رقم واتساب الأول عشان القسم يشتغل</div></div>';
+    }
+    if(d.secs.indexOf('gift')>-1){
+      var g='';
+      if(d.giftMode!=='vf' && d.insta) g+='<div class="pay"><b>إنستاباي</b><span>'+esc(d.insta)+'</span></div>';
+      if(d.giftMode!=='insta' && d.vf) g+='<div class="pay"><b>فودافون كاش</b><span>'+esc(d.vf)+'</span></div>';
+      h+='<div class="sec"><h4>GIFTS</h4>'+(g||'<div class="locked">محتاج تحط رقم إنستاباي أو فودافون كاش</div>')+'</div>';
+    }
     p.innerHTML=h;
+    [].forEach.call(p.querySelectorAll('.sec'),function(el,i){var ids=d.secs.filter(function(x){return x!=='cover'});var id=ids[i];var dv=S.dens[id]||'n';el.className='sec dens-'+dv;});
   }
 
   function msg(){
@@ -332,13 +441,15 @@
     L.push('الصوت: '+(d.snd?'مطلوب':'بدون'));
     L.push('التهنئات: '+(d.thx.length?d.thx.join('، '):'بدون'));
     var tot=BASE+THX.reduce(function(a,t,i){return a+(S.thx[i]?t[2]:0)},0);
+    L.push('واتساب التأكيد: '+(d.wa||'—'));
+    L.push('الهدايا: '+(d.giftMode==='vf'?'فودافون كاش '+(d.vf||'—'):d.giftMode==='insta'?'إنستاباي '+(d.insta||'—'):'إنستاباي '+(d.insta||'—')+' / فودافون '+(d.vf||'—')));
     L.push('السعر التقديري: '+tot+' ج.م');
     L.push('الصور: '+(S.imgs.length?S.imgs.length+' صورة — هبعتها هنا في نفس المحادثة':'هبعتها هنا في نفس المحادثة'));
     return L.join('\n');
   }
 
   function save(){
-    var o={des:S.des,thx:S.thx,snd:S.snd,after:S.after,col:S.col,
+    var o={fAll:S.fAll,fNm:S.fNm,fDt:S.fDt,fHd:S.fHd,fTx:S.fTx,des:S.des,thx:S.thx,snd:S.snd,after:S.after,col:S.col,wa:S.wa,insta:S.insta,vf:S.vf,giftMode:S.giftMode,dens:S.dens,same:S.same,
       n1:val('n1'),n2:val('n2'),dt:val('dt'),tm:val('tm'),vn:val('vn'),ms:val('ms'),
       secs:SECS.map(function(s){return s.on})};
     try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
@@ -347,7 +458,7 @@
   function load(){
     var o; try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
     if(!o) return;
-    S.des=o.des||0; S.thx=o.thx||S.thx; S.snd=!!o.snd; if(o.after)S.after=o.after; if(o.col)S.col=o.col;
+    ['fAll','fNm','fDt','fHd','fTx'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); S.des=o.des||0; S.thx=o.thx||S.thx; S.snd=!!o.snd; if(o.after)S.after=o.after; if(o.col)S.col=o.col; ['wa','insta','vf'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; $(k).value=o[k] } }); if(o.giftMode)S.giftMode=o.giftMode; if(o.dens)S.dens=o.dens; if(o.same!==undefined)S.same=o.same;
     ['n1','n2','dt','tm','vn','ms'].forEach(function(k){ if(o[k]!=null) $(k).value=o[k] });
     if(o.secs) SECS.forEach(function(s,i){ s.on = (s.req?true:!!o.secs[i]) });
   }
@@ -393,12 +504,49 @@
   });
   $('cReset').addEventListener('click',function(){ S.col=null; syncCols(); render(); save(); toast('رجعت لألوان التصميم'); });
 
+  // contact + gifts
+  function syncSame(){
+    var same=S.same!==false;
+    $('swSame').className='sw '+(same?'on':'');
+    $('vfWrap').style.display=same?'none':'block';
+    if(same){ S.vf=S.insta; }
+  }
+  $('swSame').addEventListener('click',function(){ S.same=!S.same; syncSame(); render(); save() });
+  ['wa','insta','vf'].forEach(function(id){
+    $(id).addEventListener('input',function(){
+      S[id]=$(id).value.trim();
+      if(id==='insta' && S.same!==false){ S.vf=S.insta; }
+      render(); save();
+    });
+  });
+  $('giftMode').addEventListener('change',function(){ S.giftMode=this.value; render(); save() });
+  document.addEventListener('change',function(e){
+    var d=e.target.closest('[data-dens]');
+    if(d){ S.dens[d.dataset.dens]=d.value; render(); save(); }
+  });
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('[data-gt]');
+    if(g){ S.gt=g.dataset.gt; render(); }
+  });
+
+  var FONTS=['','Aref Ruqaa','Noto Kufi Arabic','IBM Plex Sans Arabic','Cairo','Amiri','Reem Kufi','Tajawal','Almarai'];
+  [].forEach.call(document.querySelectorAll('.fe'),function(sel){
+    sel.innerHTML=FONTS.map(function(f){return '<option value="'+f+'">'+(f?'خط '+f:'زي التصميم')+'</option>'}).join('');
+  });
+  $('fAll').addEventListener('change',function(){S.fAll=this.value;render();save()});
+  [['fNm','fNm'],['fDt','fDt'],['fHd','fHd'],['fTx','fTx']].forEach(function(p){
+    $(p[0]).addEventListener('change',function(){ S[p[1]]=this.value; render(); save(); });
+  });
   $('swSnd').addEventListener('click',function(){S.snd=!S.snd;render();save()});
   $('aud').addEventListener('change',function(e){
-    var f=e.target.files[0]; if(!f) return;
+    var f=(e.target.files||[])[0]; if(!f) return;
+    console.log('audio picked',f.name,f.size,f.type);
     if(S.aud) URL.revokeObjectURL(S.aud);
-    S.aud=URL.createObjectURL(f); S.snd=true; render(); save(); toast('الصوت اتظبط');
+    S.aud=URL.createObjectURL(f); S.audName=f.name; S.snd=true;
+    var ai=$('audinfo'); if(ai) ai.textContent=f.name+' · '+Math.round(f.size/1024)+'KB';
+    render(); save(); dbPut('aud',f); toast('الصوت اتضاف وشغال في المعاينة');
   });
+  dbGet('aud',function(b){ if(b&&b.size){ S.aud=URL.createObjectURL(b); S.audName=b.name||'صوت'; var ai=$('audinfo'); if(ai) ai.textContent=S.audName+' · '+Math.round(b.size/1024)+'KB'; render(); } });
   // --- photos: compress on device, keep in IndexedDB, never upload ---
   function db(cb){
     if(!window.indexedDB) return cb(null);
@@ -426,16 +574,18 @@
     var t=$('thumbs'); if(!t) return;
     t.innerHTML=S.imgs.map(function(u,i){ return '<img src="'+u+'" data-rm="'+i+'" title="اضغط للحذف" style="width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer">' }).join('');
   }
-  $('img').addEventListener('change',function(e){
+  function addFiles(e){
     var fs=[].slice.call(e.target.files||[]); if(!fs.length) return;
     var left=fs.length;
     fs.forEach(function(f){
       compress(f,function(data){
         if(data){ S.imgs.push(data); if(!S.img) S.img=data; }
-        if(--left===0){ S.img=S.imgs[0]||null; paintThumbs(); render(); dbPut('imgs',S.imgs); toast(S.imgs.length+' صورة ظهرت في التصميم'); }
+        if(--left===0){ S.img=S.imgs[0]||null; paintThumbs(); render(); dbPut('imgs',S.imgs); toast(S.imgs.length+' صورة ظهرت في التصميم'); e.target.value=''; }
       });
     });
-  });
+  }
+  $('img').addEventListener('change',addFiles);
+  $('imgcam').addEventListener('change',addFiles);
   document.addEventListener('click',function(e){
     var rm=e.target.closest('[data-rm]');
     if(rm){ var i=+rm.dataset.rm; S.imgs.splice(i,1); S.img=S.imgs[0]||null; paintThumbs(); render(); dbPut('imgs',S.imgs); }
@@ -457,7 +607,7 @@
     window.open('https://wa.me/'+num+'?text='+encodeURIComponent(m),'_blank');
   });
 
-  load(); render(); syncCols();
+  load(); render(); syncCols(); syncSame(); $('giftMode').value=S.giftMode;
 })();
 </script>
 </body>
