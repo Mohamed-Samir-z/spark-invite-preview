@@ -409,7 +409,7 @@ function loadOrders(){
       var LBL = { new:'جديد', contacted:'تم التواصل', paid:'مدفوع', cancelled:'ملغي' };
       var rev = 0;
       rows.forEach(function(o){ if (o.status === 'paid') rev += Number(o.total) || 0; });
-      el.innerHTML = '<div class="hint" style="margin-bottom:8px">' + rows.length + ' طلب · إجمالي المدفوع ' + rev + ' ' + (P.currency || 'ج.م') + '</div>' +
+      el.innerHTML = '<div class="hint" style="margin-bottom:8px">' + rows.length + ' طلب · إجمالي المدفوع ' + rev + ' ' + ((S && S.currency) || 'ج.م') + '</div>' +
         '<table><thead><tr><th>#</th><th>الاسم</th><th>التليفون</th><th>التصميم</th><th>الإضافات</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
         rows.map(function(o, i){
           var ex = []; try { ex = JSON.parse(o.extras || '[]'); } catch (e) {}
