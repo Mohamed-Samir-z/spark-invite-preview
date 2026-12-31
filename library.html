@@ -2389,6 +2389,8 @@ function mountAlbum(){
   try {
     var dots = document.querySelectorAll('#momD i');
     var embla = window.EmblaCarousel(node, { loop: true, align: 'start', dragFree: false });
+    window.__embla = embla;
+    setTimeout(function(){ try { embla.reInit(); } catch (e) {} }, 350);
     var sync = function(){
       var i = embla.selectedScrollSnap() % (dots.length || 1);
       dots.forEach(function(x, k){ x.classList.toggle('on', k === i); });
