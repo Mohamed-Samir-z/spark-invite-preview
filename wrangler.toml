@@ -1,0 +1,8 @@
+name = "spark-invite-preview"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "spark-invite-preview"
+database_id = "ee16b1ac-f5b2-491e-be4e-76da22d440a4"
