@@ -537,6 +537,136 @@ a{color:inherit;text-decoration:none}
 .cv-pap .ey{color:#8a6a34}
 .cv-pap .dt{color:#5b4525}
 
+/* ============ 31. balloons — بالونات ============ */
+.cv-bal{min-height:660px;padding:0 22px 34px;background:linear-gradient(180deg,#fdf4ef,#f8e7e3 46%,#f4dbd8);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden}
+.cv-bal .bl{position:absolute;bottom:-90px;border-radius:50% 50% 47% 47%;animation:balUp linear infinite;opacity:.92}
+.cv-bal .bl:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-3px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:6px solid rgba(90,50,45,.22)}
+.cv-bal .bl:before{content:"";position:absolute;left:50%;bottom:-62px;width:1px;height:56px;background:rgba(90,50,45,.18)}
+@keyframes balUp{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-800px) rotate(3deg)}}
+.cv-bal .hang{position:relative;z-index:3;padding:9px 9px 30px;background:#fffdf9;box-shadow:0 22px 46px rgba(90,50,45,.24);transform:rotate(-1.8deg)}
+.cv-bal .hang img{display:block;width:224px;height:284px;object-fit:cover;object-position:50% 30%}
+.cv-bal .hang span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:9.5px;letter-spacing:.14em;color:#a06a63}
+.cv-bal .cap{position:relative;z-index:3;text-align:center;margin-top:20px}
+.cv-bal .ey{color:#b4756c}
+.cv-bal .dt{color:#5a3a36}
+.cv-bal .vnu{font-size:10.5px;color:#7d5450;margin-top:9px}
+
+/* ============ 32. twinkle — نجوم بتلمع ============ */
+.cv-twk{min-height:660px;padding:26px 22px 30px;background:radial-gradient(120% 80% at 50% 6%,#1b2450 0%,#0d1230 46%,#06081c 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-twk .sky{position:absolute;inset:0;opacity:.5;animation:twk 4.4s ease-in-out infinite}
+.cv-twk .sky.a{background-image:radial-gradient(1.6px 1.6px at 14% 16%,#fff 50%,transparent),radial-gradient(1.3px 1.3px at 38% 9%,#ffe9a8 50%,transparent),radial-gradient(1.4px 1.4px at 62% 14%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 86% 8%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 8% 34%,#ffe9a8 50%,transparent),radial-gradient(1.2px 1.2px at 92% 30%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 24% 62%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 78% 70%,#fff 50%,transparent)}
+.cv-twk .sky.b{background-image:radial-gradient(1.3px 1.3px at 26% 22%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 54% 6%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 74% 26%,#ffe9a8 50%,transparent),radial-gradient(1.4px 1.4px at 12% 52%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 88% 48%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 44% 84%,#ffe9a8 50%,transparent),radial-gradient(1.2px 1.2px at 68% 88%,#fff 50%,transparent);animation-duration:6.2s;animation-delay:-2.1s}
+@keyframes twk{0%,100%{opacity:.28}50%{opacity:.95}}
+.cv-twk .shoot{position:absolute;top:70px;left:-80px;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.85);animation:shoot 7s ease-in infinite}
+.cv-twk .shoot:after{content:"";position:absolute;right:2px;top:0;width:88px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85))}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}6%{opacity:1}20%{transform:translate(320px,150px);opacity:0}100%{transform:translate(320px,150px);opacity:0}}
+.cv-twk .oval{position:relative;z-index:2;width:250px;height:328px;border-radius:50%/44%;overflow:hidden;border:1px solid rgba(232,200,119,.55);box-shadow:0 0 0 9px rgba(232,200,119,.07),0 26px 60px rgba(0,0,0,.55)}
+.cv-twk .oval img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.94) brightness(.96)}
+.cv-twk .oval:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,28,.88),transparent 52%)}
+.cv-twk .cap{position:relative;z-index:3;margin-top:-56px;text-align:center}
+.cv-twk .ey{color:#e8c877}
+.cv-twk .nm{color:#f8efd6;background:linear-gradient(90deg,#f8efd6 18%,#fffdf2 38%,#e8c877 52%,#f8efd6 72%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 6s linear infinite}
+.cv-twk .dt{color:#cbd2ea;margin-top:6px}
+.cv-twk .vnu{font-size:10.5px;color:#a8b2d4;margin-top:9px}
+
+/* ============ 33. bloom — زهور بتتفتح ============ */
+.cv-blm{min-height:660px;padding:26px 22px 30px;background:radial-gradient(100% 70% at 50% 0%,#f9fbf3,#eef3e6 55%,#e2ebd6);display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;text-align:center}
+.cv-blm .ring{position:absolute;top:36px;left:50%;width:280px;height:280px;margin-left:-140px;animation:papsun 44s linear infinite}
+.cv-blm .ring i{position:absolute;top:50%;left:50%;width:62px;height:94px;margin:-47px 0 0 -31px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(180deg,rgba(125,156,106,.45),rgba(125,156,106,.1))}
+.cv-blm .fall{position:absolute;top:-24px;width:9px;height:13px;border-radius:50% 0 50% 0;background:rgba(125,156,106,.55);animation:fallB linear infinite}
+@keyframes fallB{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(700px) rotate(220deg);opacity:0}}
+.cv-blm .photo{position:relative;z-index:2;margin-top:58px;width:206px;height:206px;border-radius:50%;overflow:hidden;border:6px solid #fbfdf7;box-shadow:0 20px 44px rgba(70,92,58,.28)}
+.cv-blm .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cv-blm .cap{position:relative;z-index:3;margin-top:30px}
+.cv-blm .ey{color:#7d9c6a}
+.cv-blm .nm{color:#22331f}
+.cv-blm .dt{color:#3c5033}
+.cv-blm .vnu{font-size:10.5px;color:#5c7050;margin-top:9px}
+
+/* ============ 34. hearts — قلوب ============ */
+.cv-hrt{min-height:660px;padding:0 22px 34px;background:#fdeef1;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.cv-hrt .top{position:relative;width:calc(100% + 44px);height:356px;margin:0 -22px;overflow:hidden}
+.cv-hrt .top img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.cv-hrt .top:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(253,238,241,0) 38%,rgba(253,238,241,.75) 78%,#fdeef1 98%)}
+.cv-hrt .h{position:absolute;bottom:-20px;color:#d98fa4;animation:hup linear infinite;line-height:1}
+@keyframes hup{0%{transform:translateY(0) scale(.7);opacity:0}14%{opacity:.9}100%{transform:translateY(-400px) scale(1.15);opacity:0}}
+.cv-hrt .card{position:relative;z-index:3;margin-top:-92px;background:#fffafb;padding:24px 24px 24px;box-shadow:0 22px 48px rgba(120,60,80,.16);text-align:center;max-width:288px}
+.cv-hrt .card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,106,134,.35);pointer-events:none}
+.cv-hrt .mono{width:54px;height:54px;border-radius:50%;background:#c96a86;color:#fff;font-family:'Aref Ruqaa',serif;font-size:19px;display:flex;align-items:center;justify-content:center;margin:-50px auto 14px;box-shadow:0 10px 24px rgba(160,70,95,.35);border:3px solid #fffafb;position:relative;z-index:2}
+.cv-hrt .ey{color:#b9647d}
+.cv-hrt .nm{color:#3d1f2a}
+.cv-hrt .dt{color:#6a3a48}
+.cv-hrt .vnu{font-size:10.5px;color:#8a5462;margin-top:9px}
+
+/* ============ 35. ripple — دايرة ماء ============ */
+.cv-rip{min-height:660px;padding:34px 22px 32px;background:radial-gradient(120% 80% at 50% 18%,#0f4c58 0%,#08303a 55%,#041c23 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-rip .rw{position:relative;width:266px;height:266px;display:flex;align-items:center;justify-content:center}
+.cv-rip .rr{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(143,214,210,.45);animation:rip 4.8s ease-out infinite}
+.cv-rip .rr:nth-child(2){animation-delay:1.2s}
+.cv-rip .rr:nth-child(3){animation-delay:2.4s}
+.cv-rip .rr:nth-child(4){animation-delay:3.6s}
+@keyframes rip{0%{transform:scale(.58);opacity:0}16%{opacity:.8}100%{transform:scale(1.14);opacity:0}}
+.cv-rip .ring2{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(143,214,210,.42);animation:papsun 46s linear infinite}
+.cv-rip .med{position:relative;width:194px;height:194px;border-radius:50%;overflow:hidden;border:3px solid rgba(214,246,244,.85);box-shadow:0 0 52px rgba(120,220,225,.35)}
+.cv-rip .med img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cv-rip .cap{position:relative;z-index:3;margin-top:26px}
+.cv-rip .ey{color:#8fd6d2}
+.cv-rip .nm{color:#eafbfd;text-shadow:0 2px 18px rgba(0,30,35,.55)}
+.cv-rip .dt{color:#c6e8ea}
+.cv-rip .vnu{font-size:10.5px;color:#9fc9cc;margin-top:9px}
+
+/* ============ 36. ribbons — شرايط ============ */
+.cv-rbn{min-height:660px;padding:0 22px 34px;background:linear-gradient(180deg,#fdf7ec,#fbf3e4 60%,#f6ead4);display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.cv-rbn .ph{position:relative;z-index:2;width:100%;max-width:300px;margin-top:46px;padding:8px;background:#fffdf7;box-shadow:0 20px 44px rgba(120,90,50,.22);transform:rotate(1.2deg)}
+.cv-rbn .ph img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 30%}
+.cv-rbn .ph svg{position:absolute;left:-18px;top:-14px;width:calc(100% + 36px);height:calc(100% + 28px);pointer-events:none;overflow:visible}
+.cv-rbn .ph svg path{fill:none;stroke:#b08a4a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 4.4s ease-in-out infinite alternate}
+.cv-rbn .ph svg path.p2{stroke:#d9bd8a;stroke-width:1.6;animation-delay:-2.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cv-rbn .banner{position:relative;z-index:3;margin-top:30px;background:#b08a4a;color:#fffdf7;padding:15px 30px;text-align:center;box-shadow:0 16px 32px rgba(120,90,50,.3)}
+.cv-rbn .banner .nm{color:#fffdf7;font-size:32px}
+.cv-rbn .banner .nm i{color:#f4e3c2}
+.cv-rbn .banner:before,.cv-rbn .banner:after{content:"";position:absolute;top:0;bottom:0;width:24px;background:#a07c40;animation:flut 2.8s ease-in-out infinite}
+.cv-rbn .banner:before{left:-20px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34% 50%)}
+.cv-rbn .banner:after{right:-20px;clip-path:polygon(0 0,100% 0,66% 50%,100% 100%,0 100%);animation-delay:-1.4s}
+@keyframes flut{0%,100%{transform:skewY(7deg)}50%{transform:skewY(-7deg)}}
+.cv-rbn .cap{position:relative;z-index:3;text-align:center;margin-top:26px}
+.cv-rbn .ey{color:#a07c40}
+.cv-rbn .dt{color:#4a3a22}
+.cv-rbn .vnu{font-size:10.5px;color:#7a6440;margin-top:9px}
+
+/* ============ 37. sparkle — شرارة ============ */
+.cv-spk{min-height:660px;padding:34px 22px 32px;background:radial-gradient(110% 70% at 50% 24%,#241a10 0%,#100c08 52%,#060403 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-spk .ray{position:absolute;top:50%;left:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(216,178,100,.45) 0deg 1.6deg,transparent 1.6deg 15deg);
+ -webkit-mask:radial-gradient(circle,transparent 0 25%,#000 33% 100%);mask:radial-gradient(circle,transparent 0 25%,#000 33% 100%);
+ animation:papsun 26s linear infinite}
+.cv-spk .ray.b{width:246px;height:246px;margin:-123px 0 0 -123px;animation:papsun 17s linear infinite reverse;background:repeating-conic-gradient(from 0deg,rgba(248,239,216,.38) 0deg 1.2deg,transparent 1.2deg 22deg)}
+.cv-spk .dia{position:relative;z-index:3;width:188px;height:188px;overflow:hidden;transform:rotate(45deg);border:1px solid rgba(216,178,100,.6);box-shadow:0 0 0 7px rgba(216,178,100,.1),0 24px 52px rgba(0,0,0,.65)}
+.cv-spk .dia img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:rotate(-45deg) scale(1.44)}
+.cv-spk .cap{position:relative;z-index:3;margin-top:72px}
+.cv-spk .ey{color:#d8b264;letter-spacing:.3em}
+.cv-spk .nm{color:#f8efd8}
+.cv-spk .dt{color:#d9c9a6}
+.cv-spk .vnu{font-size:10.5px;color:#b9a37a;margin-top:9px}
+
+/* ============ 38. butterflies — فراشات ============ */
+.cv-bfy{min-height:660px;padding:0 22px 34px;background:linear-gradient(180deg,#f6fafc,#e9f0f4 58%,#dde8ee);display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.cv-bfy .top{position:relative;width:calc(100% + 44px);height:346px;margin:0 -22px;overflow:hidden;border-radius:0 0 46% 46%/0 0 20% 20%}
+.cv-bfy .top img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cv-bfy .top:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(246,250,252,0) 52%,rgba(233,240,244,.9) 96%)}
+.cv-bfy .bf{position:absolute;width:26px;height:22px;animation:flit 10s ease-in-out infinite}
+.cv-bfy .bf i{position:absolute;top:0;width:12px;height:22px;border-radius:60% 40% 55% 45%/70% 60% 40% 30%;background:rgba(111,150,168,.8);transform-origin:right center;animation:wing .32s ease-in-out infinite alternate}
+.cv-bfy .bf i.r{right:0;left:auto;transform-origin:left center}
+.cv-bfy .bf:after{content:"";position:absolute;left:12px;top:4px;width:2px;height:15px;border-radius:2px;background:rgba(40,60,72,.6)}
+@keyframes wing{from{transform:scaleX(.4)}to{transform:scaleX(1)}}
+@keyframes flit{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(32px,-22px) rotate(8deg)}50%{transform:translate(62px,6px) rotate(-4deg)}75%{transform:translate(24px,24px) rotate(10deg)}100%{transform:translate(0,0) rotate(-6deg)}}
+.cv-bfy .cap{position:relative;z-index:3;text-align:center;margin-top:-52px}
+.cv-bfy .ey{color:#6f96a8}
+.cv-bfy .nm{color:#1d2a33}
+.cv-bfy .dt{color:#37505c}
+.cv-bfy .vnu{font-size:10.5px;color:#587a8a;margin-top:9px}
+
 /* ============ opener v2 — card + design-specific reveal ============ */
 .op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
 .op .art{position:absolute;inset:0;background-size:cover;background-position:50% 38%;filter:blur(6px) brightness(.5);transform:scale(1.06)}
@@ -959,7 +1089,48 @@ var DES = [
   { id:'papyrus', nm:'فرعوني', cat:'مصري', price:449, lay:'papyrus', cov:'scroll', body:'frames',
     p:{bg:'#efe3c8', ink:'#4a3418', ac:'#a3813f', sf:'rgba(163,129,63,.1)', line:'rgba(120,85,35,.28)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
-    tag:'دعوة فرح', note:'ورق بردي ورموز فرعونية وشمس' }
+    tag:'دعوة فرح', note:'ورق بردي ورموز فرعونية وشمس' },
+  /* ===== دفعة رسوم متحركة — ٨ ===== */
+  { id:'balloons', nm:'بالونات', cat:'رسوم متحركة', price:449, lay:'balloons', cov:'bubbles', body:'cards',
+    p:{bg:'#fdf4ef', ink:'#3a2028', ac:'#d4736f', sf:'rgba(212,115,111,.09)', line:'rgba(212,115,111,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'بالونات بتطلع لفوق والصورة معلّقة' },
+
+  { id:'twinkle', nm:'نجوم بتلمع', cat:'رسوم متحركة', price:449, lay:'twinkle', cov:'starwish', body:'minimal',
+    p:{bg:'#0d1230', ink:'#f5eeda', ac:'#e8c877', sf:'rgba(232,200,119,.1)', line:'rgba(232,200,119,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
+    tag:'دعوة فرح', note:'سما بتلمع وشهاب بيعدي واسم بيلمع' },
+
+  { id:'bloom', nm:'زهور بتتفتح', cat:'رسوم متحركة', price:449, lay:'bloom', cov:'bloom', body:'frames',
+    p:{bg:'#f4f7ef', ink:'#22331f', ac:'#7d9c6a', sf:'rgba(125,156,106,.1)', line:'rgba(125,156,106,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
+    tag:'دعوة فرح', note:'بتلات بتلف حوالين الصورة وبتنزل' },
+
+  { id:'hearts', nm:'قلوب', cat:'رسوم متحركة', price:449, lay:'hearts', cov:'petals', body:'letters',
+    p:{bg:'#fdeef1', ink:'#3d1f2a', ac:'#c96a86', sf:'rgba(201,106,134,.1)', line:'rgba(201,106,134,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'قلوب بتطلع فوق صورة كاملة العرض' },
+
+  { id:'ripple', nm:'دايرة ماء', cat:'رسوم متحركة', price:279, lay:'ripple', cov:'wave', body:'bands',
+    p:{bg:'#0b3a44', ink:'#eafbfd', ac:'#8fd6d2', sf:'rgba(143,214,210,.1)', line:'rgba(143,214,210,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
+    tag:'دعوة فرح', note:'موجات دايرة بتتوسع حوالين الصورة' },
+
+  { id:'ribbons', nm:'شرايط', cat:'رسوم متحركة', price:449, lay:'ribbons', cov:'ribbon', body:'stubs',
+    p:{bg:'#fbf3e4', ink:'#3a2a18', ac:'#b08a4a', sf:'rgba(176,138,74,.1)', line:'rgba(176,138,74,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
+    tag:'دعوة فرح', note:'شريط بيترسم حوالين الصورة وبانر بيتمايل' },
+
+  { id:'sparkle', nm:'شرارة', cat:'رسوم متحركة', price:749, lay:'sparkle', cov:'sparks', body:'mosaic',
+    p:{bg:'#100c08', ink:'#f8efd8', ac:'#d8b264', sf:'rgba(216,178,100,.1)', line:'rgba(216,178,100,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
+    tag:'دعوة فرح', note:'صورة معيّن وأشعة بتلف عكس بعض' },
+
+  { id:'butterflies', nm:'فراشات', cat:'رسوم متحركة', price:449, lay:'butterflies', cov:'silk', body:'chapters',
+    p:{bg:'#f2f6f8', ink:'#1d2a33', ac:'#6f96a8', sf:'rgba(111,150,168,.1)', line:'rgba(111,150,168,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
+    tag:'دعوة فرح', note:'فراشات بترفرف فوق صورة مقوّسة' }
+
 ];
 
 var DATA = {
@@ -1149,6 +1320,54 @@ function renderCover(d){
       '<div class="sunwrap"><div class="sun"></div><div class="disc"><img src="' + img + '" alt=""></div>' + lotusSVG() + '</div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
       '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'balloons': {
+      var bcs = [['#e8928e',30],['#f3c98b',22],['#c98ba8',26],['#8fb8c9',19],['#e8b0a4',24]];
+      var bhtml = '';
+      bcs.forEach(function(b, i){
+        bhtml += '<span class="bl" style="left:' + (6 + i * 19) + '%;width:' + b[1] + 'px;height:' + Math.round(b[1] * 1.22) + 'px;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.72),rgba(255,255,255,0) 56%),' + b[0] + ';animation-duration:' + (13 + i * 3) + 's;animation-delay:-' + (i * 2.6) + 's"></span>';
+      });
+      return '<div class="cv cv-bal">' + bhtml +
+        '<div class="hang"><img src="' + img + '" alt=""><span>' + DATA.arDate + '</span></div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    }
+    case 'twinkle': return '<div class="cv cv-twk"><div class="sky a"></div><div class="sky b"></div><span class="shoot"></span>' +
+      '<div class="oval"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'bloom': {
+      var pr = '', fl = '';
+      for (var pi = 0; pi < 8; pi++){ pr += '<i style="transform:rotate(' + (pi * 45) + 'deg) translateY(-94px) rotate(' + (-pi * 45) + 'deg)"></i>'; }
+      for (var fi = 0; fi < 8; fi++){ fl += '<span class="fall" style="left:' + (5 + fi * 12) + '%;animation-duration:' + (9 + fi * 1.1) + 's;animation-delay:-' + (fi * 1.6) + 's"></span>'; }
+      return '<div class="cv cv-blm"><div class="ring">' + pr + '</div>' + fl +
+        '<div class="photo"><img src="' + img + '" alt=""></div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    }
+    case 'hearts': {
+      var hs = '';
+      for (var hi = 0; hi < 7; hi++){
+        hs += '<span class="h" style="left:' + (8 + hi * 13) + '%;font-size:' + (11 + (hi % 3) * 5) + 'px;animation-duration:' + (8 + hi * 1.4) + 's;animation-delay:-' + (hi * 1.7) + 's">\u2665</span>';
+      }
+      return '<div class="cv cv-hrt"><div class="top"><img src="' + img + '" alt="">' + hs + '</div>' +
+        '<div class="card"><div class="mono">' + DATA.g.charAt(0) + ' \u00b7 ' + DATA.b.charAt(0) + '</div>' +
+        '<div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    }
+    case 'ripple': return '<div class="cv cv-rip"><div class="rw"><span class="rr"></span><span class="rr"></span><span class="rr"></span><span class="rr"></span>' +
+      '<div class="med"><img src="' + img + '" alt=""></div><div class="ring2"></div></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'ribbons': return '<div class="cv cv-rbn"><div class="ph"><img src="' + img + '" alt="">' +
+      '<svg viewBox="0 0 320 290" preserveAspectRatio="none"><path d="M0 20 C 84 4, 150 40, 320 12"/><path class="p2" d="M0 268 C 92 250, 168 286, 320 254"/></svg></div>' +
+      '<div class="banner">' + nm + '</div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'sparkle': return '<div class="cv cv-spk"><div class="ray a"></div><div class="ray b"></div>' +
+      '<div class="dia"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'butterflies': {
+      var bfs = [[14, 58], [68, 168], [34, 250]], bh = '';
+      bfs.forEach(function(b, i){
+        bh += '<div class="bf" style="left:' + b[0] + '%;top:' + b[1] + 'px;animation-duration:' + (10 + i * 2) + 's;animation-delay:-' + (i * 2.4) + 's"><i></i><i class="r"></i></div>';
+      });
+      return '<div class="cv cv-bfy"><div class="top"><img src="' + img + '" alt="">' + bh + '</div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    }
   }
   return '<div class="cv">' + nm + '</div>';
 }
