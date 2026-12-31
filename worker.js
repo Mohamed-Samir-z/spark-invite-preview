@@ -8,6 +8,36 @@ const J = (o, s) => new Response(JSON.stringify(o), {
   headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, H)
 });
 
+
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function b64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+async function pbkdf2(pass, saltB64, iters) {
+  const salt = Uint8Array.from(atob(saltB64), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: iters, hash: 'SHA-256' }, key, 256);
+  return b64(bits);
+}
+function safeEq(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function ipHash(req) {
+  const ip = req.headers.get('cf-connecting-ip') || '0.0.0.0';
+  return sha256hex(ip + '|spark');
+}
+async function adminFrom(req, env) {
+  const h = req.headers.get('authorization') || '';
+  const t = h.replace(/^Bearer\s+/i, '');
+  if (!t) return null;
+  const th = await sha256hex(t);
+  return env.DB.prepare('SELECT a.id, a.username FROM admin_sessions s JOIN admins a ON a.id=s.admin_id WHERE s.token_hash=? AND s.expires_at>datetime(\'now\')').bind(th).first();
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
@@ -40,12 +70,83 @@ export default {
       const g = await env.DB.prepare('SELECT id,code FROM guests WHERE token=?').bind(t).first();
       if (!g) return J({ error: 'not_found' }, 404);
       const s = st === 'yes' ? Math.min(10, Math.max(1, parseInt(b.seats, 10) || 1)) : 0;
-      await env.DB.prepare('UPDATE guests SET status=?, seats=?, responded_at=datetime(\'now\') WHERE id=?').bind(st, s, g.id).run();
+      await env.DB.prepare("UPDATE guests SET status=?, seats=?, responded_at=datetime('now') WHERE id=?").bind(st, s, g.id).run();
       await env.DB.prepare('INSERT INTO rsvp_events (id,guest_id,action,seats) VALUES (?,?,?,?)').bind('r' + Date.now(), g.id, st, s).run();
       return J({ ok: true, code: g.code, seats: s, status: st });
     }
 
+
+    if (p === '/api/admin/bootstrap' && req.method === 'POST') {
+      const n = await env.DB.prepare("SELECT count(*) AS c FROM admins").first();
+      if (n && n.c > 0) return J({ error: 'already_set' }, 409);
+      const b = await req.json().catch(() => ({}));
+      if (!b.password || String(b.password).length < 12) return J({ error: 'weak' }, 400);
+      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+      const iters = 150000;
+      const hash = await pbkdf2(String(b.password), salt, iters);
+      await env.DB.prepare("INSERT INTO admins (id,username,pass_hash,salt,iters) VALUES (?,?,?,?,?)").bind('adm-1', 'admin', hash, salt, iters).run();
+      return J({ ok: true });
+    }
+
+    if (p === '/api/admin/login' && req.method === 'POST') {
+      const ih = await ipHash(req);
+      const since = new Date(Date.now() - 15 * 60 * 1000).toISOString().replace('T', ' ').slice(0, 19);
+      const fails = await env.DB.prepare("SELECT count(*) AS c FROM login_attempts WHERE ip_hash=? AND ok=0 AND at>?").bind(ih, since).first();
+      if (fails && fails.c >= 5) return J({ error: 'locked' }, 429);
+      const b = await req.json().catch(() => ({}));
+      const a = await env.DB.prepare("SELECT * FROM admins WHERE username='admin'").first();
+      let ok = false;
+      if (a && b.password) {
+        const h = await pbkdf2(String(b.password), a.salt, a.iters);
+        ok = safeEq(h, a.pass_hash);
+      }
+      await env.DB.prepare("INSERT INTO login_attempts (ip_hash,ok,at) VALUES (?,?,datetime('now'))").bind(ih, ok ? 1 : 0).run();
+      if (!ok) return J({ error: 'bad' }, 401);
+      const tok = b64(crypto.getRandomValues(new Uint8Array(32))).replace(/[^A-Za-z0-9]/g, '').slice(0, 40);
+      await env.DB.prepare("INSERT INTO admin_sessions (id,admin_id,token_hash,expires_at,ip_hash) VALUES (?,?,?,datetime('now','+7 days'),?)").bind('as-' + Date.now(), a.id, await sha256hex(tok), ih).run();
+      return J({ ok: true, token: tok });
+    }
+
+    if (p.startsWith('/api/admin/') && req.method === 'GET') {
+      const who = await adminFrom(req, env);
+      if (!who) return J({ error: 'unauthorized' }, 401);
+      if (p === '/api/admin/stats') {
+        const g = await env.DB.prepare("SELECT count(*) AS total, sum(case when status='yes' then 1 else 0 end) AS yes, sum(case when status='no' then 1 else 0 end) AS no, sum(case when status='pending' then 1 else 0 end) AS pending, sum(case when status='yes' then seats else 0 end) AS seats FROM guests").first();
+        const e = await env.DB.prepare("SELECT count(*) AS events FROM rsvp_events").first();
+        const l = await env.DB.prepare("SELECT count(*) AS logins FROM login_attempts WHERE ok=1").first();
+        return J({ stats: { guests: g, events: e.events, logins: l.logins } });
+      }
+      if (p === '/api/admin/guests') {
+        const r = await env.DB.prepare("SELECT g.id,g.name,g.status,g.seats,g.code,g.responded_at, (SELECT count(*) FROM rsvp_events ev WHERE ev.guest_id=g.id) AS events FROM guests g ORDER BY g.created_at DESC").all();
+        return J({ guests: r.results });
+      }
+      if (p === '/api/admin/invitations') {
+        const r = await env.DB.prepare("SELECT id,slug,status,created_at FROM invitations ORDER BY created_at DESC").all();
+        return J({ invitations: r.results });
+      }
+      if (p === '/api/admin/orders') return J({ orders: [], revenue: 0 });
+      return J({ error: 'not_found' }, 404);
+    }
+
+    if (p === '/api/admin/initdb') {
+      if (u.searchParams.get('key') !== 'sparkinit2027') return J({ error: 'forbidden' }, 403);
+      const S2 = [
+        "CREATE TABLE IF NOT EXISTS admins (id TEXT PRIMARY KEY, username TEXT UNIQUE, pass_hash TEXT, salt TEXT, iters INTEGER, created_at TEXT DEFAULT (datetime('now')));",
+        "CREATE TABLE IF NOT EXISTS admin_sessions (id TEXT PRIMARY KEY, admin_id TEXT, token_hash TEXT UNIQUE, expires_at TEXT, ip_hash TEXT, created_at TEXT DEFAULT (datetime('now')));",
+        "CREATE TABLE IF NOT EXISTS login_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, ip_hash TEXT, ok INTEGER, at TEXT DEFAULT (datetime('now')));"
+      ].join(' ');
+      await env.DB.exec(S2);
+      return J({ ok: true });
+    }
+
+    if (p.startsWith('/api/guest/')) {
+      const t = p.slice(11);
+      const g = await env.DB.prepare('SELECT name,status,seats,code FROM guests WHERE token=?').bind(t).first();
+      return g ? J({ guest: g }) : J({ error: 'not_found' }, 404);
+    }
+
     if (p === '/api/dash') {
+      if (u.searchParams.get('key') !== 'sparkdash2027') return J({ error: 'unauthorized' }, 401);
       const r = await env.DB.prepare('SELECT id,name,status,seats,code,responded_at FROM guests ORDER BY id').all();
       const e = await env.DB.prepare('SELECT guest_id,action,seats,created_at FROM rsvp_events ORDER BY created_at DESC LIMIT 10').all();
       return J({ guests: r.results, events: e.results });
