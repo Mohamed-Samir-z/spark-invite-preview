@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الأسعار · Spark Invite</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="ui-fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  body{background:var(--bg)}
+  .wrap{max-width:820px;margin:0 auto;padding:22px 18px 60px}
+  h1{font-size:24px;margin-bottom:6px}
+  .sub{font-size:12.5px;color:var(--mu);margin-bottom:20px}
+  .card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .card h3{font-size:14px;margin-bottom:12px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border:0}
+  .row label{font-size:13px}
+  .row input[type=number]{width:104px;text-align:center}
+  input,select{font-family:inherit;font-size:13px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--tx)}
+  .sw{width:44px;height:26px;border-radius:99px;border:1px solid var(--line);background:#ddd;position:relative;cursor:pointer;flex:none}
+  .sw:after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .sw.on{background:var(--ac)}.sw.on:after{right:22px}
+  .btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-size:14px;font-weight:600;cursor:pointer;width:100%}
+  .preview{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:12.5px;line-height:2}
+  .preview b{color:var(--ac)}
+  .strike{text-decoration:line-through;color:var(--mu);font-size:11.5px;margin-inline-start:6px}
+  .ok{font-size:12px;color:#1a7f4b;margin-top:8px;min-height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة الأسعار</h1>
+  <div class="sub">كل رقم هنا بيتحفظ في D1 وبيظهر في كل الصفحات ورسالة الواتساب فورًا. من غير كود.</div>
+
+  <div class="card">
+    <h3>العملة وإظهار الأسعار</h3>
+    <div class="row"><label>العملة</label>
+      <select id="currency"><option value="ج.م">ج.م</option><option value="د.أ">د.أ</option><option value="$">$</option><option value="ر.س">ر.س</option><option value="د.إ">د.إ</option></select>
+    </div>
+    <div class="row"><label>إخفاء كل الأسعار (كل زرار يبقى «كلّمنا على واتساب»)</label><button class="sw" id="hide"></button></div>
+  </div>
+
+  <div class="card">
+    <h3>الأسعار الأساسية</h3>
+    <div class="row"><label>السعر الأساسي (كتابة)</label><input type="number" id="base" min="0"></div>
+    <div class="row"><label>إضافة صورة</label><input type="number" id="addImage" min="0"></div>
+    <div class="row"><label>إضافة صوت</label><input type="number" id="addAudio" min="0"></div>
+    <div class="row"><label>إضافة فيديو</label><input type="number" id="addVideo" min="0"></div>
+    <div class="row"><label>خدمة تخزين صور الضيوف (درايف سبارك)</label><input type="number" id="driveStorage" min="0"></div>
+    <div class="row"><label>باقة ١ (موقع فرح كامل)</label><input type="number" id="t0" min="0"></div>
+    <div class="row"><label>باقة ٢ (خدمة المعازيم)</label><input type="number" id="t1" min="0"></div>
+    <div class="row"><label>باقة ٣ (الموقع + تصميم مخصص)</label><input type="number" id="t2" min="0"></div>
+    <div class="row"><label>باقة ٤ (كل حاجة)</label><input type="number" id="t3" min="0"></div>
+  </div>
+
+  <div class="card">
+    <h3>الخصومات</h3>
+    <div class="row"><label>نوع الخصم العام</label>
+      <select id="discountType"><option value="pct">نسبة %</option><option value="amount">مبلغ ثابت</option></select>
+    </div>
+    <div class="row"><label>خصم على الكل</label><input type="number" id="discountAll" min="0"></div>
+    <div class="row"><label>خصم على السعر الأساسي %</label><input type="number" id="d_base" min="0" max="100"></div>
+    <div class="row"><label>خصم على إضافة الصورة %</label><input type="number" id="d_addImage" min="0" max="100"></div>
+    <div class="row"><label>خصم على الصوت %</label><input type="number" id="d_addAudio" min="0" max="100"></div>
+    <div class="row"><label>خصم على الفيديو %</label><input type="number" id="d_addVideo" min="0" max="100"></div>
+    <div class="row"><label>خصم على تخزين الصور %</label><input type="number" id="d_driveStorage" min="0" max="100"></div>
+  </div>
+
+  <div class="card">
+    <h3>معاينة فورية</h3>
+    <div class="preview" id="pv"></div>
+    <div class="ok" id="ok"></div>
+  </div>
+
+  <button class="btn" id="save">احفظ الأسعار</button>
+</div>
+
+<script>
+(function(){
+  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var KEY='sparkdash2027';
+  var S={};
+  var $=function(i){return document.getElementById(i)};
+  function money(n){
+    var v=Math.round(n*100)/100;
+    return (Number.isInteger(v)?v:v.toFixed(2))+' '+S.currency;
+  }
+  function net(price,disc){
+    var p=Number(price)||0, d=Number(disc)||0;
+    p=p*(1-d/100);
+    if(Number(S.discountAll)>0){ p = S.discountType==='amount' ? Math.max(0,p-Number(S.discountAll)) : p*(1-Number(S.discountAll)/100); }
+    return Math.max(0,Math.round(p));
+  }
+  function gross(price,disc){ return Math.round((Number(price)||0)); }
+  function paint(){
+    var b=net(S.base,S.disc.base), bi=net(S.addImage,S.disc.addImage), ba=net(S.addAudio,S.disc.addAudio), bv=net(S.addVideo,S.disc.addVideo), bd=net(S.driveStorage,S.disc.driveStorage);
+    var g=b+bi+ba;
+    var strike=(gross(S.base,S.disc.base)+gross(S.addImage,S.disc.addImage)+gross(S.addAudio,S.disc.addAudio))>g ? '<span class="strike">'+money(gross(S.base,S.disc.base)+gross(S.addImage,S.disc.addImage)+gross(S.addAudio,S.disc.addAudio))+'</span>' : '';
+    if(S.hidePrices){
+      $('pv').innerHTML='الأسعار مخفية دلوقتي — كل زرار هيظهر <b>«كلّمنا على واتساب»</b> برسالة جاهزة، ومفيش أي رقم في أي صفحة.';
+    } else {
+      $('pv').innerHTML='الباقة الأساسية: <b>'+money(b)+'</b>'+strike+'<br>'+
+        '+ صورة: '+money(bi)+' · + صوت: '+money(ba)+' · + فيديو: '+money(bv)+'<br>'+
+        'تخزين صور الضيوف: '+money(bd)+'<br>'+
+        'مثال (أساسي + صورة + صوت): <b>'+money(g)+'</b>';
+    }
+  }
+  function load(){
+    fetch(API+'/api/settings').then(function(r){return r.json()}).then(function(d){
+      S=Object.assign({disc:{}},d.settings||{});
+      S.disc=Object.assign({base:0,addImage:0,addAudio:0,addVideo:0,driveStorage:0},S.disc||{});
+      ['currency','base','addImage','addAudio','addVideo','driveStorage','discountType','discountAll'].forEach(function(k){ if($(k)) $(k).value=S[k] });
+      ['base','addImage','addAudio','addVideo','driveStorage'].forEach(function(k){ if($('d_'+k)) $('d_'+k).value=S.disc[k]||0 });
+      (S.tiers||[]).forEach(function(v,i){ if($('t'+i)) $('t'+i).value=v });
+      $('hide').className='sw'+(S.hidePrices?' on':'');
+      paint();
+    }).catch(function(){ $('ok').textContent='مش قادر أقرأ الإعدادات من السيرفر' });
+  }
+  function read(){
+    ['currency','base','addImage','addAudio','addVideo','driveStorage','discountType','discountAll'].forEach(function(k){ if($(k)) S[k]=$(k).type==='number'?Number($(k).value):$(k).value });
+    S.tiers=[0,1,2,3].map(function(i){ return Number(($('t'+i)||{}).value)||0 });
+    S.disc={};
+    ['base','addImage','addAudio','addVideo','driveStorage'].forEach(function(k){ S.disc[k]=Number($('d_'+k).value)||0 });
+  }
+  document.addEventListener('input',function(){ read(); paint() });
+  document.addEventListener('change',function(){ read(); paint() });
+  $('hide').addEventListener('click',function(){ S.hidePrices=!S.hidePrices; this.className='sw'+(S.hidePrices?' on':''); paint(); });
+  $('save').addEventListener('click',function(){
+    read();
+    fetch(API+'/api/admin/settings?key='+KEY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(S)})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d.ok){ $('ok').textContent='اتحفظ ✓ — الأسعار دي هي اللي هتظهر في كل الصفحات'; }
+        else { $('ok').textContent='مش اتحفظ: '+(d.error||'خطأ') }
+      }).catch(function(){ $('ok').textContent='مش قادر أحفظ — جرّب تاني' });
+  });
+  load();
+})();
+</script>
+</body>
+</html>
