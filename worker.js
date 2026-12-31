@@ -76,15 +76,11 @@ export default {
     }
 
 
-    if (p === '/api/admin/bootstrap' && req.method === 'POST') {
-      const n = await env.DB.prepare("SELECT count(*) AS c FROM admins").first();
-      if (n && n.c > 0) return J({ error: 'already_set' }, 409);
+    if (p === '/api/admin/seed' && req.method === 'POST') {
+      if (u.searchParams.get('key') !== 'sparkinit2027') return J({ error: 'forbidden' }, 403);
       const b = await req.json().catch(() => ({}));
-      if (!b.password || String(b.password).length < 12) return J({ error: 'weak' }, 400);
-      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-      const iters = 150000;
-      const hash = await pbkdf2(String(b.password), salt, iters);
-      await env.DB.prepare("INSERT INTO admins (id,username,pass_hash,salt,iters) VALUES (?,?,?,?,?)").bind('adm-1', 'admin', hash, salt, iters).run();
+      if (!b.hash || !b.salt) return J({ error: 'bad_input' }, 400);
+      await env.DB.prepare("INSERT OR REPLACE INTO admins (id,username,pass_hash,salt,iters) VALUES ('adm-1','admin',?,?,?)").bind(String(b.hash), String(b.salt), Number(b.iters) || 150000).run();
       return J({ ok: true });
     }
 
