@@ -73,6 +73,10 @@ html.has-icons .fb{display:none}
 .mom .momdots{display:flex;gap:6px;justify-content:center;margin-top:10px}
 .mom .momdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .25s,background .25s;display:block}
 .mom .momdots i.on{width:16px;border-radius:99px;background:var(--ac)}
+.mom .moms > .momph{flex:0 0 76%;width:76%;aspect-ratio:1;border-radius:9px;border:1px dashed color-mix(in srgb,var(--ac) 38%,#fff);background:linear-gradient(155deg,#fff 0%,color-mix(in srgb,var(--ac) 13%,#fff) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ac)}
+.mom .moms > .momph svg{width:26px;height:26px;stroke-width:1.5;opacity:.5}
+.mom .moms > .momph span{font-size:10.5px;letter-spacing:.02em;opacity:.62}
+.inv.sk-letters .mom .momph,.inv.sk-minimal .mom .momph{border-radius:0}
 .map{border-radius:12px;background:var(--sf);border:1px solid var(--line);padding:15px;text-align:center;font-size:12px;margin-top:12px}
 .map b{display:block;font-size:13px;margin-bottom:5px;font-family:var(--fd)}
 .map .pin{color:var(--ac);font-size:17px;display:block;margin-bottom:6px}
@@ -2227,9 +2231,11 @@ function bubbles(){ var s = '', a = [[8,18,1],[22,12,2],[38,20,1],[54,10,3],[68,
 function renderBody(d){
   var rows = DATA.prog.map(function(r){ return '<div class="row"><span>' + r[1] + '</span><span class="tm">' + r[0] + '</span></div>'; }).join('');
   var momSrc = isBday(d) ? [BIMG.conf, BIMG.balloon, BIMG.bokeh, BIMG.spark] : ['couple','hall','hands','table'].map(function(k){ return IMG[k]; });
-  var mom = '<div class="momv" id="momV"><div class="moms" id="momS">' +
-    momSrc.map(function(u){ return '<img src="' + u + '" alt="">'; }).join('') +
-    '</div></div><div class="momdots" id="momD"><i class="on"></i><i></i><i></i><i></i></div>';
+  var momInner = isBday(d)
+    ? [0, 1, 2, 3].map(function(){ return '<div class="momph"><i data-lucide="image"></i><span>صورك هنا</span></div>'; }).join('')
+    : momSrc.map(function(u){ return '<img src="' + u + '" alt="">'; }).join('');
+  var mom = '<div class="momv" id="momV"><div class="moms" id="momS">' + momInner +
+    '</div></div><div class="momdots" id="momD"></div>';
   var thanks = DATA.thanks.map(function(t){ return '<div class="gift" style="display:block"><b>' + t[0] + '</b><span style="opacity:.8">' + t[1] + '</span></div>'; }).join('');
   return '' +
     (DATA.verse ? '<div class="sec" data-sec="verse"><h4>الآية</h4><div class="vrs">' +
@@ -2387,17 +2393,29 @@ function mountAlbum(){
   var node = document.getElementById('momS');
   if (!node || !window.EmblaCarousel) return;
   try {
-    var dots = document.querySelectorAll('#momD i');
+    var box = document.getElementById('momD');
     node.parentNode.setAttribute('dir', 'rtl');
     var embla = window.EmblaCarousel(node.parentNode, { loop: true, align: 'start', dragFree: false, direction: 'rtl' });
     window.__embla = embla;
-    setTimeout(function(){ try { embla.reInit(); } catch (e) {} }, 350);
-    var sync = function(){
-      var i = embla.selectedScrollSnap() % (dots.length || 1);
-      dots.forEach(function(x, k){ x.classList.toggle('on', k === i); });
+    var built = -1;
+    var build = function(){
+      var n = embla.scrollSnapList().length;
+      if (n === built || !box) return;
+      built = n; box.innerHTML = '';
+      for (var k = 0; k < n; k++) (function(kk){
+        var el = document.createElement('i');
+        el.addEventListener('click', function(){ embla.scrollTo(kk); });
+        box.appendChild(el);
+      })(k);
     };
-    embla.on('select', sync); embla.on('reInit', sync); sync();
-    dots.forEach(function(x, k){ x.addEventListener('click', function(){ embla.scrollTo(k); }); });
+    var sync = function(){
+      var kids = box ? box.children : [], i = embla.selectedScrollSnap() % (kids.length || 1);
+      for (var k = 0; k < kids.length; k++) kids[k].className = (k === i ? 'on' : '');
+    };
+    build(); sync();
+    embla.on('select', sync);
+    embla.on('reInit', function(){ build(); sync(); });
+    setTimeout(function(){ try { embla.reInit(); } catch (e) {} }, 350);
   } catch (e) {}
 }
 
