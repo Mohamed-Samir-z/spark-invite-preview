@@ -39,7 +39,9 @@ a{color:inherit;text-decoration:none}
 .inv .sec{padding:30px 22px;position:relative}
 .inv h4{font-size:10px;letter-spacing:.22em;color:var(--ac);margin-bottom:11px;font-weight:600}
 .inv h2{font-family:var(--fd);font-size:22px;line-height:1.5;margin-bottom:10px;font-weight:400}
-.inv p{font-size:13px;line-height:2;opacity:.9}
+.inv p{font-size:13px;line-height:2;opacity:.95}
+.inv .vrs{border:1px solid var(--line);background:var(--sf);border-radius:13px;padding:17px 15px 15px;text-align:center}
+.inv .vrs p{opacity:1}
 .nm{font-family:var(--fd);font-size:41px;line-height:1.4}
 .nm i{font-style:normal;color:var(--ac);font-size:26px;padding:0 4px;vertical-align:middle}
 .ey{font-size:9.5px;letter-spacing:.28em;opacity:.72;margin-bottom:9px}
@@ -66,10 +68,12 @@ a{color:inherit;text-decoration:none}
 .cv{position:relative;overflow:hidden}
 .cv-frame{min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 26px 0;background:radial-gradient(120% 90% at 50% 8%,#1b1712 0%,#0c0a08 55%,#070605 100%)}
 .cv-frame:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 34px);opacity:.5}
-.cv-frame .brz{position:relative;width:232px;padding:11px;border-radius:3px;background:linear-gradient(145deg,#c9a44c,#8c6b22 40%,#e6cd8d 60%,#8c6b22);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14) inset}
+.cv-frame .brz{position:relative;width:264px;padding:11px;border-radius:3px;background:linear-gradient(145deg,#c9a44c,#8c6b22 40%,#e6cd8d 60%,#8c6b22);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14) inset}
 .cv-frame .brz img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:sepia(.18) contrast(1.05)}
 .cv-frame .brz:after{content:"";position:absolute;inset:7px;border:1px solid rgba(0,0,0,.35);pointer-events:none}
-.cv-frame .cap{position:relative;margin-top:26px;text-align:center;z-index:2}
+.cv-frame .cap{position:relative;margin-top:20px;text-align:center;z-index:2}
+.cv-frame .vnu{font-size:10.5px;color:#cbb887;letter-spacing:.05em;margin-top:10px;opacity:.95}
+.cv-frame .orn2{color:#c9a44c;font-size:13px;letter-spacing:.5em;margin:12px 0 2px;opacity:.8}
 .cv-frame .tag{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(201,164,76,.45);border-radius:99px;padding:5px 14px;font-size:9px;letter-spacing:.22em;color:#c9a44c;margin-bottom:14px}
 .cv-frame .strip{position:relative;margin-top:auto;width:100%;display:flex;align-items:stretch;border-top:1px solid rgba(201,164,76,.35);background:rgba(201,164,76,.07);backdrop-filter:blur(4px)}
 .cv-frame .strip div{flex:1;padding:13px 8px;text-align:center;font-size:10.5px;color:#e8dcc0;line-height:1.7}
@@ -88,7 +92,9 @@ a{color:inherit;text-decoration:none}
 .cv-arch .wist.l{right:-72px;transform:rotate(-8deg)}
 .cv-arch .wist.r{left:-72px;transform:rotate(8deg) scaleX(-1)}
 .cv-arch .wist i{position:absolute;width:15px;height:15px;border-radius:50% 50% 50% 0;background:linear-gradient(160deg,#b7a0d6,#6d5590);opacity:.9;box-shadow:0 0 10px rgba(183,160,214,.45)}
-.cv-arch .cap{position:relative;z-index:3;text-align:center;margin-top:350px}
+.cv-arch .cap{position:relative;z-index:3;text-align:center;margin-top:330px}
+.cv-arch .vnu{font-size:10.5px;color:#d9c6ea;letter-spacing:.05em;margin-top:11px;opacity:.95}
+.cv-arch .orn2{color:#c7aede;font-size:12px;letter-spacing:.55em;margin:13px 0 1px;opacity:.85}
 .cv-arch .cap .nm{color:#f3e6f0}
 .cv-arch .sprig{width:74px;height:1px;background:linear-gradient(90deg,transparent,#c7aede,transparent);margin:14px auto}
 
@@ -112,12 +118,16 @@ a{color:inherit;text-decoration:none}
 .cv-ticket .stubs b{display:block;font-size:8px;letter-spacing:.14em;color:#d6b25e;margin-bottom:3px}
 
 /* ============ 4. paper — ورد مجفّف ============ */
-.cv-paper{min-height:650px;padding:38px 24px 30px;background:linear-gradient(165deg,#faf4e8,#f2e9d6 55%,#ebdfc6);color:#4a3a28;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-paper{min-height:660px;padding:34px 24px 28px;background:linear-gradient(165deg,#fdf9f0,#f4e9d3 52%,#e6d5b4);color:#3a2a16;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .cv-paper:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(150,120,80,.17) 1px,transparent 1px);background-size:4px 4px;opacity:.5}
 .cv-paper .deckle{position:absolute;inset:12px;border:1px solid rgba(160,130,90,.42);box-shadow:inset 0 0 44px rgba(160,130,90,.14);pointer-events:none}
 .cv-paper .sprig{position:absolute;width:130px;height:210px;pointer-events:none;opacity:.9}
 .cv-paper .sprig.tl{top:-4px;right:-16px;transform:rotate(9deg)}
 .cv-paper .sprig.br{bottom:-4px;left:-18px;transform:rotate(189deg)}
+.cv-paper .sprig.tr{top:-12px;left:-22px;transform:rotate(-14deg) scale(.86);opacity:.8}
+.cv-paper .sprig.bl{bottom:-14px;right:-24px;transform:rotate(172deg) scale(.8);opacity:.72}
+.cv-paper .vnu{font-size:11px;color:#6b5330;margin-top:11px;letter-spacing:.04em;font-weight:600}
+.cv-paper .band{position:absolute;bottom:0;left:0;right:0;padding:9px 0;text-align:center;font-size:9px;letter-spacing:.3em;color:#7a6038;background:linear-gradient(90deg,rgba(160,120,60,.06),rgba(160,120,60,.18),rgba(160,120,60,.06));border-top:1px solid rgba(150,115,65,.3)}
 .cv-paper .sprig .stem{position:absolute;top:34px;left:64px;width:1.5px;height:150px;background:linear-gradient(#b3a179,#8d7a55);transform:rotate(-7deg);border-radius:2px}
 .cv-paper .sprig .pet{position:absolute;border-radius:60% 40% 55% 45%;background:radial-gradient(circle at 34% 28%,#d7bb8f,#a5854f 72%)}
 .cv-paper .sprig .bud{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#e2cba6,#9a7a4a)}
@@ -127,23 +137,27 @@ a{color:inherit;text-decoration:none}
 .cv-paper .snap .tape{position:absolute;width:46px;height:15px;background:rgba(228,211,172,.8);box-shadow:0 1px 3px rgba(120,90,50,.22)}
 .cv-paper .snap .tape.a{top:-8px;right:-10px;transform:rotate(24deg)}
 .cv-paper .snap .tape.b{bottom:16px;left:-15px;transform:rotate(-38deg)}
-.cv-paper .nm{font-size:37px;color:#42321f;line-height:1.5;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.cv-paper .nm{font-size:47px;color:#2e1f0d;line-height:1.42;text-shadow:0 1px 0 #fff,0 10px 26px rgba(110,80,40,.22)}
 .cv-paper .nm i{color:#a9762f;font-size:23px}
 .cv-paper .rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,#c3a97f,transparent);margin:13px auto}
 .cv-paper .sealw{width:40px;height:40px;border-radius:50%;border:1px solid rgba(150,110,60,.5);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:16px;color:#8a6a3a;margin-top:14px;transform:rotate(-7deg)}
 .cv-paper .sign{margin-top:9px;font-size:12px;opacity:.72;font-family:'Aref Ruqaa',serif}
 
 /* ============ 5. window — مشربية ============ */
-.cv-win{min-height:660px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 38px;background:#1c1208}
+.cv-win{min-height:670px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 16px 54px;background:#1c1208}
 .cv-win .behind{position:absolute;inset:0}
 .cv-win .behind img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.82) saturate(.9)}
 .cv-win .lat{position:absolute;inset:0;background:
  repeating-linear-gradient(90deg,rgba(58,36,18,.92) 0 9px,transparent 9px 26px),
  repeating-linear-gradient(0deg,rgba(58,36,18,.85) 0 9px,transparent 9px 26px),
  radial-gradient(circle at 50% 45%,transparent 34%,rgba(28,18,8,.86) 78%)}
-.cv-win .lat:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 45deg at 50% 50%,rgba(90,60,30,.5) 0 8deg,transparent 8deg 16deg);mix-blend-mode:multiply;opacity:.5}
+.cv-win .lat:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 45deg at 50% 50%,rgba(90,60,30,.4) 0 7deg,transparent 7deg 20deg);mix-blend-mode:multiply;opacity:.3}
+.cv-win .beam{position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,rgba(255,214,150,.14) 46%,transparent 58%);z-index:2;pointer-events:none}
+.cv-win .plaque{width:100%;max-width:352px;padding:26px 26px 22px}
+.cv-win .vnu{font-size:10.5px;color:#d9bd8e;margin-top:10px;letter-spacing:.05em}
+.cv-win .orn2{color:#e0b26e;font-size:12px;letter-spacing:.5em;margin:12px 0 2px;opacity:.9}
 .cv-win .plaque{position:relative;z-index:3;background:linear-gradient(160deg,#4a2f18,#2c1b0d);border:1px solid rgba(224,178,110,.55);border-radius:8px;padding:20px 24px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 4px rgba(0,0,0,.25)}
-.cv-win .plaque .nm{font-size:34px;color:#f0dcb6}
+.cv-win .plaque .nm{font-size:40px;color:#f7e6c4}
 .cv-win .plaque .nm i{color:#e0b26e;font-size:21px}
 .cv-win .brass{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:2px solid rgba(224,178,110,.6);display:flex;align-items:center;justify-content:center;color:#e0b26e;font-size:15px;z-index:3}
 
@@ -412,6 +426,15 @@ var DATA = {
 
 function pad(n){ return n < 10 ? '0' + n : '' + n; }
 
+/* ===== تباين محسوب: أي نص لازم يبقى 4.5:1 على الأقل مع خلفيته ===== */
+function _hex(h){ h = String(h || '#000').replace('#',''); if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return [parseInt(h.substr(0,2),16) || 0, parseInt(h.substr(2,2),16) || 0, parseInt(h.substr(4,2),16) || 0]; }
+function _lin(c){ c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+function _lum(h){ var a = _hex(h); return 0.2126*_lin(a[0]) + 0.7152*_lin(a[1]) + 0.0722*_lin(a[2]); }
+function _cr(a, b){ var l1 = _lum(a), l2 = _lum(b); if (l1 < l2){ var t = l1; l1 = l2; l2 = t; } return (l1 + 0.05) / (l2 + 0.05); }
+function inkOn(bg){ return _lum(bg) > 0.4 ? '#241a0e' : '#fff8e6'; }
+function safeInk(ink, bg){ return _cr(ink, bg) >= 4.5 ? ink : inkOn(bg); }
+
 function pressedSprig(pos){
   var pts = [[64,40],[52,74],[78,70],[44,108],[84,104],[56,138],[72,132],[60,166]];
   var s = '<div class="sprig ' + pos + '"><span class="stem"></span>';
@@ -430,13 +453,15 @@ function renderCover(d){
   switch(d.lay){
     case 'frame': return '<div class="cv cv-frame">' +
       '<div class="brz"><img src="' + img + '" alt=""></div>' +
-      '<div class="cap"><span class="tag">' + d.tag + '</span>' + nm + dt + '</div>' +
+      '<div class="cap"><span class="tag">' + d.tag + '</span>' + nm + dt +
+      '<div class="orn2">✦ ✦ ✦</div><div class="vnu">' + DATA.venue + '</div></div>' +
       '<div class="strip"><div><b>التاريخ</b>' + DATA.arDate + '</div><div><b>المكان</b>قاعة الأندلس</div><div><b>الدعوة</b>دعوة فرح</div></div>' +
       '</div>';
     case 'arch': return '<div class="cv cv-arch">' +
       '<div class="archwrap"><div class="wist l">' + wistDots(9) + '</div><div class="wist r">' + wistDots(9) + '</div>' +
       '<div class="arch"><img src="' + img + '" alt=""></div></div>' +
-      '<div class="cap"><div class="ey">بسم الله الرحمن الرحيم</div>' + nm + '<div class="sprig"></div>' + dt + '</div></div>';
+      '<div class="cap"><div class="ey">بسم الله الرحمن الرحيم</div>' + nm + '<div class="sprig"></div>' + dt +
+      '<div class="orn2">✦ ✦ ✦</div><div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'ticket': return '<div class="cv cv-ticket">' +
       '<div class="tk"><span class="num">Nº 002</span>' +
       '<div class="moon"><img src="' + img + '" alt=""><span class="moontag">خطة العمر</span></div>' +
@@ -444,15 +469,17 @@ function renderCover(d){
       '<div class="cap">' + nm + dt + '</div>' +
       '<div class="stubs"><div><b>الوقت</b>' + DATA.time + '</div><div><b>اليوم</b>' + DATA.day + '</div><div><b>الدخول</b>٧:٠٠ م</div></div>' +
       '</div></div>';
-    case 'paper': return '<div class="cv cv-paper"><div class="deckle"></div>' + pressedSprig('tl') + pressedSprig('br') +
+    case 'paper': return '<div class="cv cv-paper"><div class="deckle"></div>' + pressedSprig('tl') + pressedSprig('br') + pressedSprig('tr') + pressedSprig('bl') +
       '<div class="snap"><span class="tape a"></span><span class="tape b"></span><img src="' + img + '" alt=""><span>١٢ يونيو ٢٠٢٧</span></div>' +
       '<div class="ey">بسم الله الرحمن الرحيم</div>' + nm + '<div class="rule"></div>' + dt +
       '<div class="sealw">م</div>' +
-      '<p class="sign">يسعدنا حضوركم</p></div>';
+      '<div class="vnu">' + DATA.venue + '</div>' +
+      '<p class="sign">يسعدنا حضوركم</p>' +
+      '<div class="band">دعوة فرح · ٢٠٢٧</div></div>';
     case 'window': return '<div class="cv cv-win">' +
-      '<div class="behind"><img src="' + img + '" alt=""></div><div class="lat"></div>' +
+      '<div class="behind"><img src="' + img + '" alt=""></div><div class="lat"></div><div class="beam"></div>' +
       '<div class="brass">✦</div>' +
-      '<div class="plaque">' + nm + dt + '</div></div>';
+      '<div class="plaque">' + nm + '<div class="orn2">✦ ✦ ✦</div>' + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'mosaic': return '<div class="cv cv-mos">' +
       '<div class="stars"></div>' +
       '<div class="lan l1"><i></i></div><div class="lan l2"><i></i></div><div class="lan l3"><i></i></div>' +
@@ -494,8 +521,9 @@ function renderBody(d){
   var mom = ['couple','hall','hands','table'].map(function(k){ return '<img src="' + IMG[k] + '" alt="">'; }).join('');
   var thanks = DATA.thanks.map(function(t){ return '<div class="gift" style="display:block"><b>' + t[0] + '</b><span style="opacity:.8">' + t[1] + '</span></div>'; }).join('');
   return '' +
-    '<div class="sec"><h4>الآية</h4><p style="font-family:\'Aref Ruqaa\',serif;font-size:14.5px;line-height:2.3">' + DATA.verse + '</p>' +
-      '<p style="font-size:10.5px;opacity:.55;margin-top:8px">' + DATA.verseRef + '</p></div>' +
+    '<div class="sec"><h4>الآية</h4><div class="vrs">' +
+      '<p style="font-family:\'Aref Ruqaa\',serif;font-size:15px;line-height:2.35;color:var(--vink);opacity:1">' + DATA.verse + '</p>' +
+      '<p style="font-size:10.5px;color:var(--vink);opacity:.8;margin-top:9px;letter-spacing:.06em">' + DATA.verseRef + '</p></div></div>' +
     '<div class="sec"><h4>الوقت الباقي</h4><div class="cd" id="cd"><div><b>—</b><span>يوم</span></div><div><b>—</b><span>ساعة</span></div><div><b>—</b><span>دقيقة</span></div><div><b>—</b><span>ثانية</span></div></div></div>' +
     '<div class="sec"><h4>لحظات مميزة</h4><div class="mom">' + mom + '</div></div>' +
     '<div class="sec"><h4>برنامج اليوم</h4>' + rows + '</div>' +
@@ -508,7 +536,8 @@ function renderBody(d){
 
 function renderInvite(d){
   var p = d.p;
-  var st = '--bg:' + p.bg + ';--ink:' + p.ink + ';--ac:' + p.ac + ';--sf:' + p.sf + ';--line:' + p.line + ';--fd:' + d.fd + ';--fb:' + d.fb;
+  var vink = safeInk(p.ink, p.bg);
+  var st = '--bg:' + p.bg + ';--ink:' + p.ink + ';--vink:' + vink + ';--ac:' + p.ac + ';--sf:' + p.sf + ';--line:' + p.line + ';--fd:' + d.fd + ';--fb:' + d.fb;
   return '<div class="inv sk-' + d.body + '" style="' + st + '">' + renderCover(d) + renderBody(d) + '</div>';
 }
 
