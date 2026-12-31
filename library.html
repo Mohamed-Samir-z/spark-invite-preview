@@ -66,8 +66,13 @@ html.has-icons .fb{display:none}
 .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
 .row:last-child{border:0}
 .row .tm{color:var(--ac);font-size:11.5px;font-weight:600;white-space:nowrap}
-.mom{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
-.mom img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.mom{margin-top:12px;position:relative}
+.mom .momv{overflow:hidden;border-radius:11px}
+.mom .moms{display:flex;gap:8px;touch-action:pan-y pinch-zoom}
+.mom .moms > img{flex:0 0 76%;width:76%;aspect-ratio:1;object-fit:cover;border-radius:9px;user-select:none;-webkit-user-drag:none}
+.mom .momdots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.mom .momdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .25s,background .25s;display:block}
+.mom .momdots i.on{width:16px;border-radius:99px;background:var(--ac)}
 .map{border-radius:12px;background:var(--sf);border:1px solid var(--line);padding:15px;text-align:center;font-size:12px;margin-top:12px}
 .map b{display:block;font-size:13px;margin-bottom:5px;font-family:var(--fd)}
 .map .pin{color:var(--ac);font-size:17px;display:block;margin-bottom:6px}
@@ -2221,7 +2226,10 @@ function bubbles(){ var s = '', a = [[8,18,1],[22,12,2],[38,20,1],[54,10,3],[68,
 
 function renderBody(d){
   var rows = DATA.prog.map(function(r){ return '<div class="row"><span>' + r[1] + '</span><span class="tm">' + r[0] + '</span></div>'; }).join('');
-  var mom = ['couple','hall','hands','table'].map(function(k){ return '<img src="' + IMG[k] + '" alt="">'; }).join('');
+  var momSrc = isBday(d) ? [BIMG.conf, BIMG.balloon, BIMG.bokeh, BIMG.spark] : ['couple','hall','hands','table'].map(function(k){ return IMG[k]; });
+  var mom = '<div class="momv" id="momV"><div class="moms" id="momS">' +
+    momSrc.map(function(u){ return '<img src="' + u + '" alt="">'; }).join('') +
+    '</div></div><div class="momdots" id="momD"><i class="on"></i><i></i><i></i><i></i></div>';
   var thanks = DATA.thanks.map(function(t){ return '<div class="gift" style="display:block"><b>' + t[0] + '</b><span style="opacity:.8">' + t[1] + '</span></div>'; }).join('');
   return '' +
     (DATA.verse ? '<div class="sec" data-sec="verse"><h4>الآية</h4><div class="vrs">' +
@@ -2373,6 +2381,21 @@ function rsvp(d){
     customClass: { popup: 'spark-swal' },
     didOpen: function(){ try { window.Swal.getPopup().setAttribute('dir', 'rtl'); } catch (e) {} }
   });
+}
+
+function mountAlbum(){
+  var node = document.getElementById('momS');
+  if (!node || !window.EmblaCarousel) return;
+  try {
+    var dots = document.querySelectorAll('#momD i');
+    var embla = window.EmblaCarousel(node, { loop: true, align: 'start', dragFree: false });
+    var sync = function(){
+      var i = embla.selectedScrollSnap() % (dots.length || 1);
+      dots.forEach(function(x, k){ x.classList.toggle('on', k === i); });
+    };
+    embla.on('select', sync); embla.on('reInit', sync); sync();
+    dots.forEach(function(x, k){ x.addEventListener('click', function(){ embla.scrollTo(k); }); });
+  } catch (e) {}
 }
 
 function icons(){
@@ -2554,6 +2577,7 @@ document.addEventListener('click', function(e){
     var d = DES.filter(function(x){ return x.id === id; })[0] || DES[0];
     document.getElementById('app').innerHTML = renderInvite(d) + (studio ? '' : renderOpener(d));
     if (!studio) mountOpener();
+    mountAlbum();
     var rb = document.getElementById('rsvpBtn');
     if (rb) rb.addEventListener('click', function(e){ e.preventDefault(); rsvp(d); });
     icons();
@@ -2565,6 +2589,7 @@ document.addEventListener('click', function(e){
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.5.1/embla-carousel.umd.js"></script>
 <script type="module">
 import autoAnimate from 'https://cdn.jsdelivr.net/npm/@formkit/auto-animate@0.8.2/index.min.js';
 window.__aa = autoAnimate;
