@@ -16,10 +16,14 @@
   --f-display:'Noto Kufi Arabic',sans-serif; --r:2px; --r-sm:2px;
 }
 [data-theme="c"]{
-  --bg:#0C0908; --sf:#171210; --sf2:#201915; --line:rgba(255,255,255,.10);
-  --tx:#FBF3EA; --mu:#B3A296; --ac:#FF6B4A; --ac-ink:#2A0B04;
+  --bg:#FAF6F0; --sf:#FFFFFF; --sf2:#F5EFE6; --line:#E8DFD1;
+  --tx:#1B1512; --mu:#7C7065; --ac:#E2542C; --ac-ink:#FFFFFF;
   --f-display:'IBM Plex Sans Arabic',sans-serif; --r:22px; --r-sm:14px;
 }
+[data-theme="c"] .hd{background:rgba(250,246,240,.94)}
+[data-theme="c"] .card{box-shadow:0 1px 3px rgba(40,25,10,.05)}
+[data-theme="c"] .btn.ghost{background:#fff}
+[data-theme="c"] .hero .trust span{background:#F1E8DC;border-radius:999px;padding:3px 10px}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:var(--f-text);font-weight:400;
      font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
