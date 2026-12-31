@@ -703,6 +703,42 @@ a{color:inherit;text-decoration:none}
  .card .meta .pr{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+/* ===== micro-interactions ===== */
+@media (prefers-reduced-motion: no-preference){
+  .card{will-change:transform}
+  .card.tilting{transition:transform .12s linear,box-shadow .3s}
+}
+.skel{background:#fff;border:1px solid #e2d9c9;border-radius:16px;overflow:hidden}
+.skel .sh{background:linear-gradient(100deg,#efe8db 30%,#f9f5ee 46%,#efe8db 62%);background-size:240% 100%;animation:shim 1.15s linear infinite}
+.skel .sh.t{height:300px}
+.skel .sh.a{height:13px;border-radius:6px;margin:12px 14px 0}
+.skel .sh.b{height:11px;border-radius:6px;margin:8px 14px 16px;width:62%}
+@keyframes shim{to{background-position:-140% 0}}
+.tools{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.sbar{display:flex;align-items:center;border:1px solid #e2d9c9;border-radius:22px;background:#fff;overflow:hidden;transition:border-color .2s}
+.sbar.open{border-color:#b08d57}
+.sbtn{font:inherit;font-size:15px;width:38px;height:36px;border:0;background:transparent;color:#8a7f70;cursor:pointer;flex:0 0 auto}
+.sinput{font:inherit;font-size:12.5px;border:0;outline:0;background:transparent;color:#2a2118;width:0;padding:0;transition:width .26s cubic-bezier(.4,0,.2,1),padding .26s}
+.sbar.open .sinput{width:168px;padding:0 10px 0 4px}
+.sbtn2{font:inherit;font-size:12px;padding:9px 14px;border-radius:22px;border:1px solid #e2d9c9;background:#fff;color:#6b6154;cursor:pointer}
+.mwrap{position:relative}
+.menu{position:absolute;top:calc(100% + 6px);right:0;min-width:150px;background:#fff;border:1px solid #e2d9c9;border-radius:12px;box-shadow:0 14px 30px rgba(60,45,25,.14);padding:5px;z-index:9;
+ transform-origin:top right;transform:scale(.86) translateY(-4px);opacity:0;pointer-events:none;transition:transform .18s cubic-bezier(.2,.9,.3,1),opacity .14s}
+.menu.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
+.menu button{display:block;width:100%;text-align:right;font:inherit;font-size:12px;padding:8px 10px;border:0;background:transparent;color:#2a2118;border-radius:8px;cursor:pointer}
+.menu button:hover{background:#f7f1e6}
+.menu button.on{color:#b08d57;font-weight:600}
+.lheart{position:relative;display:block;margin:14px auto 0;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--sf);cursor:pointer;overflow:hidden}
+.lheart .hf{position:absolute;left:-10%;right:-10%;bottom:-104%;height:104%;background:linear-gradient(180deg,#e0617a,#c33e5b);transition:bottom .5s cubic-bezier(.3,.9,.3,1)}
+.lheart .hf:before{content:"";position:absolute;top:-9px;left:-14%;width:128%;height:20px;border-radius:50%;background:#e0617a;animation:wave 2.6s linear infinite}
+@keyframes wave{0%{transform:translateX(-4%) rotate(-1.5deg)}50%{transform:translateX(4%) rotate(1.5deg)}100%{transform:translateX(-4%) rotate(-1.5deg)}}
+.lheart .hi{position:relative;z-index:2;font-size:22px;line-height:54px;color:var(--ac);transition:color .3s,transform .3s}
+.lheart.on{border-color:#c33e5b}
+.lheart.on .hi{color:#fff;transform:scale(1.08)}
+.lheart:active .hi{transform:scale(.9)}
+.lheart .cnt{position:absolute;left:0;right:0;bottom:5px;font-size:8px;z-index:2;color:var(--ink);opacity:.55}
+.lheart.on .cnt{color:#fff;opacity:.9}
 </style>
 </head>
 <body>
@@ -1049,7 +1085,8 @@ function renderBody(d){
     '<div class="sec"><h4>المكان</h4><div class="map"><span class="pin">◉</span><b>' + DATA.venue + '</b>' +
       '<a class="btn" href="' + DATA.mapUrl + '" target="_blank" rel="noopener">افتح في الخرائط</a></div></div>' +
     '<div class="sec"><h4>تأكيد الحضور</h4><p>يسعدنا نعرف لو هتيجي، اضغط تحت وأكد معانا.</p><button class="btn">أكد حضورك</button></div>' +
-    '<div class="sec"><h4>المباركات</h4>' + thanks + '</div>' +
+    '<div class="sec"><h4>المباركات</h4>' + thanks +
+      '<button class="lheart" id="lh" aria-label="إعجاب"><span class="hf"></span><span class="hi">♡</span><span class="cnt">١٢</span></button></div>' +
     '<div class="ft"><b>' + DATA.g + ' و' + DATA.b + '</b>' + DATA.arDate + '</div>';
 }
 
@@ -1134,31 +1171,124 @@ function tick(){
 }
 
 /* ===== catalogue ===== */
+function renderSkeleton(){
+  var one = '<div class="skel"><div class="sh t"></div><div class="sh a"></div><div class="sh b"></div></div>';
+  var html = '';
+  for (var i = 0; i < 6; i++) html += one;
+  document.getElementById('app').innerHTML =
+    '<div class="cat"><h1>مكتبة التصميمات</h1>' +
+    '<p class="sub">بيحمّل التصميمات…</p>' +
+    '<div class="grid">' + html + '</div></div>';
+}
+
+var SORT = 'default';
+function sortList(){
+  var a = DES.slice();
+  if (SORT === 'low') a.sort(function(x, y){ return x.price - y.price; });
+  if (SORT === 'high') a.sort(function(x, y){ return y.price - x.price; });
+  return a;
+}
+
 function renderCat(){
   var cats = ['الكل','اجمد اشكال','كلاسيك','مصري','رسوم متحركة','سينما','عيد ميلاد'];
   var chips = cats.map(function(c, i){ return '<button class="chip' + (i === 0 ? ' on' : '') + '" data-c="' + c + '">' + c + '</button>'; }).join('');
-  var cards = DES.map(function(d){
-    return '<div class="card" data-h="?d=' + d.id + '"><div class="thumb">' +
+  var list = sortList();
+  var cards = list.map(function(d){
+    return '<div class="card" data-id="' + d.id + '" data-h="?d=' + d.id + '"><div class="thumb">' +
       '<div class="stage">' + renderInvite(d) + '</div></div>' +
       '<div class="meta"><b>' + d.nm + '</b><span>' + d.note + '</span><div class="pr" data-pr="' + (d.price >= PRICE.top ? 'top' : (d.price > PRICE.basic ? 'premium' : 'basic')) + '">… ج.م</div></div></div>';
   }).join('');
   document.getElementById('app').innerHTML =
     '<div class="cat"><h1>مكتبة التصميمات</h1>' +
     '<p class="sub">' + DES.length + ' تصميم — كل تصميم لوحة كاملة بفكرتها وأنيميشن غلافها الخاص.</p>' +
-    '<div class="chips">' + chips + '</div><div class="grid" id="grid">' + cards + '</div></div>';
+    '<div class="tools">' +
+      '<div class="sbar" id="sbar"><button class="sbtn" id="sbtn" aria-label="بحث">⌕</button><input class="sinput" id="sq" placeholder="دوّر على تصميم…"></div>' +
+      '<div class="mwrap"><button class="sbtn2" id="sortBtn">ترتيب</button>' +
+        '<div class="menu" id="sortMenu">' +
+          '<button data-s="default" class="on">الأحدث</button>' +
+          '<button data-s="low">الأرخص الأول</button>' +
+          '<button data-s="high">الأغلى الأول</button>' +
+        '</div></div>' +
+      '<div class="chips" style="margin:0">' + chips + '</div>' +
+    '</div>' +
+    '<div class="grid" id="grid">' + cards + '</div></div>';
   document.querySelectorAll('.card').forEach(function(c){
     c.addEventListener('click', function(){ location.href = c.dataset.h; });
   });
   paintPrices();
+
+  /* velocity tilt */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce){
+    document.querySelectorAll('.card').forEach(function(c){
+      var raf = null, rx = 0, ry = 0;
+      c.addEventListener('pointermove', function(e){
+        var r = c.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        rx = Math.max(-5, Math.min(5, dy * 5));
+        ry = Math.max(-5, Math.min(5, -dx * 5));
+        c.classList.add('tilting');
+        if (!raf) raf = requestAnimationFrame(function(){
+          raf = null;
+          c.style.transform = 'perspective(760px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        });
+      });
+      c.addEventListener('pointerleave', function(){
+        c.classList.remove('tilting');
+        c.style.transform = '';
+      });
+    });
+  }
+
+  /* chips filter */
   document.querySelectorAll('.chip').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
       var c = b.dataset.c;
-      document.querySelectorAll('.card').forEach(function(card, i){
-        card.style.display = (c === 'الكل' || DES[i].cat === c) ? '' : 'none';
+      document.querySelectorAll('.card').forEach(function(card){
+        var d = DES.filter(function(z){ return z.id === card.dataset.id; })[0];
+        card.style.display = (!d || c === 'الكل' || d.cat === c) ? '' : 'none';
       });
     });
+  });
+
+  /* search expand */
+  var sbar = document.getElementById('sbar'), sq = document.getElementById('sq'), sbtn = document.getElementById('sbtn');
+  sbtn.onclick = function(){
+    sbar.classList.toggle('open');
+    if (sbar.classList.contains('open')) setTimeout(function(){ sq.focus(); }, 120);
+    else { sq.value = ''; applyFilter(); }
+  };
+  function applyFilter(){
+    var q = (sq.value || '').trim();
+    document.querySelectorAll('.card').forEach(function(card){
+      var d = DES.filter(function(z){ return z.id === card.dataset.id; })[0];
+      var hit = !q || (d && (d.nm.indexOf(q) > -1 || d.note.indexOf(q) > -1 || d.cat.indexOf(q) > -1));
+      card.style.display = hit ? '' : 'none';
+    });
+  }
+  sq.oninput = applyFilter;
+
+  /* origin-aware sort menu */
+  var menu = document.getElementById('sortMenu'), sb = document.getElementById('sortBtn');
+  sb.onclick = function(e){
+    e.stopPropagation();
+    var r = sb.getBoundingClientRect();
+    menu.style.transformOrigin = 'top right';
+    menu.classList.toggle('open');
+  };
+  document.addEventListener('click', function(){ menu.classList.remove('open'); });
+  menu.querySelectorAll('button').forEach(function(b){
+    b.onclick = function(e){
+      e.stopPropagation();
+      SORT = b.dataset.s;
+      menu.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      menu.classList.remove('open');
+      renderCat();
+    };
   });
 }
 
@@ -1191,10 +1321,20 @@ function paintPrices(){
   });
 }
 
+document.addEventListener('click', function(e){
+  var h = e.target && e.target.closest ? e.target.closest('.lheart') : null;
+  if (!h) return;
+  h.classList.toggle('on');
+  var on = h.classList.contains('on');
+  var i = h.querySelector('.hi'), c = h.querySelector('.cnt');
+  if (i) i.textContent = on ? '♥' : '♡';
+  if (c) c.textContent = on ? '١٣' : '١٢';
+});
+
 (function(){
   var q = new URLSearchParams(location.search);
   var id = q.get('d'), studio = q.get('studio') === '1';
-  if (!id){ loadPrices().then(function(){ renderCat(); }); return; }
+  if (!id){ renderSkeleton(); loadPrices().then(function(){ renderCat(); }); return; }
   var d = DES.filter(function(x){ return x.id === id; })[0] || DES[0];
   document.getElementById('app').innerHTML = renderInvite(d) + (studio ? '' : renderOpener(d));
   if (!studio) mountOpener();
