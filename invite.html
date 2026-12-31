@@ -143,6 +143,9 @@
   /* per-guest personalisation: ?g=TOKEN */
   var params=new URLSearchParams(location.search);
   var gtok=params.get('g');
+  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var apiGuest=null;
+  if(gtok){ fetch(API+'/api/guest/'+encodeURIComponent(gtok)).then(function(r){return r.json()}).then(function(j){ if(j&&j.guest){ apiGuest=j.guest; me=me||{name:j.guest.name,status:j.guest.status,seats:j.guest.seats||2,id:null,token:gtok}; } }).catch(function(){}); }
   var all=SparkStore.get().guests||[];
   var me=null;
   if(gtok){ me=all.find(function(g){return String(g.id)===gtok;})||null; }
@@ -176,11 +179,22 @@
     var s=SparkStore.get();
     var g=(s.guests||[]).find(function(x){return me&&me.id?x.id===me.id:x.id===1;});
     if(g){ g.status=v; g.seats=(v==='yes'?seats:0); g.at=new Date().toISOString().slice(0,10); SparkStore.set(s); }
-    document.getElementById('code').textContent=String(1000+Math.floor(Math.random()*8999));
+    var apiTok=(me&&me.token)||gtok;
+    if(apiTok){
+      fetch(API+'/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({token:apiTok,status:v,seats:(v==='yes'?seats:0)})})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(j&&j.ok){
+          document.getElementById('code').textContent=String(j.code||'').replace('GW-','');
+          SparkToast('تم التأكيد على السيرفر ✓');
+        } else { SparkToast('التأكيد محتاج مراجعة، جرّب تاني'); }
+      })
+      .catch(function(){ SparkToast('التأكيد اتحفظ على الجهاز بس'); });
+    }
     document.getElementById('done').hidden=false;
     document.getElementById('send').style.display='none';
     row.hidden=true;
-    SparkToast('تم التأكيد، شكرًا!');
   });
 })();
 </script>
