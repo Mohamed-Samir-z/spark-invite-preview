@@ -1346,10 +1346,12 @@ document.addEventListener('click', function(e){
   var q = new URLSearchParams(location.search);
   var id = q.get('d'), studio = q.get('studio') === '1';
   if (!id){ renderSkeleton(); loadPrices().then(function(){ renderCat(); }); return; }
-  var d = DES.filter(function(x){ return x.id === id; })[0] || DES[0];
-  document.getElementById('app').innerHTML = renderInvite(d) + (studio ? '' : renderOpener(d));
-  if (!studio) mountOpener();
-  tick(); setInterval(tick, 1000);
+  loadPrices().then(function(){
+    var d = DES.filter(function(x){ return x.id === id; })[0] || DES[0];
+    document.getElementById('app').innerHTML = renderInvite(d) + (studio ? '' : renderOpener(d));
+    if (!studio) mountOpener();
+    tick(); setInterval(tick, 1000);
+  });
 })();
 
 </script>
