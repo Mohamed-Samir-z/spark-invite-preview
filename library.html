@@ -511,6 +511,7 @@ a{color:inherit;text-decoration:none}
 .cv-khay .ey{color:#8c3a2e}
 .cv-khay .dt{color:#4a2620}
 
+@keyframes papsun{to{transform:rotate(360deg)}}
 /* ============ 30. papyrus — فرعوني ============ */
 .cv-pap{min-height:650px;padding:30px 22px;background:#efe3c8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .cv-pap:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(120,90,45,.05) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,rgba(120,90,45,.04) 0 1px,transparent 1px 9px)}
@@ -520,9 +521,13 @@ a{color:inherit;text-decoration:none}
 .cv-pap .glyphs{position:relative;z-index:2;display:flex;justify-content:center;opacity:.9;margin-bottom:14px}
 .cv-pap .gl{display:block}
 .cv-pap .lotus{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);opacity:.85}
-.cv-pap .sunwrap{position:relative;width:246px;height:238px;display:flex;align-items:center;justify-content:center}
-.cv-pap .sun{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(212,160,60,.35),rgba(212,160,60,0) 68%)}
-.cv-pap .disc{position:relative;width:180px;height:180px;border-radius:50%;overflow:hidden;border:1px solid rgba(120,85,35,.55);box-shadow:0 14px 30px rgba(110,80,35,.25)}
+.cv-pap .sunwrap{position:relative;width:268px;height:262px;display:flex;align-items:center;justify-content:center;margin:4px 0 0}
+.cv-pap .sun{position:absolute;inset:0;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(196,144,46,.52) 0deg 2.6deg,transparent 2.6deg 13deg),
+  radial-gradient(circle,rgba(226,178,72,.36) 0 60%,rgba(226,178,72,.22) 73%,rgba(226,178,72,0) 86%);
+ animation:papsun 70s linear infinite}
+.cv-pap .sun:after{content:"";position:absolute;inset:19px;border-radius:50%;border:1px solid rgba(172,124,42,.42);box-shadow:0 0 0 7px rgba(226,178,72,.13),0 0 26px rgba(214,166,70,.35)}
+.cv-pap .disc{position:relative;width:176px;height:176px;border-radius:50%;overflow:hidden;border:0;box-shadow:0 0 0 3px #f4e9d0,0 0 0 4px rgba(172,124,42,.55),0 16px 32px rgba(110,80,35,.3)}
 .cv-pap .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.22) saturate(.9) contrast(1.03)}
 .cv-pap .cap{position:relative;z-index:3;margin-top:16px}
 .cv-pap .nm{color:#4a3418;font-size:40px}
