@@ -53,8 +53,10 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:400;line-height:1.45}
 .btn.sm{padding:9px 14px;font-size:12.5px}
 .btn:active{transform:translateY(1px)}
 /* theme switcher */
-.tsw{position:fixed;inset-inline-start:50%;transform:translateX(50%);bottom:12px;z-index:60;display:flex;gap:6px;
-     background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.tsw{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:6px;
+     background:var(--sf);border-top:1px solid var(--line);padding:8px 12px;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.tsw::before{content:'الاتجاه';font-size:10.5px;color:var(--mu);margin-inline-end:4px}
+body{padding-bottom:52px}
 .tsw button{width:30px;height:30px;border-radius:50%;font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;color:var(--mu)}
 .tsw button.on{background:var(--ac);color:var(--ac-ink)}
 /* hero variants */
