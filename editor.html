@@ -92,7 +92,7 @@
       background:#fff;cursor:pointer;text-align:center;transition:border-color .15s,transform .15s}
   .dg button:hover{border-color:var(--line2)}
   .dg button.on{border-color:var(--ac);box-shadow:0 0 0 2px rgba(226,84,44,.14)}
-  .dg .sw{height:112px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .dg .sw{position:relative;height:112px;display:block;overflow:hidden}
   .dg .mc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
       padding:8px 6px;width:100%;height:100%}
   .dg .mc svg{opacity:.85;margin-bottom:2px}
@@ -269,25 +269,25 @@
 <script>
 (function(){
   var DES=[
-    ['العمر كله','wed','#0C0908','#F6E9D8','#C9A44C','Aref Ruqaa','arch'],
-    ['ضي الشموع','wed','#14100C','#F3E4CE','#D9A24A','Aref Ruqaa','floral'],
-    ['خيامية','wed','#2A1F14','#F0DFC4','#C08A4A','Noto Kufi Arabic','deco'],
-    ['نوبة','wed','#1A1210','#EFDCC8','#B4674A','Aref Ruqaa','rule'],
-    ['الجنينة','wed','#101A12','#EAF1E4','#8FA97E','Noto Kufi Arabic','floral'],
-    ['البحر','wed','#0B1520','#E6EEF6','#7FA6C4','IBM Plex Sans Arabic','rule'],
-    ['ريفييرا','wed','#1B2A2E','#EAF2EF','#84B0A4','IBM Plex Sans Arabic','deco'],
-    ['آرت ديكو','eng','#0F0F14','#EDE9E1','#B9A87C','Noto Kufi Arabic','deco'],
-    ['حاجة زرقا','eng','#0B1424','#E7EDF7','#8FA9D0','IBM Plex Sans Arabic','rule'],
-    ['اتخطبنا','eng','#241A1C','#F6E7E8','#C98C93','Aref Ruqaa','floral'],
-    ['نونو','baby','#1A1A24','#EEEAF6','#A79CC9','IBM Plex Sans Arabic','floral'],
-    ['نجمة صغيرة','baby','#241F14','#F6EEDA','#D3B468','Noto Kufi Arabic','rule'],
-    ['ارمي الكاب','bday','#161022','#EDE8F7','#9C8FD0','Noto Kufi Arabic','deco'],
-    ['سبعينات','bday','#241A10','#F5E7CF','#CE9A52','IBM Plex Sans Arabic','rule'],
-    ['كتب كتاب','katb','#0E1A14','#E8F1E9','#8FAE8C','Aref Ruqaa','arch']
+    ['العمر كله','wed','#FBF6EC','#2A2118','#B08A4F','Aref Ruqaa','arch','center'],
+    ['ضي الشموع','wed','#FDF3E4','#33251A','#C77B3E','Aref Ruqaa','floral','side'],
+    ['خيامية','wed','#F3E7D3','#3A2A18','#A9702F','Noto Kufi Arabic','deco','frame'],
+    ['ليلة الحنة','wed','#EAF0E4','#22301F','#6F8A5C','Noto Kufi Arabic','floral','badge'],
+    ['الجنينة','wed','#EFF4E9','#26301F','#7E9A6A','Aref Ruqaa','floral','center'],
+    ['البحر','wed','#EAF1F7','#1D2C3A','#5B87AB','IBM Plex Sans Arabic','rule','side'],
+    ['ريفييرا','wed','#E8F1EF','#1E2E2B','#4E8C80','IBM Plex Sans Arabic','deco','edit'],
+    ['بلاش','eng','#FBEDEA','#33211F','#C4756A','Aref Ruqaa','floral','badge'],
+    ['سحابة','baby','#F1F4FB','#232A3C','#7D8FC0','IBM Plex Sans Arabic','rule','bigdate'],
+    ['فجر','eng','#FBF0E8','#33251C','#C98A5B','Noto Kufi Arabic','arch','frame'],
+    ['آرت ديكو','eng','#14131A','#EFE9DD','#B9A87C','Noto Kufi Arabic','deco','bigdate'],
+    ['نجوم','wed','#101826','#E9EEF7','#C9A44C','Aref Ruqaa','rule','center'],
+    ['حديقة الورد','wed','#F7E9EC','#33202A','#A85F76','Aref Ruqaa','floral','edit'],
+    ['بالونات','bday','#FDF0F3','#33222A','#D2718F','IBM Plex Sans Arabic','rule','side'],
+    ['كتب كتاب','katb','#101A14','#E8F1E9','#8FAE8C','Aref Ruqaa','arch','frame']
   ];
-  var PAL=[['#E2542C','#0C0908','#FBF3EA'],['#C9A44C','#14110C','#F7EFDF'],['#7D8F69','#0E1310','#EFF3EA'],
-           ['#9C5B6B','#170F13','#F7EBEE'],['#4A6FA5','#0B1018','#E9EFF7'],['#B8574A','#140D0C','#F6E9E5']];
-  var S={occ:'all',pal:0,dn:'العمر كله',order:['cover','story','program','venue','dress','faq','rsvp']};
+  var PAL=[['#E2542C','#FBF6EC','#2A2118'],['#B08A4F','#FAF4E6','#2A2118'],['#6F8A5C','#F0F4EA','#22301F'],
+           ['#A85F76','#FBEDF0','#33202A'],['#5B87AB','#EDF3F8','#1D2C3A'],['#B8574A','#140D0C','#F6E9E5']];
+  var S={occ:'all',pal:-1,dn:'العمر كله',order:['cover','story','program','venue','dress','faq','rsvp']};
   var LBL={cover:'الغلاف',story:'حكايتكم',program:'البرنامج',venue:'المكان',dress:'دريس كود',faq:'أسئلة شائعة',rsvp:'تأكيد الحضور'};
   var f=function(id){return document.getElementById(id)};
   var v=function(id){return (f(id)||{}).value||''};
@@ -299,26 +299,69 @@
     if(kind==='deco') return '<svg width="34" height="12" viewBox="0 0 34 12"><g fill="none" stroke="'+c+'" stroke-width="1"><path d="M17 1l4 5-4 5-4-5z"/><path d="M2 6h9M23 6h9"/></g></svg>';
     return '<svg width="34" height="10" viewBox="0 0 34 10"><g fill="none" stroke="'+c+'" stroke-width="1"><path d="M2 5h11M21 5h11"/><path d="M17 1.5l3.5 3.5L17 8.5 13.5 5z"/></g></svg>';
   }
+  function ornT(k,c){return orn(k,c)}
+  function months(){return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']}
   function design(){for(var i=0;i<DES.length;i++) if(DES[i][0]===S.dn) return DES[i]; return DES[0]}
   function fdate(){var x=(v('date')||'').split('-');return x.length===3?(x[2]+'.'+x[1]+'.'+x[0]):''}
   function short(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n)+'…':s}
 
+  function card(d){
+    var A=d[4],B=d[2],T=d[3],F="'"+d[5]+"',serif",orn=d[6],lay=d[7];
+    var n1=esc(short(v('bride')||'مريم',9)),n2=esc(short(v('groom')||'وليد',9)),dt=esc(fdate());
+    var B0='position:absolute;inset:0;display:flex;flex-direction:column;padding:11px;color:'+T+';';
+    var h='<div class="sw" style="background:'+B+'">';
+    if(lay==='center'){
+      h+='<div style="'+B0+'align-items:center;justify-content:center;gap:1px">'+ornT(orn,A)
+        +'<div style="font-family:'+F+';font-size:14px;line-height:1.3">'+n1+'</div>'
+        +'<div style="font-size:8px;opacity:.6">و</div>'
+        +'<div style="font-family:'+F+';font-size:14px;line-height:1.3">'+n2+'</div>'
+        +'<div class="num" style="color:'+A+';font-size:9px;margin-top:4px">'+dt+'</div></div>';
+    } else if(lay==='side'){
+      h+='<div style="'+B0+'align-items:center;justify-content:center;gap:5px">'
+        +'<div class="num" style="color:'+A+';font-size:8.5px;letter-spacing:.12em">'+dt+'</div>'
+        +'<div style="font-family:'+F+';font-size:14.5px;white-space:nowrap">'+n1+' و '+n2+'</div>'
+        +'<div style="width:24px;height:1px;background:'+A+';opacity:.75"></div>'+ornT(orn,A)+'</div>';
+    } else if(lay==='frame'){
+      h+='<div style="position:absolute;inset:6px;border:1px solid '+A+';opacity:.55"></div>'
+        +'<div style="'+B0+'align-items:center;justify-content:center;gap:2px">'
+        +ornT(orn,A)
+        +'<div style="font-family:'+F+';font-size:13.5px;line-height:1.25">'+n1+'</div>'
+        +'<div style="font-family:'+F+';font-size:13.5px;line-height:1.25">'+n2+'</div>'
+        +'<div class="num" style="font-size:8.5px;opacity:.8;margin-top:2px">'+dt+'</div></div>';
+    } else if(lay==='badge'){
+      h+='<div style="'+B0+'align-items:center;justify-content:center;gap:3px">'
+        +'<div style="width:76px;height:76px;border-radius:50%;border:1px solid '+A+';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">'
+        +'<div style="font-family:'+F+';font-size:11.5px;line-height:1.2">'+n1+'</div>'
+        +'<div style="font-size:7px;opacity:.6">و</div>'
+        +'<div style="font-family:'+F+';font-size:11.5px;line-height:1.2">'+n2+'</div></div>'
+        +'<div class="num" style="color:'+A+';font-size:8.5px">'+dt+'</div></div>';
+    } else if(lay==='bigdate'){
+      var dd=(v('date')||'2027-03-19').split('-');
+      h+='<div style="'+B0+'align-items:center;justify-content:center;gap:0">'
+        +'<div class="num" style="color:'+A+';font-size:26px;line-height:1;font-weight:600">'+esc(dd[2]||'19')+'</div>'
+        +'<div style="font-size:8px;letter-spacing:.18em;opacity:.7;margin-bottom:3px">'+esc(months()[Number(dd[1]||3)-1])+' '+esc(dd[0]||'')+'</div>'
+        +'<div style="font-family:'+F+';font-size:12.5px;white-space:nowrap">'+n1+' و '+n2+'</div>'
+        +'<div style="width:18px;height:1px;background:'+A+';margin-top:4px"></div></div>';
+    } else {
+      h+='<div style="'+B0+'justify-content:center;gap:2px;align-items:flex-start;padding-inline-start:16px">'
+        +'<div style="position:absolute;top:14px;bottom:14px;inset-inline-start:8px;width:1px;background:'+A+';opacity:.6"></div>'
+        +'<div style="font-family:'+F+';font-size:13.5px;line-height:1.25">'+n1+'</div>'
+        +'<div style="font-family:'+F+';font-size:13.5px;line-height:1.25">'+n2+'</div>'
+        +'<div class="num" style="color:'+A+';font-size:8.5px;margin-top:4px">'+dt+'</div></div>';
+    }
+    return h+'</div>';
+  }
   function designs(){
     var g=f('designs');
     g.innerHTML=DES.filter(function(d){return S.occ==='all'||d[1]===S.occ}).map(function(d){
-      var nm1=esc(short(v('bride')||'مريم',9)), nm2=esc(short(v('groom')||'وليد',9));
-      return '<button type="button" data-d="'+d[0]+'" class="'+(S.dn===d[0]?'on':'')+'">'
-        +'<div class="sw" style="background:'+d[2]+'">'
-        +'<div class="mc" style="color:'+d[3]+'">'+orn(d[6],d[4])
-        +'<div class="m1" style="font-family:\''+d[5]+'\',serif">'+nm1+'</div>'
-        +'<div class="amp">&</div>'
-        +'<div class="m2" style="font-family:\''+d[5]+'\',serif">'+nm2+'</div>'
-        +'<div class="md num" style="color:'+d[4]+'">'+esc(fdate())+'</div>'
-        +'</div></div><div class="nm">'+d[0]+'</div></button>';
+      return '<button type="button" data-d="'+d[0]+'" class="'+(S.dn===d[0]?'on':'')+'">'+card(d)
+        +'<div class="nm">'+d[0]+'</div></button>';
     }).join('');
   }
   function pals(){
-    f('pal').innerHTML=PAL.map(function(p,i){return '<button type="button" data-p="'+i+'" class="'+(i===S.pal?'on':'')+'" style="background:'+p[0]+'" aria-label="لون '+(i+1)+'"></button>';}).join('');
+    var d=design();
+    f('pal').innerHTML='<button type="button" data-p="-1" class="'+(S.pal===-1?'on':'')+'" style="background:'+d[4]+'" title="ألوان التصميم" aria-label="ألوان التصميم"></button>'
+      +PAL.map(function(p,i){return '<button type="button" data-p="'+i+'" class="'+(i===S.pal?'on':'')+'" style="background:'+p[0]+'" aria-label="لون '+(i+1)+'"></button>';}).join('');
   }
   function ord(){
     f('ord').innerHTML=S.order.map(function(k,i){
@@ -334,10 +377,9 @@
     f('st').textContent=left?'فاضل '+left+' خطوة':'جاهز للنشر';
   }
   function preview(){
-    var d=design(), p=PAL[S.pal], bg=p[1], fg=p[2], acc=p[0];
+    var d=design(), p=S.pal<0?[d[4],d[2],d[3]]:PAL[S.pal], bg=p[1], fg=p[2], acc=p[0];
     var dt=v('date')?v('date').split('-'):['2027','03','19'];
-    var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-    var dateTxt=dt.length===3?('١٤ '+months[Number(dt[1])-1]+' '+dt[0]):'';
+    var dateTxt=dt.length===3?(months()[Number(dt[1])-1]+' '+dt[0]):'';
     var h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
       +'<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">'
       +'<style>*{box-sizing:border-box;margin:0;padding:0}'
@@ -357,7 +399,7 @@
       +'.b{display:block;margin:16px 20px;padding:12px;border-radius:12px;background:'+acc+';color:#170d08;font-weight:600;font-size:13px}'
       +'.ft{font-size:10px;opacity:.45;padding:16px;text-align:center}'
       +'</style></head><body>';
-    h+='<div class="c">'+orn(d[6],acc)
+    h+='<div class="c">'+ornT(d[6],acc)
       +'<div class="n" style="font-family:\''+d[5]+'\',serif">'+esc(v('bride'))+' &amp; '+esc(v('groom'))+'</div>'
       +'<div class="t">'+esc(v('tagline'))+'</div>'
       +'<div class="d num">'+dateTxt+' · '+esc(v('time'))+'</div>'
@@ -387,6 +429,7 @@
     if(b.dataset.o){S.occ=b.dataset.o;document.querySelectorAll('#occ button').forEach(function(x){x.classList.toggle('on',x===b)});designs();}
     if(b.dataset.d){S.dn=b.dataset.d;designs();preview();}
     if(b.dataset.p!==undefined){S.pal=Number(b.dataset.p);pals();preview();}
+    if(b.dataset.d){pals();}
     if(b.dataset.up){var i=Number(b.dataset.up);if(i>0){var t=S.order[i-1];S.order[i-1]=S.order[i];S.order[i]=t;ord();preview();}}
     if(b.dataset.dn){var j=Number(b.dataset.dn);if(j<S.order.length-1){var u=S.order[j+1];S.order[j+1]=S.order[j];S.order[j]=u;ord();preview();}}
   });
@@ -401,7 +444,7 @@
     if(!m.length){location.href='invite.html';return;}
     var d=document.createElement('div'); d.className='modal';
     d.innerHTML='<div class="bx"><h3>فاضل حاجات بسيطة</h3><p>كمّلوا دي وموقعكم يبقى جاهز للنشر.</p>'
-      +m.map(function(x){return '<button type="button" data-go="'+x[1]+'">'+x[0]+'<span>كمّل ›</span></button>'}).join('')
+      +m.map(function(x){return '<button type="button" data-go="'+x[1]+'">'+x[0]+'<span>كمّل</span></button>'}).join('')
       +'<button type="button" class="x" data-close="1">تمام، هرجع أكمل</button></div>';
     document.body.appendChild(d);
     d.addEventListener('click',function(e){
