@@ -684,7 +684,7 @@ a{color:inherit;text-decoration:none}
 @keyframes filmRun{to{transform:translateY(28px)}}
 .cv-fst .frm{position:relative;z-index:2;width:252px;padding:8px 8px 26px;background:#f2ece0;box-shadow:0 20px 46px rgba(0,0,0,.7)}
 .cv-fst .frm img{display:block;width:100%;height:286px;object-fit:cover;filter:saturate(.9) contrast(1.05)}
-.cv-fst .frm span{position:absolute;left:0;right:0;bottom:7px;font-size:9px;letter-spacing:.3em;color:#7a6f5c}
+.cv-fst .frm span{position:absolute;left:0;right:0;bottom:7px;font-size:9px;letter-spacing:.3em;color:#7a6f5c;direction:ltr;unicode-bidi:isolate}
 .cv-fst .cap{position:relative;z-index:3;margin-top:22px}
 .cv-fst .ey{color:#c9a44c;letter-spacing:.34em}
 .cv-fst .nm{color:#f4efe6}
@@ -693,8 +693,11 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 40. spotlight — كشاف ============ */
 .cv-spt{min-height:670px;padding:34px 22px 32px;background:radial-gradient(60% 46% at 50% 10%,#2b2317,#0a0908 62%,#050404);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
-.cv-spt .beam{position:absolute;top:-150px;left:50%;width:560px;height:640px;margin-left:-280px;transform-origin:50% 0;
- background:conic-gradient(from 186deg at 50% 0,rgba(255,232,180,0) 0deg,rgba(255,232,180,.3) 18deg,rgba(255,232,180,0) 36deg);animation:sweep 11s ease-in-out infinite}
+.cv-spt .beam{position:absolute;top:-40px;left:50%;width:620px;height:700px;margin-left:-310px;transform-origin:50% 0;
+ background:linear-gradient(180deg,rgba(255,236,190,.36),rgba(255,236,190,.13) 58%,rgba(255,236,190,0) 88%);
+ -webkit-mask:conic-gradient(from 0deg at 50% 0,transparent 0deg 146deg,rgba(0,0,0,.12) 157deg,#000 180deg,rgba(0,0,0,.12) 203deg,transparent 214deg 360deg);
+ mask:conic-gradient(from 0deg at 50% 0,transparent 0deg 146deg,rgba(0,0,0,.12) 157deg,#000 180deg,rgba(0,0,0,.12) 203deg,transparent 214deg 360deg);
+ filter:blur(9px);animation:sweep 12s ease-in-out infinite}
 @keyframes sweep{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 .cv-spt .port{position:relative;z-index:2;width:232px;height:292px;border-radius:50% 50% 5px 5px;overflow:hidden;border:1px solid rgba(232,204,146,.55);box-shadow:0 0 80px rgba(232,204,146,.2)}
 .cv-spt .port img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -737,7 +740,8 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 43. projector — بروجيكتور ============ */
 .cv-prj{min-height:672px;padding:0 20px 34px;background:#0a0908;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-end;justify-content:center}
-.cv-prj .beam{position:absolute;top:44px;left:-60px;width:430px;height:290px;background:linear-gradient(100deg,rgba(255,240,200,.3),rgba(255,240,200,0) 74%);filter:blur(7px);transform:skewY(-7deg);animation:flick 3.8s ease-in-out infinite}
+.cv-prj .beam{position:absolute;top:26px;left:-80px;width:480px;height:330px;background:radial-gradient(circle at 0% 50%,rgba(255,242,205,.62),rgba(255,242,205,.2) 40%,rgba(255,242,205,0) 76%);filter:blur(11px);animation:flick 3.8s ease-in-out infinite}
+.cv-prj:before{content:'';position:absolute;left:10px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff3cf;box-shadow:0 0 26px 12px rgba(255,236,180,.65);animation:flick 3.8s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:.9}50%{opacity:.55}}
 .cv-prj .dust{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,240,210,.8);animation:mote 9s linear infinite}
 @keyframes mote{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}100%{transform:translate(90px,-70px);opacity:0}}
@@ -789,6 +793,104 @@ a{color:inherit;text-decoration:none}
 .cv-reel .nm{color:#f5edda}
 .cv-reel .dt{color:#cfc2a4}
 .cv-reel .vnu{font-size:10.5px;color:#a1957a;margin-top:9px}
+
+/* ============ 47. clapper — كلاب ============ */
+.cv-clp{min-height:672px;padding:34px 22px 32px;background:radial-gradient(120% 80% at 50% 0%,#1d1d22,#0c0c10 60%,#07070a);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-clp .board{position:relative;width:274px}
+.cv-clp .top{height:42px;background:repeating-linear-gradient(115deg,#f2eee4 0 22px,#1a1a1e 22px 44px);border-radius:4px 4px 0 0;transform-origin:left bottom;animation:clap 4.6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes clap{0%,70%{transform:rotate(0)}79%{transform:rotate(-20deg)}88%,100%{transform:rotate(0)}}
+.cv-clp .body{background:#141418;border:1px solid rgba(216,178,100,.35);padding:10px}
+.cv-clp .body img{display:block;width:100%;height:268px;object-fit:cover}
+.cv-clp .meta{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:#9a9184;padding:9px 2px 0}
+.cv-clp .cap{position:relative;z-index:3;margin-top:24px}
+.cv-clp .ey{color:#d8b264;letter-spacing:.3em}
+.cv-clp .nm{color:#f6efdd}
+.cv-clp .dt{color:#d3c7ac}
+.cv-clp .vnu{font-size:10.5px;color:#a89c84;margin-top:9px}
+
+/* ============ 48. neon — نيون ============ */
+.cv-neo{min-height:672px;padding:46px 30px 42px;background:#08080b;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-neo .tube{position:absolute;inset:22px;border:2px solid #ff5f9e;border-radius:16px;box-shadow:0 0 20px rgba(255,95,158,.9),inset 0 0 20px rgba(255,95,158,.5);animation:flicker 5s linear infinite}
+.cv-neo .tube:after{content:'';position:absolute;inset:11px;border:1px solid rgba(120,220,255,.85);border-radius:11px;box-shadow:0 0 16px rgba(120,220,255,.75)}
+@keyframes flicker{0%,91%,100%{opacity:1}92%{opacity:.3}94%{opacity:1}95%{opacity:.45}}
+.cv-neo .ph{position:relative;z-index:2;width:228px;height:296px;overflow:hidden;border-radius:10px;box-shadow:0 0 54px rgba(255,95,158,.24)}
+.cv-neo .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cv-neo .cap{position:relative;z-index:3;margin-top:24px}
+.cv-neo .ey{color:#7fe3ff;letter-spacing:.3em;text-shadow:0 0 12px rgba(127,227,255,.8)}
+.cv-neo .nm{color:#ffd9e8;text-shadow:0 0 18px rgba(255,95,158,.75)}
+.cv-neo .dt{color:#cfe6f2}
+.cv-neo .vnu{font-size:10.5px;color:#8fb0bd;margin-top:9px}
+
+/* ============ 49. oscar — أوسكار ============ */
+.cv-osc{min-height:672px;padding:30px 22px 120px;background:linear-gradient(180deg,#141014,#0a080a 58%,#050405);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-osc .stars{position:absolute;bottom:0;left:0;right:0;height:104px;display:flex;justify-content:space-around;align-items:center}
+.cv-osc .stars i{width:42px;height:42px;background:#c9a44c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:starPulse 3.6s ease-in-out infinite}
+@keyframes starPulse{0%,100%{opacity:.3}50%{opacity:.78}}
+.cv-osc .ring{position:relative;z-index:2;width:224px;height:224px;border-radius:50%;overflow:hidden;border:3px solid #c9a44c;box-shadow:0 0 60px rgba(201,164,76,.35),0 0 0 8px rgba(201,164,76,.08)}
+.cv-osc .ring img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.cv-osc .cap{position:relative;z-index:3;margin-top:26px}
+.cv-osc .ey{color:#c9a44c;letter-spacing:.34em}
+.cv-osc .nm{color:#f8efd8}
+.cv-osc .dt{color:#d6c8a8}
+.cv-osc .vnu{font-size:10.5px;color:#a89a78;margin-top:9px}
+
+/* ============ 50. classicar — سينما مصرية ============ */
+.cv-egc{min-height:672px;padding:28px 24px 32px;background:radial-gradient(120% 90% at 50% 0%,#f2e5c8,#e3d1ad 58%,#d3bd94);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-egc:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 28%,rgba(120,90,45,.15),transparent 42%),radial-gradient(circle at 82% 72%,rgba(120,90,45,.13),transparent 44%)}
+.cv-egc .poster{position:relative;z-index:2;width:260px;padding:10px;background:#f8eed8;box-shadow:0 22px 46px rgba(90,60,30,.32);border:1px solid rgba(120,90,45,.35)}
+.cv-egc .poster img{display:block;width:100%;height:262px;object-fit:cover;filter:sepia(.3) saturate(.92) contrast(1.05)}
+.cv-egc .ribbon{position:relative;z-index:3;margin-top:-20px;background:#8c3a2e;color:#f8e8c8;padding:9px 28px;font-family:'Aref Ruqaa',serif;font-size:21px;box-shadow:0 12px 26px rgba(90,40,30,.35);animation:flut 4.4s ease-in-out infinite}
+.cv-egc .cap{position:relative;z-index:3;margin-top:24px}
+.cv-egc .ey{color:#8c3a2e;letter-spacing:.26em}
+.cv-egc .nm{color:#3a2416}
+.cv-egc .dt{color:#4f3620}
+.cv-egc .vnu{font-size:10.5px;color:#6b4c2e;margin-top:9px}
+
+/* ============ 51. threed — ثلاثي الأبعاد ============ */
+.cv-3d{min-height:672px;padding:34px 22px 32px;background:#0a0a0c;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-3d .ph{position:relative;width:248px;height:306px;background:#111;overflow:hidden}
+.cv-3d .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cv-3d .ph img.g{filter:grayscale(1);opacity:.55;mix-blend-mode:screen}
+.cv-3d .ph img.r{filter:grayscale(1) sepia(1) hue-rotate(-38deg) saturate(7);mix-blend-mode:screen;opacity:.5;animation:anaL 3.2s ease-in-out infinite}
+.cv-3d .ph img.c{filter:grayscale(1) sepia(1) hue-rotate(155deg) saturate(7);mix-blend-mode:screen;opacity:.5;animation:anaR 3.2s ease-in-out infinite}
+@keyframes anaL{0%,100%{transform:translateX(-4px)}50%{transform:translateX(-8px)}}
+@keyframes anaR{0%,100%{transform:translateX(4px)}50%{transform:translateX(8px)}}
+.cv-3d .cap{position:relative;z-index:3;margin-top:24px}
+.cv-3d .ey{color:#8fd0ff;letter-spacing:.3em}
+.cv-3d .nm{color:#f4f4f6;text-shadow:-1.5px 0 rgba(255,80,110,.55),1.5px 0 rgba(80,220,255,.55)}
+.cv-3d .dt{color:#c8c8d2}
+.cv-3d .vnu{font-size:10.5px;color:#8e8e9c;margin-top:9px}
+.cv-3d .glasses{display:flex;gap:0;margin-top:16px}
+.cv-3d .glasses i{width:26px;height:16px;border:2px solid #4a4a56;border-radius:3px}
+.cv-3d .glasses i:first-child{border-color:#ff506e}
+.cv-3d .glasses i:last-child{border-color:#50dcff}
+
+/* ============ 52. credits — كريدت ============ */
+.cv-crd{min-height:672px;padding:0 26px 30px;background:#060607;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden;text-align:center}
+.cv-crd .scr{position:relative;width:calc(100% + 52px);height:268px;overflow:hidden;margin:0 -26px}
+.cv-crd .scr img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:brightness(.86) saturate(.95)}
+.cv-crd .scr:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,6,7,.35),rgba(6,6,7,.9) 88%,#060607)}
+.cv-crd .cap{position:relative;z-index:3;margin-top:-26px}
+.cv-crd .ey{color:#9a9a9a;letter-spacing:.34em}
+.cv-crd .nm{color:#f6f6f6}
+.cv-crd .roll{position:relative;z-index:3;width:100%;height:190px;overflow:hidden;margin-top:14px;-webkit-mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+.cv-crd .roll .in{animation:credits 26s linear infinite}
+.cv-crd .roll div{display:flex;justify-content:space-between;font-size:10.5px;color:#c9c9c9;padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cv-crd .roll div b{color:#8a8a8a;font-weight:400;letter-spacing:.1em}
+@keyframes credits{0%{transform:translateY(190px)}100%{transform:translateY(-100%)}}
+
+/* ============ 53. smoke — دخان ============ */
+.cv-smk{min-height:672px;padding:34px 22px 32px;background:radial-gradient(90% 60% at 50% 18%,#26211b,#0b0908 64%,#050404);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-smk .fog{position:absolute;width:430px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(224,214,192,.17),transparent 66%);filter:blur(14px);animation:drift 17s ease-in-out infinite}
+.cv-smk .fog.b{animation-duration:23s;animation-direction:reverse;opacity:.72}
+@keyframes drift{0%,100%{transform:translate(-58px,18px)}50%{transform:translate(58px,-28px)}}
+.cv-smk .port{position:relative;z-index:2;width:236px;height:296px;overflow:hidden;border-radius:2px;box-shadow:0 26px 60px rgba(0,0,0,.7);border:1px solid rgba(224,214,192,.22)}
+.cv-smk .port img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.88) contrast(1.05)}
+.cv-smk .cap{position:relative;z-index:3;margin-top:24px}
+.cv-smk .ey{color:#c9b78e;letter-spacing:.32em}
+.cv-smk .nm{color:#f3ece0}
+.cv-smk .dt{color:#cfc4b2}
+.cv-smk .vnu{font-size:10.5px;color:#a2978a;margin-top:9px}
 
 /* ============ opener v2 — card + design-specific reveal ============ */
 .op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
@@ -1292,7 +1394,42 @@ var DES = [
   { id:'reels', nm:'بكرات', cat:'سينما', price:449, lay:'reels', cov:'spin', body:'cards',
     p:{bg:'#0a0908', ink:'#f5edda', ac:'#c9a44c', sf:'rgba(201,164,76,.1)', line:'rgba(201,164,76,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
-    tag:'دعوة فرح', note:'بكرتين فيلم بيلفّوا عكس بعض' }
+    tag:'دعوة فرح', note:'بكرتين فيلم بيلفّوا عكس بعض' },
+
+  { id:'clapper', nm:'كلاب', cat:'سينما', price:449, lay:'clapper', cov:'gates', body:'stubs',
+    p:{bg:'#0c0c10', ink:'#f6efdd', ac:'#d8b264', sf:'rgba(216,178,100,.1)', line:'rgba(216,178,100,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'كلاب بيقفل لوحده والصورة على اللوح' },
+
+  { id:'neon', nm:'نيون', cat:'سينما', price:749, lay:'neon', cov:'sparks', body:'bands',
+    p:{bg:'#08080b', ink:'#ffd9e8', ac:'#ff5f9e', sf:'rgba(255,95,158,.1)', line:'rgba(255,95,158,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
+    tag:'دعوة فرح', note:'برواز نيون بينوّر وبيقطع' },
+
+  { id:'oscar', nm:'أوسكار', cat:'سينما', price:749, lay:'oscar', cov:'starwish', body:'chapters',
+    p:{bg:'#0a080a', ink:'#f8efd8', ac:'#c9a44c', sf:'rgba(201,164,76,.1)', line:'rgba(201,164,76,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
+    tag:'دعوة فرح', note:'صورة في دايرة ذهب وممشى نجوم' },
+
+  { id:'classicar', nm:'سينما مصرية', cat:'سينما', price:449, lay:'classicar', cov:'panel', body:'frames',
+    p:{bg:'#f2e5c8', ink:'#3a2416', ac:'#8c3a2e', sf:'rgba(140,58,46,.1)', line:'rgba(140,58,46,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
+    tag:'دعوة فرح', note:'بوستر سينما قديم وشريط عنوان أحمر' },
+
+  { id:'threed', nm:'ثلاثي الأبعاد', cat:'سينما', price:449, lay:'threed', cov:'mirror', body:'minimal',
+    p:{bg:'#0a0a0c', ink:'#f4f4f6', ac:'#8fd0ff', sf:'rgba(143,208,255,.1)', line:'rgba(143,208,255,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'صورة بتقسيم أحمر وسماوي زي نضارة ٣D' },
+
+  { id:'credits', nm:'كريدت', cat:'سينما', price:279, lay:'credits', cov:'page', body:'cards',
+    p:{bg:'#060607', ink:'#f6f6f6', ac:'#9a9a9a', sf:'rgba(200,200,200,.07)', line:'rgba(200,200,200,.2)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
+    tag:'دعوة فرح', note:'كريدت بيجري تحت الصورة' },
+
+  { id:'smoke', nm:'دخان', cat:'سينما', price:449, lay:'smoke', cov:'veil', body:'letters',
+    p:{bg:'#0b0908', ink:'#f3ece0', ac:'#c9b78e', sf:'rgba(201,183,142,.1)', line:'rgba(201,183,142,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
+    tag:'دعوة فرح', note:'دخان بيتحرك حوالين الصورة' }
 
 ];
 
@@ -1574,6 +1711,37 @@ function renderCover(d){
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="bar"></div>' + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'reels': return '<div class="cv cv-reel"><div class="rl a"></div><div class="rl b"></div>' +
       '<div class="med"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'clapper': return '<div class="cv cv-clp"><div class="board"><div class="top"></div>' +
+      '<div class="body"><img src="' + img + '" alt=""><div class="meta"><span>SCENE ٤</span><span>TAKE ٢</span><span>٢٠٢٧</span></div></div></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'neon': return '<div class="cv cv-neo"><div class="tube"></div>' +
+      '<div class="ph"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'oscar': {
+      var st = '';
+      for (var si2 = 0; si2 < 5; si2++){ st += '<i style="animation-delay:-' + (si2 * 0.7).toFixed(1) + 's"></i>'; }
+      return '<div class="cv cv-osc"><div class="ring"><img src="' + img + '" alt=""></div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div>' +
+        '<div class="stars">' + st + '</div></div>';
+    }
+    case 'classicar': return '<div class="cv cv-egc"><div class="poster"><img src="' + img + '" alt=""></div>' +
+      '<div class="ribbon">' + DATA.g + ' و' + DATA.b + '</div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'threed': return '<div class="cv cv-3d"><div class="ph"><img src="' + img + '" alt="">' +
+      '<img class="g" src="' + img + '" alt=""><img class="r" src="' + img + '" alt=""><img class="c" src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div>' +
+      '<div class="glasses"><i></i><i></i></div></div></div>';
+    case 'credits': {
+      var rows = [['بطولة', DATA.g + ' و' + DATA.b], ['إخراج', 'قلبين اتقابلوا'], ['موسيقى', 'ضحكة نور'], ['تصوير', 'أحلى لحظة'], ['مونتاج', 'سنين من الحب'], ['إنتاج', DATA.arDate]];
+      var rl = rows.map(function(r){ return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
+      return '<div class="cv cv-crd"><div class="scr"><img src="' + img + '" alt=""></div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '</div>' +
+        '<div class="roll"><div class="in">' + rl + rl + '</div></div>' +
+        '<div class="vnu" style="position:relative;z-index:3;font-size:10.5px;color:#9a9a9a;margin-top:8px">' + DATA.venue + '</div></div>';
+    }
+    case 'smoke': return '<div class="cv cv-smk"><div class="fog"></div><div class="fog b"></div>' +
+      '<div class="port"><img src="' + img + '" alt=""></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
   }
   return '<div class="cv">' + nm + '</div>';
