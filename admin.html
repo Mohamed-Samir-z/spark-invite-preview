@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الإدارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  body{background:#0c0908;color:#fbf3ea;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+  .adm{max-width:1040px;margin:0 auto;padding:22px 16px 70px}
+  .adm h1{font-size:22px;margin:0 0 4px}
+  .adm .sub{opacity:.65;font-size:12.5px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+  .kpi{background:#171210;border:1px solid #2a2320;border-radius:14px;padding:14px}
+  .kpi b{display:block;font-size:26px;font-family:'Manrope',system-ui,sans-serif}
+  .kpi span{font-size:11.5px;opacity:.7}
+  .tblw{background:#171210;border:1px solid #2a2320;border-radius:14px;padding:12px;margin-bottom:14px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:8px 6px;text-align:start;border-bottom:1px solid #241e1b;white-space:nowrap}
+  th{opacity:.6;font-weight:400;font-size:11px}
+  .pill2{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px}
+  .y{background:#2e1a12;color:#ff8a5c}
+  .p{background:#1c1a17;color:#c9bda9}
+  .n{background:#241a1a;color:#d98a8a}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .out{background:transparent;border:1px solid #3a312c;color:#fbf3ea;border-radius:10px;padding:7px 12px;font-size:12px;cursor:pointer}
+  .err{background:#2a1414;border:1px solid #5a2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:12.5px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="adm">
+  <div class="top">
+    <div>
+      <h1>لوحة الإدارة</h1>
+      <div class="sub">كل الدعوات والضيوف والتأكيدات في مكان واحد</div>
+    </div>
+    <button class="out" id="lo" type="button">خروج</button>
+  </div>
+  <div id="err" class="err" hidden></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="tblw">
+    <table>
+      <thead><tr><th>الضيف</th><th>الحالة</th><th>أفراد</th><th>الكود</th><th>آخر تأكيد</th><th>عدد الأحداث</th></tr></thead>
+      <tbody id="g"></tbody>
+    </table>
+  </div>
+  <div class="tblw">
+    <table>
+      <thead><tr><th>الدعوة</th><th>اللينك</th><th>الحالة</th><th>تاريخ الإنشاء</th></tr></thead>
+      <tbody id="i"></tbody>
+    </table>
+  </div>
+  <div class="tblw">
+    <table>
+      <thead><tr><th>الطلبات</th><th>الإيراد</th></tr></thead>
+      <tbody><tr><td style="opacity:.6">مفيش بوابة دفع متوصلة لسه</td><td style="opacity:.6">0 ج.م</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<script>
+(function(){
+  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var tok=sessionStorage.getItem('sk');
+  if(!tok){ location.replace('index.html'); return; }
+  var L={yes:'مؤكد',no:'معتذر',pending:'لسه مردّش'}, C={yes:'y',no:'n',pending:'p'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function hdr(){ return {authorization:'Bearer '+tok}; }
+  function fail(m){ var e=document.getElementById('err'); e.hidden=false; e.textContent=m; }
+  function load(){
+    fetch(API+'/api/admin/stats',{headers:hdr()}).then(function(r){
+      if(r.status===401){ sessionStorage.removeItem('sk'); location.replace('index.html'); return null; }
+      return r.json();
+    }).then(function(j){
+      if(!j||!j.stats) return;
+      var g=j.stats.guests||{}, e=j.stats.events||0, l=j.stats.logins||0;
+      document.getElementById('kpis').innerHTML=
+        [['الضيوف',g.total||0],['مؤكد',g.yes||0],['معتذر',g.no||0],['لسه مردّش',g.pending||0],['عدد الأفراد',g.seats||0],['أحداث التأكيد',e],['دخول الأدمن',l]]
+        .map(function(k){return '<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join('');
+    }).catch(function(){ fail('مش قادر أوصل للسيرفر'); });
+    fetch(API+'/api/admin/guests',{headers:hdr()}).then(function(r){return r.json()}).then(function(j){
+      var rows=(j.guests||[]).map(function(g){
+        return '<tr><td>'+esc(g.name)+'</td><td><span class="pill2 '+(C[g.status]||'p')+'">'+(L[g.status]||g.status)+'</span></td><td>'+(g.seats||0)+'</td><td>'+esc(g.code)+'</td><td>'+(g.responded_at||'—')+'</td><td>'+(g.events||0)+'</td></tr>';
+      }).join('');
+      document.getElementById('g').innerHTML=rows||'<tr><td colspan="6" style="opacity:.6">مفيش ضيوف</td></tr>';
+    }).catch(function(){});
+    fetch(API+'/api/admin/invitations',{headers:hdr()}).then(function(r){return r.json()}).then(function(j){
+      var rows=(j.invitations||[]).map(function(v){
+        return '<tr><td>'+esc(v.slug)+'</td><td style="direction:ltr">/i/'+esc(v.slug)+'</td><td>'+esc(v.status)+'</td><td>'+(v.created_at||'—')+'</td></tr>';
+      }).join('');
+      document.getElementById('i').innerHTML=rows||'<tr><td colspan="4" style="opacity:.6">جدول الدعوات لسه فاضي</td></tr>';
+    }).catch(function(){});
+  }
+  document.getElementById('lo').addEventListener('click',function(){
+    var t=sessionStorage.getItem('sk');
+    sessionStorage.removeItem('sk');
+    if(t){ fetch(API+'/api/admin/logout',{method:'POST',headers:{authorization:'Bearer '+t}}).catch(function(){}); }
+    location.replace('index.html');
+  });
+  load();
+})();
+</script>
+</body>
+</html>
