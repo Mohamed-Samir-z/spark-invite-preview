@@ -82,7 +82,7 @@
     tb.innerHTML=list.map(function(g){
       var cls=g.status==='yes'?'y':(g.status==='no'?'n':'p');
       var wa=g.phone?'<a class="btn ghost sm" style="padding:4px 9px;font-size:11px" href="https://wa.me/2'+g.phone.replace(/^0/,'')+'" target="_blank" rel="noopener">واتساب</a>':'';
-      return '<tr><td>'+g.name+'<div class="muted" style="font-size:10.5px">GW-2027-'+String(1000+g.id*7)+'</div></td>'+
+      return '<tr><td>'+g.name+'<div class="muted" style="font-size:10.5px">'+(g.code||'GW-2027-'+String(1000+(Number(g.id)||7)*7))+'</div></td>'+
              '<td><span class="tag '+cls+'">'+LABEL[g.status]+'</span></td>'+
              '<td>'+(g.status==='yes'?g.seats:'—')+'</td>'+
              '<td style="text-align:end">'+wa+'</td></tr>';
@@ -117,7 +117,7 @@
   });
   document.getElementById('csv').addEventListener('click',function(){
     var rows=[['الاسم','الحالة','أفراد','كود الدخول']].concat(guests().map(function(g){
-      return [g.name,LABEL[g.status],g.status==='yes'?g.seats:0,'GW-2027-'+String(1000+g.id*7)];
+      return [g.name,LABEL[g.status],g.status==='yes'?g.seats:0,(g.code||'GW-2027-'+String(1000+(Number(g.id)||7)*7))];
     }));
     var csv='\ufeff'+rows.map(function(r){return r.join(',')}).join('\n');
     try{
