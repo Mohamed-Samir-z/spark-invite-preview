@@ -2388,7 +2388,7 @@ function mountAlbum(){
   if (!node || !window.EmblaCarousel) return;
   try {
     var dots = document.querySelectorAll('#momD i');
-    var embla = window.EmblaCarousel(node, { loop: true, align: 'start', dragFree: false });
+    var embla = window.EmblaCarousel(node.parentNode, { loop: true, align: 'start', dragFree: false });
     window.__embla = embla;
     setTimeout(function(){ try { embla.reInit(); } catch (e) {} }, 350);
     var sync = function(){
