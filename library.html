@@ -55,6 +55,8 @@ html.has-icons .fb{display:none}
 .inv .vrs{border:1px solid var(--line);background:var(--sf);border-radius:13px;padding:17px 15px 15px;text-align:center}
 .inv .vrs p{opacity:1}
 .nm{font-family:var(--fd);font-size:41px;line-height:1.4}
+body.fx-name .inv .nm{font-family:var(--fname-x) !important}
+body.fx-body .inv{font-family:var(--fbody-x) !important}
 .agep{display:inline-block;margin-top:12px;padding:5px 15px;border-radius:999px;font-size:10.5px;letter-spacing:.18em;border:1px solid var(--line);background:var(--sf);color:var(--ac)}
 .nm i{font-style:normal;color:var(--ac);font-size:26px;padding:0 4px;vertical-align:middle}
 .ey{font-size:9.5px;letter-spacing:.28em;opacity:.72;margin-bottom:9px}
@@ -2428,6 +2430,44 @@ function mountAlbum(){
   } catch (e) {}
 }
 
+var FONTS = {
+  cairo: 'Cairo', tajawal: 'Tajawal', almarai: 'Almarai', kufi: 'Noto Kufi Arabic',
+  plex: 'IBM Plex Sans Arabic', messiri: 'El Messiri', changa: 'Changa', reem: 'Reem Kufi',
+  amiri: 'Amiri', ruqaa: 'Aref Ruqaa', lateef: 'Lateef', scheher: 'Scheherazade New',
+  rakkas: 'Rakkas', lemonada: 'Lemonada', marhey: 'Marhey', baloo: 'Baloo Bhaijaan 2'
+};
+function loadFont(key){
+  if (!key || !FONTS[key]) return;
+  var id = 'gf-' + key;
+  if (document.getElementById(id)) return;
+  var l = document.createElement('link');
+  l.id = id; l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(FONTS[key]).replace(/%20/g, '+') + ':wght@400;600;700&display=swap';
+  document.head.appendChild(l);
+}
+function applyType(){
+  var q = new URLSearchParams(location.search);
+  var fn = q.get('fn'), fb = q.get('fb');
+  var sn = parseFloat(q.get('sn') || '1'), sb = parseFloat(q.get('sb') || '1');
+  if (!isFinite(sn) || sn < 0.7 || sn > 1.6) sn = 1;
+  if (!isFinite(sb) || sb < 0.7 || sb > 1.6) sb = 1;
+  loadFont(fn); loadFont(fb);
+  if (fn && FONTS[fn]){ document.documentElement.style.setProperty('--fname-x', "'" + FONTS[fn] + "', serif"); document.body.classList.add('fx-name'); }
+  if (fb && FONTS[fb]){ document.documentElement.style.setProperty('--fbody-x', "'" + FONTS[fb] + "', sans-serif"); document.body.classList.add('fx-body'); }
+  if (sn !== 1){
+    var nm = document.querySelector('.inv .nm');
+    if (nm){ var fs = parseFloat(getComputedStyle(nm).fontSize); if (fs) nm.style.fontSize = (fs * sn).toFixed(1) + 'px'; }
+  }
+  if (sb !== 1){
+    var sel = '.inv p, .inv h4, .inv .row, .inv .row span, .inv .row .tm, .inv .gift, .inv .gift b, .inv .gift span, .inv .cd span, .inv .vrs p';
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function(el){
+      if (el.closest('.nm')) return;
+      var fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs) el.style.fontSize = (fs * sb).toFixed(1) + 'px';
+    });
+  }
+}
+
 function icons(){
   if (!window.lucide) return;
   try { window.lucide.createIcons(); document.documentElement.classList.add('has-icons'); } catch (e) {}
@@ -2626,6 +2666,7 @@ document.addEventListener('click', function(e){
     var rb = document.getElementById('rsvpBtn');
     if (rb) rb.addEventListener('click', function(e){ e.preventDefault(); rsvp(d); });
     icons();
+    applyType();
     tick(d); setInterval(function(){ tick(d); }, 1000);
   });
 })();
