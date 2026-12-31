@@ -1076,25 +1076,36 @@ function renderBody(d){
   var mom = ['couple','hall','hands','table'].map(function(k){ return '<img src="' + IMG[k] + '" alt="">'; }).join('');
   var thanks = DATA.thanks.map(function(t){ return '<div class="gift" style="display:block"><b>' + t[0] + '</b><span style="opacity:.8">' + t[1] + '</span></div>'; }).join('');
   return '' +
-    '<div class="sec"><h4>الآية</h4><div class="vrs">' +
+    '<div class="sec" data-sec="verse"><h4>الآية</h4><div class="vrs">' +
       '<p style="font-family:\'Aref Ruqaa\',serif;font-size:15px;line-height:2.35;color:var(--vink);opacity:1">' + DATA.verse + '</p>' +
       '<p style="font-size:10.5px;color:var(--vink);opacity:.8;margin-top:9px;letter-spacing:.06em">' + DATA.verseRef + '</p></div></div>' +
-    '<div class="sec"><h4>الوقت الباقي</h4><div class="cd" id="cd"><div><b>—</b><span>يوم</span></div><div><b>—</b><span>ساعة</span></div><div><b>—</b><span>دقيقة</span></div><div><b>—</b><span>ثانية</span></div></div></div>' +
-    '<div class="sec"><h4>لحظات مميزة</h4><div class="mom">' + mom + '</div></div>' +
-    '<div class="sec"><h4>برنامج اليوم</h4>' + rows + '</div>' +
-    '<div class="sec"><h4>المكان</h4><div class="map"><span class="pin">◉</span><b>' + DATA.venue + '</b>' +
+    '<div class="sec" data-sec="count"><h4>الوقت الباقي</h4><div class="cd" id="cd"><div><b>—</b><span>يوم</span></div><div><b>—</b><span>ساعة</span></div><div><b>—</b><span>دقيقة</span></div><div><b>—</b><span>ثانية</span></div></div></div>' +
+    '<div class="sec" data-sec="album"><h4>لحظات مميزة</h4><div class="mom">' + mom + '</div></div>' +
+    '<div class="sec" data-sec="program"><h4>برنامج اليوم</h4>' + rows + '</div>' +
+    '<div class="sec" data-sec="venue"><h4>المكان</h4><div class="map"><span class="pin">◉</span><b>' + DATA.venue + '</b>' +
       '<a class="btn" href="' + DATA.mapUrl + '" target="_blank" rel="noopener">افتح في الخرائط</a></div></div>' +
-    '<div class="sec"><h4>تأكيد الحضور</h4><p>يسعدنا نعرف لو هتيجي، اضغط تحت وأكد معانا.</p><button class="btn">أكد حضورك</button></div>' +
-    '<div class="sec"><h4>المباركات</h4>' + thanks +
+    '<div class="sec" data-sec="rsvp"><h4>تأكيد الحضور</h4><p>يسعدنا نعرف لو هتيجي، اضغط تحت وأكد معانا.</p><button class="btn">أكد حضورك</button></div>' +
+    '<div class="sec" data-sec="wish"><h4>المباركات</h4>' + thanks +
       '<button class="lheart" id="lh" aria-label="إعجاب"><span class="hf"></span><span class="hi">♡</span><span class="cnt">١٢</span></button></div>' +
     '<div class="ft"><b>' + DATA.g + ' و' + DATA.b + '</b>' + DATA.arDate + '</div>';
+}
+
+function applyFeatOff(html){
+  if (!PS || !PS.featuresOff || !PS.featuresOff.length) return html;
+  var t = document.createElement('div');
+  t.innerHTML = html;
+  PS.featuresOff.forEach(function(k){
+    var e = t.querySelector('[data-sec="' + k + '"]');
+    if (e) e.remove();
+  });
+  return t.innerHTML;
 }
 
 function renderInvite(d){
   var p = d.p;
   var vink = safeInk(p.ink, p.bg);
   var st = '--bg:' + p.bg + ';--ink:' + p.ink + ';--vink:' + vink + ';--ac:' + p.ac + ';--sf:' + p.sf + ';--line:' + p.line + ';--fd:' + d.fd + ';--fb:' + d.fb;
-  return '<div class="inv sk-' + d.body + '" style="' + st + '">' + renderCover(d) + renderBody(d) + '</div>';
+  return applyFeatOff('<div class="inv sk-' + d.body + '" style="' + st + '">' + renderCover(d) + renderBody(d) + '</div>');
 }
 
 /* ===== opener ===== */
