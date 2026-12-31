@@ -48,6 +48,8 @@ button.gh{font-family:inherit;font-size:12px;padding:11px 16px;border-radius:10p
 .login .hint{margin-bottom:14px}
 .kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
 @media(max-width:640px){.kpi{grid-template-columns:1fr}}
+.kpi4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.kpi4{grid-template-columns:1fr 1fr}}
 .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
 .kpi b{display:block;font-size:20px;font-family:'Reem Kufi',sans-serif}
 .kpi span{font-size:10.5px;color:var(--dim)}
@@ -278,7 +280,7 @@ function viewOrders(){
 
 function viewRsvps(){
   return '<h2>الحضور</h2><div class="hint">كل تأكيد حضور جاي من صفحات الدعوة، من D1.</div>' +
-    '<div class="kpi" id="rsum"></div><div id="rsvps"><div class="empty">جاري التحميل…</div></div>';
+    '<div class="kpi kpi4" id="rsum"></div><div id="rsvps"><div class="empty">جاري التحميل…</div></div>';
 }
 
 function loadRsvps(){
@@ -289,7 +291,7 @@ function loadRsvps(){
       var sum = document.getElementById('rsum');
       if (sum){
         sum.innerHTML = [
-          ['حضر', sm.yes || 0], ['اعتذر', sm.no || 0], ['عدد الكراسي', sm.seats || 0]
+          ['حضر', sm.yes || 0], ['اعتذر', sm.no || 0], ['عدد الكراسي', sm.seats || 0], ['إجمالي الردود', sm.total || 0]
         ].map(function(x){ return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
       }
       var el = document.getElementById('rsvps');
