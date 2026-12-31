@@ -92,6 +92,17 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
   .preview .hint{display:none}
 }
 
+
+/* micro-interactions */
+@keyframes squash{0%{transform:scale(1)}38%{transform:scaleX(.84) scaleY(1.1)}72%{transform:scaleX(1.06) scaleY(.95)}100%{transform:scale(1)}}
+.sw.sq{animation:squash .26s cubic-bezier(.3,.9,.3,1)}
+.sw{transform-origin:50% 50%}
+.bar button{position:relative;overflow:hidden;transition:transform .12s}
+.bar button .fill{position:absolute;inset:0;width:0;background:rgba(255,255,255,.28);transition:width .55s cubic-bezier(.4,0,.2,1)}
+.bar button.done{background:var(--ok)}
+#reset{--hold:0}
+#reset .hold{position:absolute;inset:0;width:0;background:rgba(179,80,47,.18);transition:width .06s linear}
+@media (prefers-reduced-motion: reduce){ .sw.sq{animation:none} }
 </style>
 </head>
 <body>
@@ -150,8 +161,8 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
     <div class="l">الإجمالي — التصميم + الميزات المختارة</div>
     <div class="v"><span id="total">—</span><small id="cur">ج.م</small></div>
   </div>
-  <button class="ghost" id="reset">إعادة ضبط</button>
-  <button id="save">احفظ التصميم</button>
+  <button class="ghost" id="reset"><span class="hold"></span>إعادة ضبط (اضغط مطوّل)</button>
+  <button id="save"><span class="fill"></span><span class="lbl">احفظ التصميم</span></button>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -242,7 +253,10 @@ function renderFeats(){
       '<button class="sw' + (on ? ' on' : '') + '" data-k="' + f.k + '" aria-label="' + f.nm + '"></button></div>';
   }).join('');
   el.querySelectorAll('.sw').forEach(function(b){
-    b.onclick = function(){ S.feats[b.dataset.k] = !S.feats[b.dataset.k]; renderFeats(); paintPrice(); save(true); };
+    b.onclick = function(){
+      b.classList.add('sq'); setTimeout(function(){ b.classList.remove('sq'); }, 280);
+      S.feats[b.dataset.k] = !S.feats[b.dataset.k]; renderFeats(); paintPrice(); save(true);
+    };
   });
 }
 
@@ -345,11 +359,51 @@ document.getElementById('pv').addEventListener('load', function(){
   applyColors();
 });
 
-document.getElementById('save').onclick = function(){ save(false); };
-document.getElementById('reset').onclick = function(){
-  try { localStorage.removeItem('spark.studio.v1'); } catch(e){}
-  location.reload();
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var saveBtn = document.getElementById('save');
+if (!reduce){
+  saveBtn.addEventListener('pointermove', function(e){
+    var r = saveBtn.getBoundingClientRect();
+    var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+    var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+    saveBtn.style.transform = 'translate(' + (dx * 5).toFixed(2) + 'px,' + (dy * 4).toFixed(2) + 'px)';
+  });
+  saveBtn.addEventListener('pointerleave', function(){ saveBtn.style.transform = ''; });
+}
+saveBtn.onclick = function(){
+  var fill = saveBtn.querySelector('.fill'), lbl = saveBtn.querySelector('.lbl');
+  fill.style.width = '100%';
+  lbl.textContent = 'بيحفظ…';
+  save(true);
+  setTimeout(function(){
+    saveBtn.classList.add('done');
+    lbl.textContent = 'اتحفظ ✓';
+    setTimeout(function(){
+      fill.style.width = '0';
+      saveBtn.classList.remove('done');
+      lbl.textContent = 'احفظ التصميم';
+    }, 1100);
+  }, 620);
 };
+
+var resetBtn = document.getElementById('reset'), holdFill = resetBtn.querySelector('.hold'), holdT = null;
+function holdStart(e){
+  e.preventDefault();
+  var t0 = Date.now();
+  holdT = setInterval(function(){
+    var p = Math.min(1, (Date.now() - t0) / 900);
+    holdFill.style.width = (p * 100) + '%';
+    if (p >= 1){ holdStop(); try { localStorage.removeItem('spark.studio.v1'); } catch(err){} location.reload(); }
+  }, 40);
+}
+function holdStop(){
+  if (holdT){ clearInterval(holdT); holdT = null; }
+  holdFill.style.width = '0';
+}
+resetBtn.addEventListener('pointerdown', holdStart);
+resetBtn.addEventListener('pointerup', holdStop);
+resetBtn.addEventListener('pointerleave', holdStop);
+resetBtn.addEventListener('pointercancel', holdStop);
 document.getElementById('guest').oninput = function(){ S.guest = this.value; save(true); };
 document.getElementById('note').oninput = function(){ S.note = this.value; save(true); };
 
