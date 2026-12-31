@@ -289,7 +289,7 @@ function loadRsvps(){
       var sum = document.getElementById('rsum');
       if (sum){
         sum.innerHTML = [
-          ['حضر', sm.yes || 0], ['اعتذر', sm.no || 0], ['عدد الكراسي', sm.seats || 0], ['إجمالي الردود', sm.total || 0]
+          ['حضر', sm.yes || 0], ['اعتذر', sm.no || 0], ['عدد الكراسي', sm.seats || 0]
         ].map(function(x){ return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
       }
       var el = document.getElementById('rsvps');
