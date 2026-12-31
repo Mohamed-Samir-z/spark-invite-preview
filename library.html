@@ -848,7 +848,7 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 51. threed — ثلاثي الأبعاد ============ */
 .cv-3d{min-height:672px;padding:34px 22px 32px;background:#0a0a0c;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
-.cv-3d .ph{position:relative;width:248px;height:306px;background:#111;overflow:hidden}
+.cv-3d .ph{position:relative;width:248px;height:306px;background:#111;overflow:hidden;transform:perspective(1000px) rotateY(-10deg) rotateX(4deg) translateZ(0);box-shadow:20px 20px 0 rgba(255,80,110,.14),-20px 20px 0 rgba(80,220,255,.12),0 30px 60px rgba(0,0,0,.6);animation:phFloat 9s ease-in-out infinite}
 .cv-3d .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .cv-3d .ph img.g{filter:grayscale(1);opacity:.55;mix-blend-mode:screen}
 .cv-3d .ph img.r{filter:grayscale(1) sepia(1) hue-rotate(-38deg) saturate(7);mix-blend-mode:screen;opacity:.5;animation:anaL 3.2s ease-in-out infinite}
@@ -860,11 +860,11 @@ a{color:inherit;text-decoration:none}
 .cv-3d .nm{color:#f4f4f6;text-shadow:-1.5px 0 rgba(255,80,110,.55),1.5px 0 rgba(80,220,255,.55)}
 .cv-3d .dt{color:#c8c8d2}
 .cv-3d .vnu{font-size:10.5px;color:#8e8e9c;margin-top:9px}
-.cv-3d .glasses{position:relative;margin-top:20px;font-family:'Aref Ruqaa',serif;font-size:26px;letter-spacing:.12em;line-height:1}
-.cv-3d .glasses .a,.cv-3d .glasses .b{position:absolute;inset:0}
-.cv-3d .glasses .a{color:#ff506e;transform:translateX(-3px);opacity:.85;animation:anaLa 3.2s ease-in-out infinite}
-.cv-3d .glasses .b{color:#50dcff;transform:translateX(3px);opacity:.85;animation:anaRb 3.2s ease-in-out infinite}
-.cv-3d .glasses .c0{color:#f4f4f6;position:relative}
+.cv-3d .glasses{display:flex;margin-top:20px;height:3px;width:104px;border-radius:2px;overflow:hidden}
+.cv-3d .glasses .a{flex:1;background:#ff506e}
+.cv-3d .glasses .b{flex:1;background:#50dcff}
+.cv-3d .glasses .c0{display:none}
+@keyframes phFloat{0%,100%{transform:perspective(1000px) rotateY(-10deg) rotateX(4deg)}50%{transform:perspective(1000px) rotateY(-6deg) rotateX(2deg) translateY(-6px)}}
 @keyframes anaLa{0%,100%{transform:translateX(-2px)}50%{transform:translateX(-5px)}}
 @keyframes anaRb{0%,100%{transform:translateX(2px)}50%{transform:translateX(5px)}}
 
