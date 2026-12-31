@@ -2452,16 +2452,27 @@ function renderCat(){
     });
   }
 
-  /* chips filter */
+  /* chips filter + search — real add/remove so AutoAnimate tweens the reflow */
+  var gridEl = document.getElementById('grid');
+  var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var activeCat = 'الكل';
+  if (window.autoAnimate && gridEl) autoAnimate(gridEl, { duration: 260, easing: 'ease-out' });
+  function applyView(){
+    var q = (sq && sq.value || '').trim();
+    allCards.forEach(function(card){
+      var d = DES.filter(function(z){ return z.id === card.dataset.id; })[0];
+      var hitCat = activeCat === 'الكل' || (d && d.cat === activeCat);
+      var hitQ = !q || (d && (d.nm.indexOf(q) > -1 || d.note.indexOf(q) > -1 || d.cat.indexOf(q) > -1));
+      if (d && hitCat && hitQ){ if (card.parentNode !== gridEl) gridEl.appendChild(card); }
+      else if (card.parentNode === gridEl){ card.parentNode.removeChild(card); }
+    });
+  }
   document.querySelectorAll('.chip').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
-      var c = b.dataset.c;
-      document.querySelectorAll('.card').forEach(function(card){
-        var d = DES.filter(function(z){ return z.id === card.dataset.id; })[0];
-        card.style.display = (!d || c === 'الكل' || d.cat === c) ? '' : 'none';
-      });
+      activeCat = b.dataset.c;
+      applyView();
     });
   });
 
@@ -2472,14 +2483,7 @@ function renderCat(){
     if (sbar.classList.contains('open')) setTimeout(function(){ sq.focus(); }, 120);
     else { sq.value = ''; applyFilter(); }
   };
-  function applyFilter(){
-    var q = (sq.value || '').trim();
-    document.querySelectorAll('.card').forEach(function(card){
-      var d = DES.filter(function(z){ return z.id === card.dataset.id; })[0];
-      var hit = !q || (d && (d.nm.indexOf(q) > -1 || d.note.indexOf(q) > -1 || d.cat.indexOf(q) > -1));
-      card.style.display = hit ? '' : 'none';
-    });
-  }
+  function applyFilter(){ applyView(); }
   sq.oninput = applyFilter;
 
   /* origin-aware sort menu */
@@ -2561,6 +2565,7 @@ document.addEventListener('click', function(e){
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@formkit/auto-animate@0.8.2/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" onload="if(window.lucide){try{lucide.createIcons();document.documentElement.classList.add('has-icons');}catch(e){}}"></script>
 </body>
 </html>
