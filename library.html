@@ -268,10 +268,44 @@ a{color:inherit;text-decoration:none}
 .op .lan{position:absolute;top:-10px;width:2px;background:linear-gradient(#e0b556,transparent);z-index:6}
 .op .lan i{position:absolute;bottom:-24px;left:-13px;width:28px;height:34px;border-radius:8px;background:linear-gradient(180deg,#ffe6a2,#e0b556);box-shadow:0 0 28px 10px rgba(224,181,86,.45);animation:sway 4s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-/* door */
-.op .pnl{position:absolute;top:0;bottom:0;width:50.3%;z-index:3;background-size:cover;transition:transform 1.05s cubic-bezier(.6,.02,.2,1);box-shadow:0 0 50px rgba(0,0,0,.6)}
-.op.go .pnl.l{transform:translateX(-101%)}
-.op.go .pnl.r{transform:translateX(101%)}
+/* door — real double door with mouldings, handle, hinges, light leak */
+.op .doorwrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(320px,78vw);height:min(440px,62vh);perspective:1100px;z-index:3}
+.op .dwall{position:absolute;inset:-46px;border-radius:6px;background:radial-gradient(120% 90% at 50% 20%,#2a1a12,#150c08);box-shadow:inset 0 0 70px rgba(0,0,0,.9),0 30px 70px rgba(0,0,0,.6)}
+.op .leak{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,#fff2c8,#ffd27a 45%,#ffb347);box-shadow:0 0 26px 9px rgba(255,214,130,.5);z-index:2}
+.op .dleaf{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(180deg,#6a3320,#4a2114 55%,#33140c);z-index:3;
+ box-shadow:inset 0 0 0 2px rgba(0,0,0,.45),inset 0 0 34px rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.5);
+ transition:transform 1.15s cubic-bezier(.55,.05,.2,1)}
+.op .dleaf:before{content:"";position:absolute;inset:14px 12px;border:1px solid rgba(255,215,150,.22);border-radius:2px;
+ box-shadow:inset 0 0 0 6px rgba(0,0,0,.22),inset 0 6px 16px rgba(0,0,0,.35)}
+.op .dleaf:after{content:"";position:absolute;inset:14px 12px;background:
+ linear-gradient(#0000 0 46%,rgba(255,215,150,.18) 46.5% 47.5%,#0000 48%)}
+.op .dleaf.l{right:50%;transform-origin:right center;border-radius:3px 0 0 3px}
+.op .dleaf.r{left:50%;transform-origin:left center;border-radius:0 3px 3px 0}
+.op .dleaf .knob{position:absolute;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;
+ background:radial-gradient(circle at 34% 30%,#ffe9b0,#b48a33 60%,#6b4d16);box-shadow:0 2px 5px rgba(0,0,0,.7),0 0 12px rgba(255,220,150,.5)}
+.op .dleaf.l .knob{left:9px}
+.op .dleaf.r .knob{right:9px}
+.op .dleaf .hng{position:absolute;width:6px;height:26px;border-radius:2px;background:linear-gradient(#e8c777,#9c7628);opacity:.85}
+.op .dleaf.l .hng{right:-3px}
+.op .dleaf.r .hng{left:-3px}
+.op .dleaf .hng.a{top:44px}
+.op .dleaf .hng.b{bottom:44px}
+.op.go .dleaf.l{transform:rotateY(74deg)}
+.op.go .dleaf.r{transform:rotateY(-74deg)}
+.op.go .leak{opacity:0;transition:opacity .5s}
+
+/* envelope — closed envelope first, flap opens, card rises out */
+.op .envwrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(330px,80vw);height:min(215px,30vh);perspective:1200px;z-index:5}
+.op .envback{position:absolute;inset:0;border-radius:4px;background:linear-gradient(180deg,#e7dcc4,#cdbc9b);box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.35)}
+.op .envfront{position:absolute;inset:0;border-radius:4px;z-index:3;background:linear-gradient(180deg,#f0e7d3,#dccdb1);
+ clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%);box-shadow:0 -6px 18px rgba(0,0,0,.12)}
+.op .envfront:after{content:"";position:absolute;inset:0;background:linear-gradient(58deg,transparent 49.5%,rgba(120,100,70,.28) 50%,transparent 50.5%),linear-gradient(-58deg,transparent 49.5%,rgba(120,100,70,.28) 50%,transparent 50.5%);clip-path:inherit}
+.op .flap{position:absolute;top:0;left:0;right:0;height:46%;z-index:4;transform-origin:top center;
+ background:linear-gradient(180deg,#f7efdb,#e4d6ba);clip-path:polygon(0 0,100% 0,50% 100%);
+ box-shadow:0 8px 20px rgba(0,0,0,.22);transition:transform .85s cubic-bezier(.5,0,.3,1)}
+.op.go .flap{transform:rotateX(-168deg)}
+.op .ocard.envcard{transform:translate(-50%,-50%) translateY(16px) scale(.8);transition:transform 1.1s cubic-bezier(.5,0,.25,1) .35s,opacity .5s .5s}
+.op.go .ocard.envcard{transform:translate(-50%,-50%) scale(1.28);opacity:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -291,7 +325,7 @@ var DES = [
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
     tag:'دعوة فرح', note:'أسود وذهبي وبرواز مؤرّخ' },
 
-  { id:'wisteria', nm:'تحت الوستارية', cat:'اجمد اشكال', price:500, lay:'arch', cov:'curtain', body:'cards',
+  { id:'wisteria', nm:'تحت الوستارية', cat:'اجمد اشكال', price:500, lay:'arch', cov:'door', body:'cards',
     p:{bg:'#1d1522', ink:'#f3e6f0', ac:'#c7aede', sf:'rgba(199,174,222,.1)', line:'rgba(199,174,222,.26)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
     tag:'دعوة فرح', note:'قوس خشب وستارية بنفسجي' },
@@ -442,19 +476,22 @@ function renderInvite(d){
 /* ===== opener ===== */
 function renderOpener(d){
   var img = IMG[d.img] || IMG.couple, p = d.p, inner = '';
-  var card = '<div class="ocard" style="background:' + p.bg + ';color:' + p.ink + ';--ac:' + p.ac + ';--fd:' + d.fd + '">' +
+  var envcls = d.cov === 'envelope' ? ' envcard' : '';
+  var card = '<div class="ocard' + envcls + '" style="background:' + p.bg + ';color:' + p.ink + ';--ac:' + p.ac + ';--fd:' + d.fd + '">' +
     '<div class="oey">' + d.tag + '</div>' +
     '<div class="onm">' + DATA.g + '<i>و</i>' + DATA.b + '</div>' +
     '<div class="orn">✦</div>' +
     '<div class="odt">' + DATA.day + ' · ' + DATA.arDate + '<br>' + DATA.time + '</div></div>';
   if (d.cov === 'curtain') inner = '<div class="cur l"></div><div class="cur r"></div>';
-  else if (d.cov === 'envelope') inner = '<div class="env"></div><div class="flap"></div>';
+  else if (d.cov === 'envelope') inner = '<div class="envwrap"><div class="envback"></div><div class="envfront"></div><div class="flap"></div></div>';
   else if (d.cov === 'shutter') inner = '<div class="shut"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   else if (d.cov === 'iris') inner = '<div class="iris"></div>';
   else if (d.cov === 'page') inner = '<div class="page"></div>';
   else if (d.cov === 'veil') inner = '<div class="veil"></div>';
   else if (d.cov === 'seal') inner = '';
-  else if (d.cov === 'door') inner = '<div class="pnl l" style="left:0;background-image:url(' + img + ')"></div><div class="pnl r" style="right:0;background-image:url(' + img + ')"></div>';
+  else if (d.cov === 'door') inner = '<div class="doorwrap"><div class="dwall"></div><div class="leak"></div>' +
+    '<div class="dleaf l"><span class="hng a"></span><span class="hng b"></span><span class="knob"></span></div>' +
+    '<div class="dleaf r"><span class="hng a"></span><span class="hng b"></span><span class="knob"></span></div></div>';
   else if (d.cov === 'petals'){ for (var i = 0; i < 16; i++){ inner += '<span class="petal" style="left:' + (i * 6 + 3) + '%;top:0;animation-delay:' + (i * 0.32) + 's"></span>'; } }
   else if (d.cov === 'bubbles'){ var bs = [[7,14],[19,10],[31,18],[44,12],[57,20],[69,11],[81,16],[92,13]];
     bs.forEach(function(b, i){ inner += '<span class="bub" style="left:' + b[0] + '%;bottom:-40px;width:' + (10 + b[1]) + 'px;height:' + (10 + b[1]) + 'px;animation-duration:' + (7 + i) + 's;animation-delay:' + (i * 0.8) + 's"></span>'; }); }
@@ -463,7 +500,7 @@ function renderOpener(d){
   return '<div class="op" id="op" data-cov="' + d.cov + '">' +
     '<div class="art" style="background-image:url(' + img + ')"></div><div class="shade"></div>' +
     inner + card + seal +
-    '<div class="tip"><b>دعوة فرح</b><span class="go">اضغط للفتح</span></div></div>';
+    '<div class="tip"><b>' + d.nm + '</b><span class="go">افتح الدعوة</span></div></div>';
 }
 
 function mountOpener(){
@@ -489,7 +526,7 @@ function renderCat(){
   var cards = DES.map(function(d){
     return '<div class="card" data-h="?d=' + d.id + '"><div class="thumb"><span class="badge">' + d.cat + '</span>' +
       '<div class="stage">' + renderInvite(d) + '</div></div>' +
-      '<div class="meta"><b>' + d.nm + '</b><span>' + d.note + '</span><div class="pr">' + d.price + ' ج.م · شوف الدعوة</div></div></div>';
+      '<div class="meta"><b>' + d.nm + '</b><span>' + d.note + '</span><div class="pr" data-pr="' + (d.price === 500 ? 'premium' : 'basic') + '">… ج.م</div></div></div>';
   }).join('');
   document.getElementById('app').innerHTML =
     '<div class="cat"><h1>مكتبة التصميمات</h1>' +
@@ -510,9 +547,24 @@ function renderCat(){
   });
 }
 
+var API = 'https://spark-invite-preview.mo2868417.workers.dev';
+var PRICE = { basic: 279, premium: 449 };
+function loadPrices(){
+  return fetch(API + '/api/settings?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); })
+    .then(function(j){
+      var s = j.settings || {};
+      var t = s.tiers || [279, 449];
+      PRICE.basic = t[0]; PRICE.premium = t[1];
+      document.querySelectorAll('[data-pr]').forEach(function(el){
+        var k = el.getAttribute('data-pr');
+        el.textContent = (k === 'premium' ? PRICE.premium : PRICE.basic) + ' ' + (s.currency || 'ج.م') + ' · شوف الدعوة';
+      });
+    }).catch(function(){});
+}
+
 (function(){
   var id = new URLSearchParams(location.search).get('d');
-  if (!id){ renderCat(); return; }
+  if (!id){ renderCat(); loadPrices(); return; }
   var d = DES.filter(function(x){ return x.id === id; })[0] || DES[0];
   document.getElementById('app').innerHTML = renderInvite(d) + renderOpener(d);
   mountOpener(); tick(); setInterval(tick, 1000);
