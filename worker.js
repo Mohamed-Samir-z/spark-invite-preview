@@ -105,6 +105,13 @@ export default {
       } catch (e) { return J({ error: 'login_failed', detail: String((e && e.message) || e) }, 500); }
     }
 
+    if (p === '/api/admin/logout' && req.method === 'POST') {
+      const h = req.headers.get('authorization') || '';
+      const t = h.replace(/^Bearer\s+/i, '');
+      if (t) await env.DB.prepare('DELETE FROM admin_sessions WHERE token_hash=?').bind(await sha256hex(t)).run();
+      return J({ ok: true });
+    }
+
     if (p.startsWith('/api/admin/') && req.method === 'GET') {
       const who = await adminFrom(req, env);
       if (!who) return J({ error: 'unauthorized' }, 401);
@@ -119,8 +126,10 @@ export default {
         return J({ guests: r.results });
       }
       if (p === '/api/admin/invitations') {
-        const r = await env.DB.prepare("SELECT id,slug,status,created_at FROM invitations ORDER BY created_at DESC").all();
-        return J({ invitations: r.results });
+        try {
+          const r = await env.DB.prepare("SELECT id,slug,status,created_at FROM invitations ORDER BY created_at DESC").all();
+          return J({ invitations: r.results });
+        } catch (e) { return J({ invitations: [] }); }
       }
       if (p === '/api/admin/orders') return J({ orders: [], revenue: 0 });
       return J({ error: 'not_found' }, 404);
