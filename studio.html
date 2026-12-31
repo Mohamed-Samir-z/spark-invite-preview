@@ -71,7 +71,7 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
 .toast.on{opacity:1;transform:translateX(-50%)}
 .saved{font-size:11px;color:var(--ok)}
 @media(max-width:520px){
-  body{padding-bottom:88px}
+  body{padding-bottom:172px}
   .top{padding:10px 12px}
   .top .nm{display:none}
   .wrap{padding:10px;gap:10px}
@@ -81,11 +81,14 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
   .fx{padding:10px 4px 8px}
   .fx .em{font-size:17px}
   .fx .lb{font-size:9.5px}
-  .bar{padding:7px 10px;gap:6px}
-  .bar .sum .l{display:none}
-  .bar .sum .v{font-size:15px}
-  .bar button{padding:9px 11px;font-size:11.5px}
-  .bar button.gh{padding:9px 9px;font-size:11px}
+  .bar{padding:9px 10px;gap:8px;flex-wrap:wrap;align-items:center}
+  .bar .sum{flex:1 1 100%;order:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .bar .sum .l{display:block;font-size:10px}
+  .bar .sum .v{font-size:16px}
+  #cname,#cphone{flex:1 1 44%;max-width:none !important;order:1;font-size:12px;padding:9px 10px}
+  .bar #reset{order:2;flex:0 0 auto;padding:10px 12px;font-size:11px}
+  .bar #reset .holdhint{display:none}
+  .bar #save{order:3;flex:1 1 100%;padding:13px;font-size:13px}
   .cols{gap:6px}
   .phone{max-width:300px;aspect-ratio:390/560}
   .preview{padding:10px}
@@ -161,7 +164,7 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
     <div class="l">الإجمالي — التصميم + الميزات المختارة</div>
     <div class="v"><span id="total">—</span><small id="cur">ج.م</small></div>
   </div>
-  <button class="ghost" id="reset"><span class="hold"></span>إعادة ضبط (اضغط مطوّل)</button>
+  <button class="ghost" id="reset"><span class="hold"></span>إعادة ضبط<span class="holdhint"> (اضغط مطوّل)</span></button>
   <input type="text" id="cname" placeholder="اسمك" style="max-width:120px"><input type="tel" id="cphone" placeholder="تليفونك" style="max-width:130px"><button id="save"><span class="fill"></span><span class="lbl">احفظ التصميم</span></button>
 </div>
 <div class="toast" id="toast"></div>
