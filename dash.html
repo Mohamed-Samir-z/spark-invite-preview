@@ -6,6 +6,26 @@
 <title>لوحة الضيوف · Spark Invite</title>
 <link rel="stylesheet" href="ui-fonts.css">
 <link rel="stylesheet" href="site.css">
+<style>
+/* ---- desktop dashboard grid: no stretched single column ---- */
+.dash{display:grid;gap:14px}
+@media(min-width:900px){
+  .wrap{max-width:1080px}
+  .dash{grid-template-columns:1.55fr .95fr;gap:18px;align-items:start}
+  .dash .col-side{position:sticky;top:74px}
+  .dash .sec{padding:18px 0}
+  .dash h1{font-size:24px!important}
+}
+.kpi{grid-template-columns:repeat(3,1fr)}
+@media(min-width:900px){ .col-side .kpi{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .col-side .kpi b{font-size:19px} .col-side .kpi span{font-size:9.5px}
+  .col-side .kpi div{padding:10px 4px} }
+.tbl td,.tbl th{white-space:nowrap}
+.tbl td:first-child{white-space:normal}
+.card{padding:14px}
+.fld input,.fld textarea{font-size:13px}
+@media(min-width:900px){ .col-side .card{margin-top:0} }
+</style>
 </head>
 <body>
 <header class="hd">
@@ -18,51 +38,56 @@
 </header>
 
 <div class="wrap">
-  <section class="sec" style="padding-top:22px">
-    <div class="eyebrow">DASHBOARD · وليد &amp; مريم</div>
-    <h1 style="font-size:26px">لوحة الضيوف</h1>
-    <p class="lead">مين جاي، بكام فرد، ومين لسه مردّش. التحديث لحظة بلحظة.</p>
-    <div class="kpi">
-      <div><b id="k-yes">0</b><span>مؤكد</span></div>
-      <div><b id="k-seats">0</b><span>عدد الأفراد</span></div>
-      <div><b id="k-pend">0</b><span>لسه مردّش</span></div>
-    </div>
-  </section>
+  <div class="dash">
+    <div class="col-main">
+      <section class="sec" style="padding-top:22px">
+        <div class="eyebrow">DASHBOARD · وليد &amp; مريم</div>
+        <h1 style="font-size:26px">لوحة الضيوف</h1>
+        <p class="lead">مين جاي، بكام فرد، ومين لسه مردّش. التحديث لحظة بلحظة.</p>
+        <div class="kpi">
+          <div><b id="k-yes">0</b><span>مؤكد</span></div>
+          <div><b id="k-seats">0</b><span>عدد الأفراد</span></div>
+          <div><b id="k-pend">0</b><span>لسه مردّش</span></div>
+        </div>
+      </section>
 
-  <section class="sec" style="padding-top:22px">
-    <div class="eyebrow">GUESTS</div>
-    <h2 style="font-size:19px">الضيوف</h2>
-    <div class="filters" id="filters">
-      <button data-f="all" class="on">الكل</button>
-      <button data-f="yes">مؤكد</button>
-      <button data-f="pending">لسه مردّش</button>
-      <button data-f="no">معتذر</button>
-    </div>
-    <table class="tbl">
-      <thead><tr><th>الاسم</th><th>الحالة</th><th>أفراد</th><th></th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p class="muted" id="empty" hidden style="font-size:12px;margin-top:12px">مفيش ضيوف في الفلتر ده.</p>
-
-    <div class="card" style="margin-top:18px">
-      <h3>أضف ضيف</h3>
-      <div class="fld"><label>الاسم</label><input id="gname" placeholder="اسم الضيف"></div>
-      <div class="fld"><label>الموبايل (اختياري)</label><input id="gphone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-      <button class="btn sm" id="add" type="button" style="margin-top:12px;width:100%">أضف للقائمة</button>
-    </div>
-
-    <div class="card" id="composer" hidden style="margin-top:14px">
-      <h3>رسالة التذكير</h3>
-      <p class="muted" style="font-size:11.5px;margin-top:4px">النص ده بيتبعت لكل ضيف باسمه. اختار ضيف وافتح واتساب.</p>
-      <textarea id="msg" rows="4" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;font-size:12.5px;margin-top:10px;color:var(--tx)"></textarea>
-      <div id="pend" style="margin-top:10px"></div>
+      <section class="sec" style="padding-top:6px">
+        <div class="eyebrow">GUESTS</div>
+        <h2 style="font-size:19px">الضيوف</h2>
+        <div class="filters" id="filters">
+          <button data-f="all" class="on">الكل</button>
+          <button data-f="yes">مؤكد</button>
+          <button data-f="pending">لسه مردّش</button>
+          <button data-f="no">معتذر</button>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>الاسم</th><th>الحالة</th><th>أفراد</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="muted" id="empty" hidden style="font-size:12px;margin-top:12px">مفيش ضيوف في الفلتر ده.</p>
+        <div class="cta" style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn ghost sm" id="csv" type="button" style="flex:1">تصدير Excel</button>
+          <button class="btn sm" id="remind" type="button" style="flex:1">تذكير اللي مردّش</button>
+        </div>
+      </section>
     </div>
 
-    <div class="cta" style="display:flex;gap:8px;margin-top:14px">
-      <button class="btn ghost sm" id="csv" type="button" style="flex:1">تصدير Excel</button>
-      <button class="btn sm" id="remind" type="button" style="flex:1">تذكير اللي مردّش</button>
-    </div>
-  </section>
+    <aside class="col-side">
+      <div class="card">
+        <h3>أضف ضيف</h3>
+        <div class="fld"><label>الاسم</label><input id="gname" placeholder="اسم الضيف"></div>
+        <div class="fld"><label>الموبايل (اختياري)</label><input id="gphone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        <button class="btn sm" id="add" type="button" style="margin-top:12px;width:100%">أضف للقائمة</button>
+      </div>
+
+      <div class="card" id="composer" hidden style="margin-top:12px">
+        <h3>رسالة التذكير</h3>
+        <p class="muted" style="font-size:11.5px;margin-top:4px">النص ده بيتبعت لكل ضيف باسمه. اختار ضيف وافتح واتساب.</p>
+        <textarea id="msg" rows="4" style="width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;font-size:12.5px;margin-top:10px;color:var(--tx)"></textarea>
+        <div id="pend" style="margin-top:10px"></div>
+      </div>
+    </aside>
+  </div>
   <footer class="ft"><div class="brand"><i></i>SPARK <small>INVITE</small></div><div>بيانات تجريبية على الجهاز ده</div></footer>
 </div>
 
