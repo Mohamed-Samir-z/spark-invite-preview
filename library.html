@@ -2356,6 +2356,13 @@ function tick(d){
 }
 
 /* ===== catalogue ===== */
+function saveRsvp(d, st, g){
+  try {
+    fetch(API + '/api/rsvp-public', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ designId: d.id, name: (srcOf(d).g || 'ضيف'), status: st, guests: g || 1 }) });
+  } catch (e) {}
+}
+
 function rsvp(d){
   var host = document.querySelector('.inv');
   var cs = host ? getComputedStyle(host) : null;
@@ -2370,6 +2377,7 @@ function rsvp(d){
     window.confetti(burst);
     setTimeout(function(){ window.confetti({particleCount: 70, spread: 110, startVelocity: 30, origin: { y: .55 }, colors: [ac, '#ffffff'], disableForReducedMotion: true}); }, 260);
   }
+  saveRsvp(d, 'yes', 1);
   if (!window.Swal){
     if (btn){ btn.textContent = 'تم تأكيد حضورك'; btn.style.opacity = '.75'; }
     return;
