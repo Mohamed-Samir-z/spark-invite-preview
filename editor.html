@@ -4,121 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اعمل دعوتك · Spark Invite</title>
+<meta name="description" content="اختار تصميم، اكتب بياناتكم، وشوف موقعكم بيتكوّن قدامك. جاهز في ٥ دقايق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@400;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<style>
+  .ed{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:100vh}
+  @media(max-width:900px){.ed{grid-template-columns:1fr}}
+  .ed .pv{order:2;position:sticky;top:0;align-self:start;height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0807;border-inline-end:1px solid #241e1b;padding:16px}
+  @media(max-width:900px){.ed .pv{position:relative;height:auto;padding:14px 14px 0;border:0}}
+  .phone{width:340px;max-width:100%;height:660px;border-radius:34px;border:8px solid #1c1714;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative}
+  @media(max-width:900px){.phone{height:440px;width:280px;margin:0 auto}}
+  .phone iframe{width:100%;height:100%;border:0;display:block}
+  .side{background:#0c0908;color:#fbf3ea;padding:18px 16px 90px;max-height:100vh;overflow:auto}
+  @media(max-width:900px){.side{max-height:none;overflow:visible}}
+  .save{font-size:11px;color:#8d8074;display:flex;align-items:center;gap:6px;margin-bottom:12px}
+  .save b{width:7px;height:7px;border-radius:50%;background:#5cbf6a;display:inline-block}
+  details{border-bottom:1px solid #241e1b}
+  details>summary{list-style:none;cursor:pointer;padding:14px 4px;display:flex;align-items:center;gap:8px;font-size:14px}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary .pl{margin-inline-start:auto;color:#8d8074;font-size:13px;line-height:1}
+  details[open]>summary .pl{color:#ff6b3d}
+  .req{font-size:10px;background:#2e1a12;color:#ff8a5c;border-radius:999px;padding:2px 8px}
+  .body{padding:0 4px 16px}
+  .fld{display:block;margin-top:10px}
+  .fld span{display:block;font-size:11.5px;color:#a89a8c;margin-bottom:5px}
+  .fld input,.fld textarea,.fld select{width:100%;background:#131010;border:1px solid #2a2320;color:#fbf3ea;border-radius:10px;padding:10px;font-size:13px;font-family:inherit}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+  .chips button{background:transparent;border:1px solid #2f2723;color:#cbbfb2;border-radius:999px;padding:5px 11px;font-size:11.5px;cursor:pointer}
+  .chips button.on{background:#ff6b3d;border-color:#ff6b3d;color:#1a0d07}
+  .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .dg button{border:1px solid #2f2723;border-radius:12px;padding:0;overflow:hidden;background:#131010;cursor:pointer;text-align:center}
+  .dg button.on{border-color:#ff6b3d}
+  .dg .sw{height:52px}
+  .dg .nm{font-size:10px;padding:5px 2px;color:#cbbfb2}
+  .sws{display:flex;gap:8px;flex-wrap:wrap}
+  .sws button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+  .sws button.on{border-color:#ff6b3d}
+  .ord{display:grid;gap:6px}
+  .ord div{display:flex;align-items:center;gap:8px;background:#131010;border:1px solid #2a2320;border-radius:9px;padding:7px 10px;font-size:12px}
+  .ord b{margin-inline-start:auto;display:flex;gap:4px}
+  .ord button{background:#1c1714;border:1px solid #2f2723;color:#cbbfb2;border-radius:6px;width:24px;height:24px;cursor:pointer;font-size:11px}
+  .done{position:fixed;bottom:0;left:0;right:0;background:#0c0908;border-top:1px solid #241e1b;padding:10px 16px;display:flex;gap:10px;justify-content:flex-end;z-index:40}
+  @media(max-width:900px){.done{position:sticky}}
+  .modal{position:fixed;inset:0;background:rgba(6,4,3,.85);display:flex;align-items:center;justify-content:center;padding:18px;z-index:80}
+  .modal .bx{background:#141110;border:1px solid #2a2320;border-radius:18px;padding:18px;max-width:380px;width:100%}
+  .modal h3{font-size:17px;margin:0 0 12px}
+  .modal button{display:block;width:100%;text-align:start;background:#0f0c0b;border:1px solid #2f2723;color:#fbf3ea;border-radius:10px;padding:11px 12px;font-size:12.5px;margin-top:8px;cursor:pointer}
+</style>
 </head>
 <body>
-<header class="hd">
-  <div class="in">
-    <a class="brand" href="index.html"><i></i>SPARK <small>INVITE</small></a>
-    <span class="sp"></span>
-    <a class="pill" href="dash.html">لوحة الضيوف</a>
+<div class="ed">
+  <div class="pv"><div class="phone"><iframe id="pv" title="معاينة الموقع"></iframe></div></div>
+  <div class="side">
+    <div class="save"><b></b><span>كل اللي بتعملوه بيتحفظ على الجهاز ده لوحده</span></div>
+    <h1 style="font-size:20px;margin:0 0 4px">صمموا موقعكم</h1>
+    <p style="font-size:12px;color:#8d8074;margin:0 0 10px">المعاينة بتتحدّث وانت بتكتب. البيانات دي تجريبية لحد ما تنشر.</p>
+
+    <details open><summary>التصميم<span class="pl">▾</span></summary><div class="body">
+      <div class="chips" id="occ">
+        <button class="on" data-o="all">الكل</button><button data-o="wed">فرح</button><button data-o="eng">خطوبة</button><button data-o="katb">كتب كتاب</button><button data-o="bday">عيد ميلاد</button><button data-o="baby">بيبي شاور</button>
+      </div>
+      <div class="dg" id="designs"></div>
+    </div></details>
+
+    <details><summary>الألوان<span class="pl">▾</span></summary><div class="body"><div class="sws" id="pal"></div></div></details>
+
+    <details><summary>الأسامي<span class="req">مطلوب</span><span class="pl">▾</span></summary><div class="body">
+      <label class="fld"><span>اسم العريس</span><input id="groom" value="وليد"></label>
+      <label class="fld"><span>اسم العروسة</span><input id="bride" value="مريم"></label>
+    </div></details>
+
+    <details><summary>الميعاد والمكان<span class="req">مطلوب</span><span class="pl">▾</span></summary><div class="body">
+      <label class="fld"><span>التاريخ</span><input id="date" type="date" value="2027-03-19"></label>
+      <label class="fld"><span>الوقت</span><input id="time" type="time" value="19:00"></label>
+      <label class="fld"><span>اسم المكان</span><input id="venue" value="قصر المِنى، المعادي"></label>
+    </div></details>
+
+    <details><summary>الصور<span class="req">٠ من ٨</span><span class="pl">▾</span></summary><div class="body">
+      <p style="font-size:12px;color:#8d8074">ارفع لحد ٨ صور، أول صورة هي الغلاف. (الرفع هيشتغل بعد ربط التخزين.)</p>
+    </div></details>
+
+    <details><summary>حكايتكم<span class="pl">▾</span></summary><div class="body">
+      <label class="fld"><span>أول مرة</span><textarea id="s1" rows="2">اتقابلنا في فرح صاحبتنا، وفضلنا نتكلم لحد ما الدي جي قفل.</textarea></label>
+      <label class="fld"><span>السؤال</span><textarea id="s2" rows="2">بعد سنتين، على مركب في النيل والشمس بتغيب، سألت وقلت أيوه.</textarea></label>
+      <label class="fld"><span>اليوم</span><textarea id="s3" rows="2">اخترنا النيل لأن كل حاجة حلوة حصلتنا كانت جنبه.</textarea></label>
+    </div></details>
+
+    <details><summary>الجدول الزمني لليوم<span class="pl">▾</span></summary><div class="body">
+      <label class="fld"><span>٧:٠٠ م</span><input id="p1" value="استقبال الضيوف"></label>
+      <label class="fld"><span>٧:٣٠ م</span><input id="p2" value="كتب الكتاب"></label>
+      <label class="fld"><span>٨:٣٠ م</span><input id="p3" value="الزفة"></label>
+      <label class="fld"><span>٩:٣٠ م</span><input id="p4" value="العشا"></label>
+    </div></details>
+
+    <details><summary>كلام للضيوف<span class="pl">▾</span></summary><div class="body">
+      <label class="fld"><span>رسالة قصيرة</span><textarea id="note" rows="2">وجودكم معانا هيكمّل فرحتنا. ياريت تأكدوا حضوركم.</textarea></label>
+    </div></details>
+
+    <details><summary>تأكيد الحضور<span class="req">مطلوب</span><span class="pl">▾</span></summary><div class="body">
+      <label class="fld"><span>مفتوح للتأكيد؟</span><select id="rsvp"><option value="1" selected>أيوه، الضيوف يأكدوا</option><option value="0">لأ، اقفل التأكيد</option></select></label>
+    </div></details>
+
+    <details><summary>ترتيب الصفحة<span class="pl">▾</span></summary><div class="body"><div class="ord" id="ord"></div></div></details>
+
+    <details><summary>لينك الموقع<span class="req">مطلوب</span><span class="pl">▾</span></summary><div class="body">
+      <label class="fld"><span>sparkinvite.com/</span><input id="slug" value="walid-mariam" dir="ltr"></label>
+    </div></details>
   </div>
-</header>
-
-<div class="wrap">
-  <section class="sec" style="padding-top:22px">
-    <div class="eyebrow">CREATE · خطوة 1 من 3</div>
-    <h1 style="font-size:25px">بيانات الفرح</h1>
-    <p class="lead">اكتب، وشوف المعاينة بتتحدّث في نفس اللحظة.</p>
-    <div class="steps3"><div class="on"></div><div class="on"></div><div></div></div>
-
-    <div class="fld"><label>اسم العريس</label><input id="groom" value="وليد"></div>
-    <div class="fld"><label>اسم العروسة</label><input id="bride" value="مريم"></div>
-    <div class="fld"><label>تاريخ الفرح</label><input id="date" type="date" value="2027-03-19"></div>
-    <div class="fld"><label>المكان</label><input id="venue" value="قصر المنى، القاهرة"></div>
-    <div class="fld"><label>التصميم</label>
-      <div class="designs" id="designs">
-        <button type="button" data-d="hall" class="on"><img src="hall.webp" alt=""><span>قاعة ذهبي</span></button>
-        <button type="button" data-d="hands"><img src="hands.webp" alt=""><span>حنة زيتوني</span></button>
-        <button type="button" data-d="table"><img src="table.webp" alt=""><span>سفرة داكن</span></button>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:18px;text-align:center">
-      <div class="eyebrow">PREVIEW</div>
-      <div style="border-radius:var(--r-sm);overflow:hidden;margin-top:8px">
-        <img id="pv-img" src="hall.webp" alt="" style="height:150px;width:100%;object-fit:cover">
-      </div>
-      <div id="pv-names" style="font-family:var(--f-display);font-size:22px;margin-top:10px">وليد &amp; مريم</div>
-      <div id="pv-meta" class="muted" style="font-size:11.5px;margin-top:4px">19 مارس 2027 · قصر المنى، القاهرة</div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <div class="price"><b>499</b><span>ج.م · مرة واحدة</span></div>
-      <ul class="ticks">
-        <li>موقع كامل + لوحة ضيوف + باركود دخول</li>
-        <li>صور وأصوات المعازيم مجانًا</li>
-        <li>سنة أونلاين بدون تجديد تلقائي</li>
-      </ul>
-      <div class="card" style="margin-top:14px;padding:14px">
-      <div class="eyebrow">FREE PREVIEW</div>
-      <p style="font-size:12.5px;margin-top:6px">شوف موقعك كامل قبل ما تدفع مليم. المعاينة بتفتح بلينك مؤقت وبتشتغل بكل حاجة ما عدا استقبال تأكيدات الضيوف.</p>
-      <a class="btn ghost" href="invite.html" target="_blank" rel="noopener" style="width:100%;margin-top:10px">افتح المعاينة المجانية</a>
-    </div>
-
-    <div class="card" style="margin-top:12px;padding:14px">
-      <div class="eyebrow">PAYMENT</div>
-      <p style="font-size:12.5px;margin-top:6px">اختار طريقة الدفع. النشر بيحصل في نفس الدقيقة بعد التأكيد.</p>
-      <div style="display:grid;gap:8px;margin-top:10px">
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="radio" name="pm" value="instapay" checked> انستاباي</label>
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="radio" name="pm" value="wallet"> فودافون كاش</label>
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="radio" name="pm" value="card"> بطاقة بنكية</label>
-      </div>
-      <p class="muted" style="font-size:11px;margin-top:8px">الدفع هنا تجريبي في النسخة الحالية. الأسعار في <a href="pricing.html" style="color:var(--gold)">صفحة الأسعار</a>.</p>
-    </div>
-
-    <button class="btn" id="pay" type="button" style="width:100%;margin-top:14px">معاينة نهائية قبل الدفع</button>
-      <p class="muted" style="font-size:11px;margin-top:8px">دفع تجريبي في المعاينة. في النسخة الحقيقية بوابة دفع + نشر أوتوماتيك.</p>
-    </div>
-
-    <div class="card" id="ok" hidden style="margin-top:14px;text-align:center;border-color:var(--ac)">
-      <h3 style="color:var(--ac)">الموقع اتنشر</h3>
-      <p style="margin-top:6px">لينك الدعوة بعد النشر: <b id="link" style="font-family:'Manrope',sans-serif;font-size:12px">spark-invite-preview.mo2868417.workers.dev/i/walid-mariam</b></p>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <a class="btn sm" href="invite.html" style="flex:1">افتح الموقع</a>
-        <a class="btn ghost sm" href="dash.html" style="flex:1">لوحة الضيوف</a>
-      </div>
-    </div>
-  </section>
-  <footer class="ft"><div class="brand"><i></i>SPARK <small>INVITE</small></div></footer>
 </div>
 
-<script src="app.js"></script>
+<div class="done">
+  <a class="btn ghost sm" href="invite.html" target="_blank" rel="noopener">افتح المعاينة</a>
+  <button class="btn sm" id="fin" type="button">خلصنا</button>
+</div>
+
 <script>
 (function(){
-  var design='hall';
-  var MAP={hall:'قاعة ذهبي',hands:'حنة زيتوني',table:'سفرة داكن'};
-  function upd(){
-    var g=document.getElementById('groom').value||'العريس';
-    var b=document.getElementById('bride').value||'العروسة';
-    var d=document.getElementById('date').value;
-    var v=document.getElementById('venue').value;
-    document.getElementById('pv-names').textContent=g+' & '+b;
-    document.getElementById('pv-img').src=''+design+'.webp';
-    var dt=d?new Date(d).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
-    document.getElementById('pv-meta').textContent=dt+' · '+v;
+  var DES=[['العمر كله','wed','#0c0908'],['ضي الشموع','wed','#14100c'],['خيامية','wed','#2a1f14'],['نوبة','wed','#1a1210'],['الجنينة','wed','#101a12'],['البحر','wed','#0b1520'],['ريفييرا','wed','#1b2a2e'],['آرت ديكو','eng','#0f0f14'],['حاجة زرقا','eng','#0b1424'],['اتخطبنا','eng','#241a1c'],['نونو','baby','#1a1a24'],['نجمة صغيرة','baby','#241f14'],['ارمي الكاب','bday','#161022'],['سبعينات','bday','#241a10'],['كتب كتاب','katb','#0e1a14']];
+  var PAL=[['#ff6b3d','#0c0908'],['#c5a253','#14110c'],['#7d8f69','#0e1310'],['#9c5b6b','#170f13'],['#4a6fa5','#0b1018'],['#b8574a','#140d0c']];
+  var S={theme:'c',occ:'all',pal:0,order:['cover','story','program','venue','rsvp','wall']};
+  var LBL={cover:'الغلاف',story:'حكايتكم',program:'البرنامج',venue:'المكان',rsvp:'تأكيد الحضور',wall:'المعازيم'};
+  var f=function(id){return document.getElementById(id)};
+  var v=function(id){return (f(id)||{}).value||''};
+
+  function designs(){
+    f('designs').innerHTML=DES.filter(function(d){return S.occ==='all'||d[1]===S.occ}).map(function(d,i){
+      return '<button type="button" data-d="'+d[0]+'" class="'+(S.dn===d[0]?'on':'')+'"><div class="sw" style="background:'+d[2]+'"></div><div class="nm">'+d[0]+'</div></button>';
+    }).join('');
   }
-  ['groom','bride','date','venue'].forEach(function(id){
-    document.getElementById(id).addEventListener('input',upd);
-  });
-  document.getElementById('designs').addEventListener('click',function(e){
+  function pals(){
+    f('pal').innerHTML=PAL.map(function(p,i){return '<button type="button" data-p="'+i+'" class="'+(i===S.pal?'on':'')+'" style="background:'+p[0]+'"></button>';}).join('');
+  }
+  function ord(){
+    f('ord').innerHTML=S.order.map(function(k,i){
+      return '<div>'+LBL[k]+'<b><button type="button" data-up="'+i+'">▲</button><button type="button" data-dn="'+i+'">▼</button></b></div>';
+    }).join('');
+  }
+  function preview(){
+    var acc=PAL[S.pal][0];
+    var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'
+      +'body{margin:0;background:'+PAL[S.pal][1]+';color:#fbf3ea;font-family:"IBM Plex Sans Arabic",system-ui;text-align:center}'
+      +'.c{padding:46px 18px 34px}.n{font-size:26px;line-height:1.5;font-family:"Aref Ruqaa",serif}'
+      +'.d{color:'+acc+';font-size:12px;margin-top:6px}.v{opacity:.7;font-size:12px;margin-top:8px}'
+      +'.s{text-align:start;padding:20px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.9}'
+      +'.s h4{font-size:12px;color:'+acc+';margin:0 0 8px;letter-spacing:0}'
+      +'.r{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}'
+      +'.b{display:block;margin:12px 18px;padding:11px;border-radius:12px;background:'+acc+';color:#170d08;font-weight:600;font-size:13px}'
+      +'</style></head><body>'
+      +'<div class="c"><div class="n">'+v('groom')+' & '+v('bride')+'</div>'
+      +'<div class="d">'+(v('date')||'')+' · '+(v('time')||'')+'</div>'
+      +'<div class="v">'+v('venue')+'</div></div>';
+    S.order.forEach(function(k){
+      if(k==='story') html+='<div class="s"><h4>حكايتنا</h4>'+[v('s1'),v('s2'),v('s3')].filter(Boolean).map(function(t){return '<div style="margin-bottom:8px">'+t+'</div>';}).join('')+'</div>';
+      if(k==='program') html+='<div class="s"><h4>برنامج اليوم</h4>'+[['٧:٠٠',v('p1')],['٧:٣٠',v('p2')],['٨:٣٠',v('p3')],['٩:٣٠',v('p4')]].filter(function(r){return r[1]}).map(function(r){return '<div class="r"><span>'+r[1]+'</span><span>'+r[0]+'</span></div>';}).join('')+'</div>';
+      if(k==='venue') html+='<div class="s"><h4>المكان</h4>'+v('venue')+'</div>';
+      if(k==='rsvp'&&v('rsvp')==='1') html+='<div class="s"><h4>هتشرفونا؟</h4>'+(v('note')||'')+'</div><a class="b">أكد الحضور</a>';
+      if(k==='wall') html+='<div class="s"><h4>المعازيم</h4><div style="opacity:.6">صور وأصوات الضيوف هتظهر هنا</div></div>';
+    });
+    html+='</body></html>';
+    f('pv').srcdoc=html;
+  }
+  function missing(){
+    var m=[];
+    if(!v('groom')||!v('bride')) m.push(['الأسامي','groom']);
+    if(!v('date')) m.push(['الميعاد','date']);
+    if(!v('venue')) m.push(['المكان','venue']);
+    if(!v('slug')) m.push(['لينك الموقع','slug']);
+    return m;
+  }
+  document.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
-    design=b.dataset.d;
-    document.querySelectorAll('#designs button').forEach(function(x){x.classList.toggle('on',x===b)});
-    upd();
+    if(b.dataset.o){ S.occ=b.dataset.o; document.querySelectorAll('#occ button').forEach(function(x){x.classList.toggle('on',x===b)}); designs(); }
+    if(b.dataset.d){ S.dn=b.dataset.d; designs(); }
+    if(b.dataset.p!==undefined){ S.pal=Number(b.dataset.p); pals(); preview(); }
+    if(b.dataset.up){ var i=Number(b.dataset.up); if(i>0){var t=S.order[i-1];S.order[i-1]=S.order[i];S.order[i]=t;ord();preview();} }
+    if(b.dataset.dn){ var j=Number(b.dataset.dn); if(j<S.order.length-1){var u=S.order[j+1];S.order[j+1]=S.order[j];S.order[j]=u;ord();preview();} }
   });
-  document.getElementById('pay').addEventListener('click',function(){
-    var s=SparkStore.get();
-    s.invite={groom:document.getElementById('groom').value,bride:document.getElementById('bride').value,
-              date:document.getElementById('date').value,venue:document.getElementById('venue').value,design:design};
-    SparkStore.set(s);
-    document.getElementById('ok').hidden=false;
-    document.getElementById('pay').textContent='جاهزة للنشر — الدفع هيتفعّل قريب';
-    SparkToast('تم النشر، اللينك جاهز');
-    document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'});
+  ['groom','bride','date','time','venue','s1','s2','s3','p1','p2','p3','p4','note','rsvp','slug'].forEach(function(id){
+    f(id).addEventListener('input',preview); f(id).addEventListener('change',preview);
   });
-  upd();
+  f('fin').addEventListener('click',function(){
+    var m=missing();
+    if(!m.length){ location.href='invite.html'; return; }
+    var d=document.createElement('div');
+    d.className='modal';
+    d.innerHTML='<div class="bx"><h3>فاضل حاجات بسيطة</h3>'+m.map(function(x){return '<button type="button" data-go="'+x[1]+'">'+x[0]+'</button>';}).join('')+'<button type="button" data-close="1" style="text-align:center;color:#8d8074">تمام</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click',function(e){
+      if(e.target===d||e.target.dataset.close) d.remove();
+      var g=e.target.closest('[data-go]');
+      if(g){ d.remove(); var el=f(g.dataset.go); var det=el.closest('details'); if(det) det.open=true; el.scrollIntoView({block:'center'}); el.focus(); }
+    });
+  });
+  designs(); pals(); ord(); preview();
 })();
 </script>
 </body>
