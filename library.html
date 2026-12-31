@@ -94,19 +94,19 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 3. ticket — خطة العمر ============ */
 .cv-ticket{min-height:640px;padding:26px 20px 0;background:radial-gradient(120% 80% at 50% 0%,#1b242c,#0a0d11 64%);display:flex;flex-direction:column;align-items:center}
-.cv-ticket .tk{position:relative;width:100%;background:linear-gradient(170deg,#1e2731,#0f151b);border:1px solid rgba(214,178,94,.5);border-radius:18px;box-shadow:0 28px 64px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.04);overflow:hidden}
+.cv-ticket .tk{position:relative;width:100%;background:linear-gradient(170deg,#1e2731,#0f151b);border:1px solid rgba(214,178,94,.5);border-radius:18px;box-shadow:0 28px 64px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.04);overflow:hidden;padding:13px 13px 0}
 .cv-ticket .tk:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,236,190,.12) 47%,transparent 58%);pointer-events:none;z-index:4}
-.cv-ticket .moon{position:relative;margin:13px 13px 0;aspect-ratio:1/1.04;border-radius:150px 150px 6px 6px;overflow:hidden;border:1px solid rgba(214,178,94,.55);box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.cv-ticket .moon{position:relative;margin:0;aspect-ratio:1/1.04;border-radius:150px 150px 6px 6px;overflow:hidden;border:1px solid rgba(214,178,94,.55);box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
 .cv-ticket .moon img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .cv-ticket .moon:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,13,17,.94),transparent 56%)}
 .cv-ticket .moontag{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:'Aref Ruqaa',serif;font-size:14px;color:#e9d7a8;letter-spacing:.06em;z-index:2}
 .cv-ticket .num{position:absolute;top:24px;left:24px;z-index:5;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:9px;color:#e6c987;letter-spacing:.16em;background:rgba(10,13,17,.65);padding:4px 9px;border-radius:99px;border:1px solid rgba(214,178,94,.4)}
-.cv-ticket .tear{height:0;margin:15px 0 0;border-top:1px dashed rgba(214,178,94,.45);position:relative}
+.cv-ticket .tear{height:0;margin:15px -13px 0;border-top:1px dashed rgba(214,178,94,.45);position:relative}
 .cv-ticket .tear:before,.cv-ticket .tear:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#0a0d11;border:1px solid rgba(214,178,94,.35)}
 .cv-ticket .tear:before{left:-11px}.cv-ticket .tear:after{right:-11px}
-.cv-ticket .cap{text-align:center;padding:18px 16px 15px}
+.cv-ticket .cap{text-align:center;padding:18px 4px 15px}
 .cv-ticket .cap .nm{font-size:33px;color:#f3e7cd}
-.cv-ticket .stubs{display:flex;border-top:1px solid rgba(214,178,94,.24);background:rgba(214,178,94,.07)}
+.cv-ticket .stubs{display:flex;margin:0 -13px;border-top:1px solid rgba(214,178,94,.24);background:rgba(214,178,94,.07)}
 .cv-ticket .stubs div{flex:1;padding:11px 5px;text-align:center;font-size:9.5px;color:#e6dcc4;line-height:1.7}
 .cv-ticket .stubs div+div{border-right:1px solid rgba(214,178,94,.18)}
 .cv-ticket .stubs b{display:block;font-size:8px;letter-spacing:.14em;color:#d6b25e;margin-bottom:3px}
@@ -174,7 +174,7 @@ a{color:inherit;text-decoration:none}
 .cv-sea .cap .ey{color:#bfeef4}
 .cv-sea .nm{color:#e9fdff;text-shadow:0 2px 18px rgba(0,40,50,.6)}
 .cv-sea .plq{position:relative;z-index:3;margin-top:14px;padding:9px 22px;border-radius:99px;background:rgba(4,34,41,.55);border:1px solid rgba(190,240,245,.4);color:#d9f7fb;font-size:11.5px;font-family:'Aref Ruqaa',serif}
-.cv-sea .coral{position:absolute;bottom:0;left:0;right:0;height:130px;background:radial-gradient(60px 42px at 12% 100%,#0e6272 60%,transparent 62%),radial-gradient(72px 56px at 34% 100%,#0a4e5b 60%,transparent 62%),radial-gradient(82px 46px at 62% 100%,#0e6272 60%,transparent 62%),radial-gradient(66px 62px at 88% 100%,#0a4e5b 60%,transparent 62%)}
+.cv-sea .coral{position:absolute;bottom:0;left:0;right:0;height:118px;background:linear-gradient(to top,rgba(3,22,27,.96),rgba(3,22,27,0)),radial-gradient(70px 38px at 16% 100%,#0a3f49 60%,transparent 62%),radial-gradient(84px 48px at 52% 100%,#083640 60%,transparent 62%),radial-gradient(62px 42px at 84% 100%,#0a3f49 60%,transparent 62%)}
 
 /* ============ 8. poster — تفاعل خاص جداً ============ */
 .cv-post{min-height:660px;padding:0;background:linear-gradient(180deg,#f5ab52,#ee8f3f 62%,#e07c33);display:flex;flex-direction:column;position:relative;overflow:hidden}
