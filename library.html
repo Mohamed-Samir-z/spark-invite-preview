@@ -542,7 +542,7 @@ a{color:inherit;text-decoration:none}
 .cv-bal .bl{position:absolute;bottom:-90px;border-radius:50% 50% 47% 47%;animation:balUp linear infinite;opacity:.92}
 .cv-bal .bl:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-3px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:6px solid rgba(90,50,45,.22)}
 .cv-bal .bl:before{content:"";position:absolute;left:50%;bottom:-62px;width:1px;height:56px;background:rgba(90,50,45,.18)}
-@keyframes balUp{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-800px) rotate(3deg)}}
+@keyframes balUp{0%{transform:translateY(0) rotate(-3deg);opacity:0}12%{opacity:.92}82%{opacity:.92}100%{transform:translateY(-800px) rotate(3deg);opacity:0}}
 .cv-bal .hang{position:relative;z-index:3;padding:9px 9px 30px;background:#fffdf9;box-shadow:0 22px 46px rgba(90,50,45,.24);transform:rotate(-1.8deg)}
 .cv-bal .hang img{display:block;width:224px;height:284px;object-fit:cover;object-position:50% 30%}
 .cv-bal .hang span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:9.5px;letter-spacing:.14em;color:#a06a63}
@@ -563,21 +563,22 @@ a{color:inherit;text-decoration:none}
 .cv-twk .oval{position:relative;z-index:2;width:250px;height:328px;border-radius:50%/44%;overflow:hidden;border:1px solid rgba(232,200,119,.55);box-shadow:0 0 0 9px rgba(232,200,119,.07),0 26px 60px rgba(0,0,0,.55)}
 .cv-twk .oval img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.94) brightness(.96)}
 .cv-twk .oval:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,28,.88),transparent 52%)}
-.cv-twk .cap{position:relative;z-index:3;margin-top:-56px;text-align:center}
+.cv-twk .cap{position:relative;z-index:3;margin-top:-30px;text-align:center}
 .cv-twk .ey{color:#e8c877}
 .cv-twk .nm{color:#f8efd6;background:linear-gradient(90deg,#f8efd6 18%,#fffdf2 38%,#e8c877 52%,#f8efd6 72%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 6s linear infinite}
 .cv-twk .dt{color:#cbd2ea;margin-top:6px}
 .cv-twk .vnu{font-size:10.5px;color:#a8b2d4;margin-top:9px}
 
 /* ============ 33. bloom — زهور بتتفتح ============ */
-.cv-blm{min-height:660px;padding:26px 22px 30px;background:radial-gradient(100% 70% at 50% 0%,#f9fbf3,#eef3e6 55%,#e2ebd6);display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;text-align:center}
-.cv-blm .ring{position:absolute;top:36px;left:50%;width:280px;height:280px;margin-left:-140px;animation:papsun 44s linear infinite}
+.cv-blm{min-height:660px;padding:26px 22px 30px;background:radial-gradient(100% 70% at 50% 0%,#f9fbf3,#eef3e6 55%,#e2ebd6);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-blm .flw{position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center}
+.cv-blm .ring{position:absolute;inset:0;animation:papsun 44s linear infinite}
 .cv-blm .ring i{position:absolute;top:50%;left:50%;width:62px;height:94px;margin:-47px 0 0 -31px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(180deg,rgba(125,156,106,.45),rgba(125,156,106,.1))}
 .cv-blm .fall{position:absolute;top:-24px;width:9px;height:13px;border-radius:50% 0 50% 0;background:rgba(125,156,106,.55);animation:fallB linear infinite}
 @keyframes fallB{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(700px) rotate(220deg);opacity:0}}
-.cv-blm .photo{position:relative;z-index:2;margin-top:58px;width:206px;height:206px;border-radius:50%;overflow:hidden;border:6px solid #fbfdf7;box-shadow:0 20px 44px rgba(70,92,58,.28)}
+.cv-blm .photo{position:relative;z-index:2;width:206px;height:206px;border-radius:50%;overflow:hidden;border:6px solid #fbfdf7;box-shadow:0 20px 44px rgba(70,92,58,.28)}
 .cv-blm .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.cv-blm .cap{position:relative;z-index:3;margin-top:30px}
+.cv-blm .cap{position:relative;z-index:3;margin-top:26px}
 .cv-blm .ey{color:#7d9c6a}
 .cv-blm .nm{color:#22331f}
 .cv-blm .dt{color:#3c5033}
@@ -590,9 +591,10 @@ a{color:inherit;text-decoration:none}
 .cv-hrt .top:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(253,238,241,0) 38%,rgba(253,238,241,.75) 78%,#fdeef1 98%)}
 .cv-hrt .h{position:absolute;bottom:-20px;color:#d98fa4;animation:hup linear infinite;line-height:1}
 @keyframes hup{0%{transform:translateY(0) scale(.7);opacity:0}14%{opacity:.9}100%{transform:translateY(-400px) scale(1.15);opacity:0}}
-.cv-hrt .card{position:relative;z-index:3;margin-top:-92px;background:#fffafb;padding:24px 24px 24px;box-shadow:0 22px 48px rgba(120,60,80,.16);text-align:center;max-width:288px}
+.cv-hrt .card{position:relative;z-index:3;overflow:visible;margin-top:-92px;background:#fffafb;padding:24px 24px 24px;box-shadow:0 22px 48px rgba(120,60,80,.16);text-align:center;max-width:288px}
 .cv-hrt .card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,106,134,.35);pointer-events:none}
-.cv-hrt .mono{width:54px;height:54px;border-radius:50%;background:#c96a86;color:#fff;font-family:'Aref Ruqaa',serif;font-size:19px;display:flex;align-items:center;justify-content:center;margin:-50px auto 14px;box-shadow:0 10px 24px rgba(160,70,95,.35);border:3px solid #fffafb;position:relative;z-index:2}
+.cv-hrt .mono{width:54px;height:54px;border-radius:50%;background:#c96a86;color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;margin:-52px auto 14px;box-shadow:0 10px 24px rgba(160,70,95,.35);border:3px solid #fffafb;position:relative;z-index:9}
+.cv-hrt .foot{position:absolute;bottom:0;left:0;right:0;padding:15px 0 18px;text-align:center;font-size:10px;letter-spacing:.2em;color:#b9647d;border-top:1px solid rgba(201,106,134,.28)}
 .cv-hrt .ey{color:#b9647d}
 .cv-hrt .nm{color:#3d1f2a}
 .cv-hrt .dt{color:#6a3a48}
@@ -617,7 +619,9 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 36. ribbons — شرايط ============ */
 .cv-rbn{min-height:660px;padding:0 22px 34px;background:linear-gradient(180deg,#fdf7ec,#fbf3e4 60%,#f6ead4);display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
-.cv-rbn .ph{position:relative;z-index:2;width:100%;max-width:300px;margin-top:46px;padding:8px;background:#fffdf7;box-shadow:0 20px 44px rgba(120,90,50,.22);transform:rotate(1.2deg)}
+.cv-rbn .phwrap{position:relative;z-index:2;width:100%;max-width:300px;margin-top:48px;display:flex;justify-content:center}
+.cv-rbn .strap{position:absolute;top:-34px;bottom:-34px;left:50%;width:58px;margin-left:-29px;background:linear-gradient(90deg,#cba767,#a07c40 52%,#cba767);box-shadow:0 6px 18px rgba(120,90,50,.18);z-index:1;animation:flut 3.6s ease-in-out infinite}
+.cv-rbn .ph{position:relative;z-index:2;width:100%;max-width:300px;padding:8px;background:#fffdf7;box-shadow:0 20px 44px rgba(120,90,50,.22);transform:rotate(1.2deg)}
 .cv-rbn .ph img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 30%}
 .cv-rbn .ph svg{position:absolute;left:-18px;top:-14px;width:calc(100% + 36px);height:calc(100% + 28px);pointer-events:none;overflow:visible}
 .cv-rbn .ph svg path{fill:none;stroke:#b08a4a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 4.4s ease-in-out infinite alternate}
@@ -642,9 +646,10 @@ a{color:inherit;text-decoration:none}
  -webkit-mask:radial-gradient(circle,transparent 0 25%,#000 33% 100%);mask:radial-gradient(circle,transparent 0 25%,#000 33% 100%);
  animation:papsun 26s linear infinite}
 .cv-spk .ray.b{width:246px;height:246px;margin:-123px 0 0 -123px;animation:papsun 17s linear infinite reverse;background:repeating-conic-gradient(from 0deg,rgba(248,239,216,.38) 0deg 1.2deg,transparent 1.2deg 22deg)}
+.cv-spk .diawrap{position:relative;width:330px;height:330px;display:flex;align-items:center;justify-content:center}
 .cv-spk .dia{position:relative;z-index:3;width:188px;height:188px;overflow:hidden;transform:rotate(45deg);border:1px solid rgba(216,178,100,.6);box-shadow:0 0 0 7px rgba(216,178,100,.1),0 24px 52px rgba(0,0,0,.65)}
 .cv-spk .dia img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:rotate(-45deg) scale(1.44)}
-.cv-spk .cap{position:relative;z-index:3;margin-top:72px}
+.cv-spk .cap{position:relative;z-index:3;margin-top:20px}
 .cv-spk .ey{color:#d8b264;letter-spacing:.3em}
 .cv-spk .nm{color:#f8efd8}
 .cv-spk .dt{color:#d9c9a6}
@@ -655,13 +660,14 @@ a{color:inherit;text-decoration:none}
 .cv-bfy .top{position:relative;width:calc(100% + 44px);height:346px;margin:0 -22px;overflow:hidden;border-radius:0 0 46% 46%/0 0 20% 20%}
 .cv-bfy .top img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .cv-bfy .top:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(246,250,252,0) 52%,rgba(233,240,244,.9) 96%)}
-.cv-bfy .bf{position:absolute;width:26px;height:22px;animation:flit 10s ease-in-out infinite}
-.cv-bfy .bf i{position:absolute;top:0;width:12px;height:22px;border-radius:60% 40% 55% 45%/70% 60% 40% 30%;background:rgba(111,150,168,.8);transform-origin:right center;animation:wing .32s ease-in-out infinite alternate}
+.cv-bfy .bf{position:absolute;width:34px;height:28px;animation:flit 10s ease-in-out infinite}
+.cv-bfy .bf i{position:absolute;top:0;width:16px;height:28px;border-radius:60% 40% 55% 45%/70% 60% 40% 30%;background:rgba(111,150,168,.8);transform-origin:right center;animation:wing .32s ease-in-out infinite alternate}
 .cv-bfy .bf i.r{right:0;left:auto;transform-origin:left center}
-.cv-bfy .bf:after{content:"";position:absolute;left:12px;top:4px;width:2px;height:15px;border-radius:2px;background:rgba(40,60,72,.6)}
+.cv-bfy .bf:after{content:"";position:absolute;left:16px;top:5px;width:2px;height:19px;border-radius:2px;background:rgba(40,60,72,.6)}
 @keyframes wing{from{transform:scaleX(.4)}to{transform:scaleX(1)}}
 @keyframes flit{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(32px,-22px) rotate(8deg)}50%{transform:translate(62px,6px) rotate(-4deg)}75%{transform:translate(24px,24px) rotate(10deg)}100%{transform:translate(0,0) rotate(-6deg)}}
-.cv-bfy .cap{position:relative;z-index:3;text-align:center;margin-top:-52px}
+.cv-bfy .cap{position:relative;z-index:3;text-align:center;margin-top:-58px}
+.cv-bfy .foot{position:absolute;bottom:0;left:0;right:0;padding:15px 0 18px;text-align:center;font-size:10px;letter-spacing:.22em;color:#587a8a;border-top:1px solid rgba(111,150,168,.28)}
 .cv-bfy .ey{color:#6f96a8}
 .cv-bfy .nm{color:#1d2a33}
 .cv-bfy .dt{color:#37505c}
@@ -1337,8 +1343,8 @@ function renderCover(d){
       var pr = '', fl = '';
       for (var pi = 0; pi < 8; pi++){ pr += '<i style="transform:rotate(' + (pi * 45) + 'deg) translateY(-94px) rotate(' + (-pi * 45) + 'deg)"></i>'; }
       for (var fi = 0; fi < 8; fi++){ fl += '<span class="fall" style="left:' + (5 + fi * 12) + '%;animation-duration:' + (9 + fi * 1.1) + 's;animation-delay:-' + (fi * 1.6) + 's"></span>'; }
-      return '<div class="cv cv-blm"><div class="ring">' + pr + '</div>' + fl +
-        '<div class="photo"><img src="' + img + '" alt=""></div>' +
+      return '<div class="cv cv-blm">' + fl +
+        '<div class="flw"><div class="ring">' + pr + '</div><div class="photo"><img src="' + img + '" alt=""></div></div>' +
         '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     }
     case 'hearts': {
@@ -1347,18 +1353,19 @@ function renderCover(d){
         hs += '<span class="h" style="left:' + (8 + hi * 13) + '%;font-size:' + (11 + (hi % 3) * 5) + 'px;animation-duration:' + (8 + hi * 1.4) + 's;animation-delay:-' + (hi * 1.7) + 's">\u2665</span>';
       }
       return '<div class="cv cv-hrt"><div class="top"><img src="' + img + '" alt="">' + hs + '</div>' +
-        '<div class="card"><div class="mono">' + DATA.g.charAt(0) + ' \u00b7 ' + DATA.b.charAt(0) + '</div>' +
-        '<div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+        '<div class="card"><div class="mono">\u2665</div>' +
+        '<div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div>' +
+        '<div class="foot">دعوة فرح · ٢٠٢٧</div></div>';
     }
     case 'ripple': return '<div class="cv cv-rip"><div class="rw"><span class="rr"></span><span class="rr"></span><span class="rr"></span><span class="rr"></span>' +
       '<div class="med"><img src="' + img + '" alt=""></div><div class="ring2"></div></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
-    case 'ribbons': return '<div class="cv cv-rbn"><div class="ph"><img src="' + img + '" alt="">' +
-      '<svg viewBox="0 0 320 290" preserveAspectRatio="none"><path d="M0 20 C 84 4, 150 40, 320 12"/><path class="p2" d="M0 268 C 92 250, 168 286, 320 254"/></svg></div>' +
+    case 'ribbons': return '<div class="cv cv-rbn"><div class="phwrap"><div class="strap"></div>' +
+      '<div class="ph"><img src="' + img + '" alt=""></div></div>' +
       '<div class="banner">' + nm + '</div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
-    case 'sparkle': return '<div class="cv cv-spk"><div class="ray a"></div><div class="ray b"></div>' +
-      '<div class="dia"><img src="' + img + '" alt=""></div>' +
+    case 'sparkle': return '<div class="cv cv-spk"><div class="diawrap"><div class="ray a"></div><div class="ray b"></div>' +
+      '<div class="dia"><img src="' + img + '" alt=""></div></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'butterflies': {
       var bfs = [[14, 58], [68, 168], [34, 250]], bh = '';
@@ -1366,7 +1373,8 @@ function renderCover(d){
         bh += '<div class="bf" style="left:' + b[0] + '%;top:' + b[1] + 'px;animation-duration:' + (10 + i * 2) + 's;animation-delay:-' + (i * 2.4) + 's"><i></i><i class="r"></i></div>';
       });
       return '<div class="cv cv-bfy"><div class="top"><img src="' + img + '" alt="">' + bh + '</div>' +
-        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div>' +
+        '<div class="foot">دعوة فرح · ٢٠٢٧</div></div>';
     }
   }
   return '<div class="cv">' + nm + '</div>';
