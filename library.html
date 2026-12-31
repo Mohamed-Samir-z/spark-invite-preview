@@ -1034,10 +1034,10 @@ a{color:inherit;text-decoration:none}
 /* ============ 62. cakecut — قطعة تورتة ============ */
 .cv-cut{min-height:672px;padding:34px 22px 40px;background:linear-gradient(165deg,#fffdf8,#fdeee2 58%,#f8ddc9);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
 .cv-cut .plate{position:relative;z-index:2;width:230px;height:186px;margin-bottom:6px}
-.cv-cut .slice{position:absolute;left:44px;bottom:22px;width:150px;height:132px;clip-path:polygon(0 100%,100% 100%,100% 0);background:linear-gradient(180deg,#f9c6d7 0 18%,#fff0f5 18% 26%,#f3a7c0 26% 56%,#fff0f5 56% 64%,#ee98b4 64% 100%);filter:drop-shadow(0 16px 22px rgba(190,110,140,.3))}
+.cv-cut .slice{transform:scale(1.2);transform-origin:50% 94%;position:absolute;left:44px;bottom:22px;width:150px;height:132px;clip-path:polygon(0 100%,100% 100%,100% 0);background:linear-gradient(180deg,#f9c6d7 0 18%,#fff0f5 18% 26%,#f3a7c0 26% 56%,#fff0f5 56% 64%,#ee98b4 64% 100%);filter:drop-shadow(0 16px 22px rgba(190,110,140,.3))}
 .cv-cut .slice:after{content:'';position:absolute;right:0;top:0;width:100%;height:14px;background:#fde3ec;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .cv-cut .frost{position:absolute;left:44px;bottom:150px;width:150px;height:12px;border-radius:50%;background:#fde3ec;box-shadow:0 2px 0 rgba(226,104,63,.35)}
-.cv-cut .cherry{position:absolute;left:150px;top:124px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c62b4a);box-shadow:0 3px 8px rgba(150,20,50,.35);animation:cherryB 4.2s ease-in-out infinite}
+.cv-cut .cherry{display:none;position:absolute;left:150px;top:124px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c62b4a);box-shadow:0 3px 8px rgba(150,20,50,.35);animation:cherryB 4.2s ease-in-out infinite}
 @keyframes cherryB{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .cv-cut .plate:after{content:'';position:absolute;left:6px;right:6px;bottom:0;height:16px;border-radius:50%;background:rgba(190,140,110,.28);filter:blur(3px)}
 .cv-cut .cap{position:relative;z-index:3;margin-top:14px}
