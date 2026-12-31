@@ -147,6 +147,17 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
       </div>
     </div>
 
+    <div class="pane" style="margin-bottom:12px">
+      <h2>الخطوط والأحجام</h2>
+      <div class="hint">اختار خط الأسامي لوحده، وخط باقي الكلام لوحده، وكبّر أو صغّر كل واحد فيهم.</div>
+      <div class="fields">
+        <div><label>خط الأسامي</label><select id="fName"></select></div>
+        <div><label>حجم الأسامي</label><input type="range" id="sName" min="80" max="140" step="5" value="100"><span class="rng" id="sNameV">100%</span></div>
+        <div><label>خط باقي النص</label><select id="fBody"></select></div>
+        <div><label>حجم باقي النص</label><input type="range" id="sBody" min="80" max="140" step="5" value="100"><span class="rng" id="sBodyV">100%</span></div>
+      </div>
+    </div>
+
     <div class="pane">
       <h2>الألوان</h2>
       <div class="hint">ألوان التصميم الأساسية. أي تغيير بيظهر في المعاينة على طول.</div>
@@ -203,7 +214,7 @@ var S = {
   design:'ivory', cat:'الكل',
   feats:{ album:true, voice:true, video:false, drive:false, verse:true, count:true, program:true, venue:true, rsvp:true, wish:true, fx:true },
   effects:{ zaghrota:true, clap:true, music:true, entry:false, balloons:false, candle:false, rose:false, fire:false, drum:false },
-  guest:'', note:'', colors:null
+  guest:'', note:'', colors:null, fn:'', fb:'', sn:1, sb:1
 };
 var DES = [], CATS = [];
 
@@ -281,8 +292,17 @@ function renderFx(){
   });
 }
 
+function typeParams(){
+  var p = '';
+  if (S.fn) p += '&fn=' + encodeURIComponent(S.fn);
+  if (S.fb) p += '&fb=' + encodeURIComponent(S.fb);
+  if (S.sn && Number(S.sn) !== 1) p += '&sn=' + S.sn;
+  if (S.sb && Number(S.sb) !== 1) p += '&sb=' + S.sb;
+  return p;
+}
+
 function openDesign(){
-  document.getElementById('pv').src = 'library.html?d=' + encodeURIComponent(S.design) + '&studio=1&v=' + Date.now();
+  document.getElementById('pv').src = 'library.html?d=' + encodeURIComponent(S.design) + '&studio=1' + typeParams() + '&v=' + Date.now();
   var d = DES.filter(function(x){ return x.id === S.design; })[0];
   document.getElementById('curName').textContent = d ? d.nm : '—';
 }
@@ -326,6 +346,8 @@ function load(){
       S.effects = Object.assign(S.effects, o.effects || {});
       S.guest = o.guest || ''; S.note = o.note || '';
       S.colors = o.colors || null;
+      S.fn = o.fn || ''; S.fb = o.fb || '';
+      S.sn = Number(o.sn) || 1; S.sb = Number(o.sb) || 1;
     }
   } catch(e){}
 }
@@ -347,6 +369,35 @@ function wireColors(){
     applyColors(); save(true);
   }
   ['cBg','cInk','cAc'].forEach(function(id){ document.getElementById(id).oninput = upd; });
+}
+
+var FONTS_UI = [
+  ['', 'خط التصميم نفسه'],
+  ['cairo', 'Cairo — كايرو'], ['tajawal', 'Tajawal — تجوال'], ['almarai', 'Almarai — المراعي'],
+  ['kufi', 'Noto Kufi Arabic — كوفي'], ['plex', 'IBM Plex Sans Arabic — بلكس'],
+  ['messiri', 'El Messiri — المسيري'], ['changa', 'Changa — تشانجا'], ['reem', 'Reem Kufi — ريم كوفي'],
+  ['amiri', 'Amiri — أميري'], ['ruqaa', 'Aref Ruqaa — رقعة'], ['lateef', 'Lateef — لطيف'],
+  ['scheher', 'Scheherazade New — شهرزاد'], ['rakkas', 'Rakkas — ركّاس'], ['lemonada', 'Lemonada — ليمونادا'],
+  ['marhey', 'Marhey — مرحي'], ['baloo', 'Baloo Bhaijaan 2 — بالو']
+];
+
+function initType(){
+  var fName = document.getElementById('fName'), fBody = document.getElementById('fBody');
+  if (!fName || !fBody) return;
+  var opts = FONTS_UI.map(function(f){ return '<option value="' + f[0] + '">' + f[1] + '</option>'; }).join('');
+  fName.innerHTML = opts; fBody.innerHTML = opts;
+  fName.value = S.fn || ''; fBody.value = S.fb || '';
+  var sName = document.getElementById('sName'), sBody = document.getElementById('sBody');
+  sName.value = Math.round((Number(S.sn) || 1) * 100);
+  sBody.value = Math.round((Number(S.sb) || 1) * 100);
+  document.getElementById('sNameV').textContent = sName.value + '%';
+  document.getElementById('sBodyV').textContent = sBody.value + '%';
+  fName.onchange = function(){ S.fn = fName.value; save(true); openDesign(); };
+  fBody.onchange = function(){ S.fb = fBody.value; save(true); openDesign(); };
+  sName.oninput = function(){ S.sn = Number(sName.value) / 100; document.getElementById('sNameV').textContent = sName.value + '%'; };
+  sName.onchange = function(){ save(true); openDesign(); };
+  sBody.oninput = function(){ S.sb = Number(sBody.value) / 100; document.getElementById('sBodyV').textContent = sBody.value + '%'; };
+  sBody.onchange = function(){ save(true); openDesign(); };
 }
 
 document.getElementById('pv').addEventListener('load', function(){
@@ -388,7 +439,7 @@ saveBtn.onclick = function(){
   document.querySelectorAll('.sw.on').forEach(function(b){ ex.push(b.getAttribute('aria-label') || b.dataset.k); });
   fetch(API + '/api/order', {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ customer: cn, phone: (cpEl && cpEl.value || '').trim(), designId: S.design, designName: dsel.nm || S.design, extras: ex, total: total() })
+    body: JSON.stringify({ customer: cn, phone: (cpEl && cpEl.value || '').trim(), designId: S.design, designName: dsel.nm || S.design, extras: ex, total: total(), custom: { fontName: S.fn || '', fontBody: S.fb || '', sizeName: Number(S.sn) || 1, sizeBody: Number(S.sb) || 1, guest: (document.getElementById('guest') || {}).value || '', note: (document.getElementById('note') || {}).value || '', colors: S.colors || null } })
   }).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.ok){ lbl.textContent = 'طلبك وصل ✓'; }
     else { lbl.textContent = 'حصلت مشكلة، جرب تاني'; }
@@ -427,7 +478,7 @@ document.getElementById('note').oninput = function(){ S.note = this.value; save(
 
 (function boot(){
   load();
-  renderFeats(); renderFx(); paintColors(); wireColors();
+  renderFeats(); renderFx(); paintColors(); wireColors(); initType();
   document.getElementById('guest').value = S.guest;
   document.getElementById('note').value = S.note;
   openDesign();
