@@ -162,7 +162,7 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
     <div class="v"><span id="total">—</span><small id="cur">ج.م</small></div>
   </div>
   <button class="ghost" id="reset"><span class="hold"></span>إعادة ضبط (اضغط مطوّل)</button>
-  <button id="save"><span class="fill"></span><span class="lbl">احفظ التصميم</span></button>
+  <input type="text" id="cname" placeholder="اسمك" style="max-width:120px"><input type="tel" id="cphone" placeholder="تليفونك" style="max-width:130px"><button id="save"><span class="fill"></span><span class="lbl">احفظ التصميم</span></button>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -374,9 +374,22 @@ if (!reduce){
 }
 saveBtn.onclick = function(){
   var fill = saveBtn.querySelector('.fill'), lbl = saveBtn.querySelector('.lbl');
+  var cnEl = document.getElementById('cname'), cpEl = document.getElementById('cphone');
+  var cn = (cnEl && cnEl.value || '').trim();
+  if (!cn){ lbl.textContent = 'اكتب اسمك الأول'; if (cnEl) cnEl.focus(); return; }
   fill.style.width = '100%';
-  lbl.textContent = 'بيحفظ…';
+  lbl.textContent = 'بيتبعت…';
   save(true);
+  var dsel = DES.filter(function(x){ return x.id === S.design; })[0] || {};
+  var ex = [];
+  document.querySelectorAll('.sw.on').forEach(function(b){ ex.push(b.getAttribute('aria-label') || b.dataset.k); });
+  fetch(API + '/api/order', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ customer: cn, phone: (cpEl && cpEl.value || '').trim(), designId: S.design, designName: dsel.nm || S.design, extras: ex, total: total() })
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.ok){ lbl.textContent = 'طلبك وصل ✓'; }
+    else { lbl.textContent = 'حصلت مشكلة، جرب تاني'; }
+  }).catch(function(){ lbl.textContent = 'حصلت مشكلة، جرب تاني'; });
   setTimeout(function(){
     saveBtn.classList.add('done');
     lbl.textContent = 'اتحفظ ✓';
