@@ -32,6 +32,38 @@
   @media(min-width:900px){html[data-theme="d"] .hero .bg{height:460px}}
 </style>
 
+
+<style>
+  /* ---- motion layer: transform/opacity only, no libraries ---- */
+  @keyframes sv-rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+  @keyframes sv-grow{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  @keyframes sv-slap{from{opacity:0;transform:rotate(-3deg) scale(.96)}to{opacity:1;transform:rotate(-1deg) scale(1)}}
+  @keyframes sv-blob{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-14px,0) scale(1.04)}}
+  @keyframes sv-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
+  .hero h1,.hero p,.hero .cta,.hero .shot{animation:sv-rise .7s cubic-bezier(.16,1,.3,1) both}
+  .hero .eyebrow{animation:sv-rise .7s cubic-bezier(.16,1,.3,1) both}
+  .hero h1{animation-delay:.06s}
+  .hero p{animation-delay:.18s}
+  .hero .cta{animation-delay:.3s}
+  .hero .shot{animation:sv-grow .75s cubic-bezier(.16,1,.3,1) .12s both}
+  [data-rv]{opacity:0;transform:translate3d(0,16px,0);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+  [data-rv].in{opacity:1;transform:none;will-change:auto}
+  [data-rv=grow]{transform:scale(.95)}
+  [data-rv].in{transform:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none;z-index:0;animation:sv-blob 9s ease-in-out infinite}
+  .hero{position:relative;overflow:hidden}
+  .hero .blob.b1{width:220px;height:220px;background:radial-gradient(circle at 35% 30%,#F6C98E,#F0A868);top:-40px;inset-inline-start:-60px;animation-delay:.2s}
+  .hero .blob.b2{width:150px;height:150px;background:radial-gradient(circle at 40% 35%,#CFE0D6,#A9C8B7);bottom:-30px;inset-inline-end:-30px;animation-delay:1.4s}
+  .cta a,.btn{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+  .cta a:hover,.btn:hover{transform:translate3d(0,-2px,0)}
+  .cta a:active,.btn:active{transform:scale(.985)}
+  @media (prefers-reduced-motion:reduce){
+    .hero h1,.hero p,.hero .cta,.hero .shot,.hero .eyebrow{animation:none!important}
+    [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+    .blob{animation:none!important}
+    .cta a,.btn{transition:none!important}
+  }
+</style>
 </head>
 <body>
 
@@ -50,7 +82,7 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div>
   <div class="bg"><img src="hero.avif" alt="عرسان في فناء على الطراز المملوكي" fetchpriority="high"></div>
   <div class="in">
     <div class="eyebrow">دعوات أفراح · مصر</div>
@@ -157,6 +189,29 @@
   function fix(){h.setAttribute('data-theme','d');var b=document.querySelector('.tsw');if(b)b.remove();}
   fix();document.addEventListener('DOMContentLoaded',fix);
   window.addEventListener('load',fix);setTimeout(fix,80);setTimeout(fix,400);
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  var els=[].slice.call(document.querySelectorAll('section.sec, section.sec > *, .card, footer'));
+  els.forEach(function(el,i){
+    if(el.matches('section.sec')) el.setAttribute('data-rv','grow');
+    else { el.setAttribute('data-rv',''); }
+  });
+  // stagger children inside each section
+  [].forEach.call(document.querySelectorAll('section.sec'),function(sec){
+    [].forEach.call(sec.children,function(ch,i){ ch.style.transitionDelay=(Math.min(i,6)*0.07)+'s'; });
+  });
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  els.forEach(function(e){ io.observe(e) });
+  // first screen in immediately
+  requestAnimationFrame(function(){ els.forEach(function(e){ var r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add('in'); }) });
 })();
 </script>
 </body>
