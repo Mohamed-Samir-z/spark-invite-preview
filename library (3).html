@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبة التصميمات — Spark Invite</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@300;400;600;700&family=Reem+Kufi:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--fd:'Aref Ruqaa',serif;--fb:'Noto Kufi Arabic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#efe9df;color:#20180f;font-family:var(--fb)}
+img{display:block}
+a{color:inherit;text-decoration:none}
+
+/* ============ catalogue ============ */
+.cat{max-width:1240px;margin:0 auto;padding:22px 16px 60px}
+.cat h1{font-family:'Aref Ruqaa',serif;font-size:34px;margin-bottom:6px;letter-spacing:0}
+.cat p.sub{font-size:13px;color:#6c6154;margin-bottom:18px;line-height:1.9}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid #d8cfc0;background:#fff;border-radius:99px;padding:8px 15px;font-size:12.5px;font-family:inherit;cursor:pointer;color:#3a3226}
+.chip.on{background:#20180f;color:#fff;border-color:#20180f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e2d9c9;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(60,40,20,.14)}
+.thumb{position:relative;height:286px;overflow:hidden;background:#111}
+.thumb .stage{position:absolute;top:0;right:0;width:430px;transform:scale(.58);transform-origin:top right;pointer-events:none}
+.card .meta{padding:11px 13px 13px}
+.card .meta b{display:block;font-family:'Aref Ruqaa',serif;font-size:16px;font-weight:700;margin-bottom:3px}
+.card .meta span{font-size:11px;color:#7b6f60;display:block;line-height:1.7}
+.card .meta .pr{color:#8a6a2f;font-size:11.5px;margin-top:5px}
+.badge{position:absolute;top:9px;left:9px;z-index:3;background:rgba(255,255,255,.92);border-radius:99px;font-size:9.5px;padding:3px 8px;color:#3a3226;letter-spacing:.02em}
+
+/* ============ invitation shell ============ */
+.inv{max-width:430px;margin:0 auto;background:var(--bg);color:var(--ink);min-height:100vh;position:relative;overflow:hidden}
+.inv .fd{font-family:var(--fd)}
+.inv .sec{padding:30px 22px;position:relative}
+.inv h4{font-size:10px;letter-spacing:.22em;color:var(--ac);margin-bottom:11px;font-weight:600}
+.inv h2{font-family:var(--fd);font-size:22px;line-height:1.5;margin-bottom:10px;font-weight:400}
+.inv p{font-size:13px;line-height:2;opacity:.9}
+.nm{font-family:var(--fd);font-size:41px;line-height:1.4}
+.nm i{font-style:normal;color:var(--ac);font-size:26px;padding:0 4px;vertical-align:middle}
+.ey{font-size:9.5px;letter-spacing:.28em;opacity:.72;margin-bottom:9px}
+.dt{font-size:12px;opacity:.82;margin-top:9px;line-height:1.9}
+.cd{display:flex;gap:7px;margin-top:4px}
+.cd div{flex:1;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:11px 0;text-align:center}
+.cd b{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:21px;color:var(--ac);line-height:1}
+.cd span{font-size:8.5px;opacity:.6;letter-spacing:.1em}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.row:last-child{border:0}
+.row .tm{color:var(--ac);font-size:11.5px;font-weight:600;white-space:nowrap}
+.mom{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.mom img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.map{border-radius:12px;background:var(--sf);border:1px solid var(--line);padding:15px;text-align:center;font-size:12px;margin-top:12px}
+.map b{display:block;font-size:13px;margin-bottom:5px;font-family:var(--fd)}
+.map .pin{color:var(--ac);font-size:17px;display:block;margin-bottom:6px}
+.btn{display:block;text-align:center;background:var(--ac);color:#fff;border-radius:11px;padding:13px;font-size:13.5px;font-weight:600;margin-top:13px;font-family:inherit;border:0;width:100%;cursor:pointer}
+.gift{display:flex;justify-content:space-between;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12px;margin-top:9px}
+.gift b{color:var(--ac);letter-spacing:.04em}
+.ft{text-align:center;padding:26px 20px 40px;font-size:10.5px;opacity:.6}
+.ft b{display:block;font-family:var(--fd);font-size:14px;opacity:.95;margin-bottom:5px}
+
+/* ============ 1. frame — برواز مؤرّخ ============ */
+.cv{position:relative;overflow:hidden}
+.cv-frame{min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 26px 0;background:radial-gradient(120% 90% at 50% 8%,#1b1712 0%,#0c0a08 55%,#070605 100%)}
+.cv-frame:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 34px);opacity:.5}
+.cv-frame .brz{position:relative;width:232px;padding:11px;border-radius:3px;background:linear-gradient(145deg,#c9a44c,#8c6b22 40%,#e6cd8d 60%,#8c6b22);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.14) inset}
+.cv-frame .brz img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:sepia(.18) contrast(1.05)}
+.cv-frame .brz:after{content:"";position:absolute;inset:7px;border:1px solid rgba(0,0,0,.35);pointer-events:none}
+.cv-frame .cap{position:relative;margin-top:26px;text-align:center;z-index:2}
+.cv-frame .tag{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(201,164,76,.45);border-radius:99px;padding:5px 14px;font-size:9px;letter-spacing:.22em;color:#c9a44c;margin-bottom:14px}
+.cv-frame .strip{position:relative;margin-top:auto;width:100%;display:flex;align-items:stretch;border-top:1px solid rgba(201,164,76,.35);background:rgba(201,164,76,.07);backdrop-filter:blur(4px)}
+.cv-frame .strip div{flex:1;padding:13px 8px;text-align:center;font-size:10.5px;color:#e8dcc0;line-height:1.7}
+.cv-frame .strip div+div{border-right:1px solid rgba(201,164,76,.28)}
+.cv-frame .strip b{display:block;font-size:9px;letter-spacing:.16em;color:#c9a44c;margin-bottom:4px}
+.cv-frame .notch{position:absolute;top:calc(100% - 1px);width:18px;height:18px;border-radius:50%;background:#070605;transform:translateY(-50%)}
+.cv-frame .notch.a{left:-9px}.cv-frame .notch.b{right:-9px}
+
+/* ============ 2. arch — قوس وستارية ============ */
+.cv-arch{min-height:660px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 40px;background:linear-gradient(180deg,#241a2c 0%,#3a2740 42%,#1d1522 100%)}
+.cv-arch .archwrap{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:290px}
+.cv-arch .arch{position:relative;width:290px;height:330px;border-radius:160px 160px 12px 12px;overflow:hidden;border:9px solid #6d4b33;box-shadow:0 0 0 3px rgba(0,0,0,.4),0 26px 60px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.16)}
+.cv-arch .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cv-arch .arch:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,214,150,.22),transparent 60%)}
+.cv-arch .wist{position:absolute;top:-40px;width:150px;height:300px;pointer-events:none}
+.cv-arch .wist.l{right:-72px;transform:rotate(-8deg)}
+.cv-arch .wist.r{left:-72px;transform:rotate(8deg) scaleX(-1)}
+.cv-arch .wist i{position:absolute;width:12px;height:12px;border-radius:50% 50% 50% 0;background:linear-gradient(160deg,#b7a0d6,#6d5590);opacity:.9;box-shadow:0 0 10px rgba(183,160,214,.45)}
+.cv-arch .cap{position:relative;z-index:3;text-align:center;margin-top:350px}
+.cv-arch .cap .nm{color:#f3e6f0}
+.cv-arch .sprig{width:74px;height:1px;background:linear-gradient(90deg,transparent,#c7aede,transparent);margin:14px auto}
+
+/* ============ 3. ticket — خطة العمر ============ */
+.cv-ticket{min-height:640px;padding:34px 22px 0;background:linear-gradient(160deg,#141a20,#0a0d11 60%,#10161c);display:flex;flex-direction:column;align-items:center}
+.cv-ticket .tk{position:relative;width:100%;background:linear-gradient(170deg,#1b232b,#111820);border:1px solid rgba(214,178,94,.42);border-radius:16px;padding:22px 18px 0;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.cv-ticket .tk .hole{position:absolute;width:20px;height:20px;border-radius:50%;background:#0a0d11;top:56%;border:1px solid rgba(214,178,94,.3)}
+.cv-ticket .tk .hole.l{right:-11px}.cv-ticket .tk .hole.r{left:-11px}
+.cv-ticket .moon{position:relative;width:100%;aspect-ratio:4/3.4;border-radius:120px 120px 8px 8px;overflow:hidden;border:1px solid rgba(214,178,94,.5)}
+.cv-ticket .moon img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.cv-ticket .moon:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,13,17,.95),transparent 62%)}
+.cv-ticket .tear{height:1px;margin:16px -18px;background:repeating-linear-gradient(90deg,rgba(214,178,94,.55) 0 6px,transparent 6px 12px)}
+.cv-ticket .stubs{display:flex;margin:0 -18px;border-top:1px solid rgba(214,178,94,.28);background:rgba(214,178,94,.06)}
+.cv-ticket .stubs div{flex:1;padding:12px 6px;text-align:center;font-size:10px;color:#e6dcc4;line-height:1.7}
+.cv-ticket .stubs div+div{border-right:1px solid rgba(214,178,94,.22)}
+.cv-ticket .stubs b{display:block;font-size:8.5px;letter-spacing:.15em;color:#d6b25e;margin-bottom:3px}
+.cv-ticket .num{position:absolute;top:12px;right:14px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:10px;color:#d6b25e;letter-spacing:.1em}
+
+/* ============ 4. paper — ورد مجفّف ============ */
+.cv-paper{min-height:650px;padding:44px 30px 34px;background:#f7f0e2;color:#4a3a28;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cv-paper:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(150,120,80,.13) 1px,transparent 1px);background-size:5px 5px;opacity:.7}
+.cv-paper .flw{position:absolute;width:130px;height:170px;opacity:.92;pointer-events:none}
+.cv-paper .flw.tl{top:-14px;right:-18px}
+.cv-paper .flw.br{bottom:-10px;left:-20px;transform:rotate(180deg)}
+.cv-paper .snap{position:relative;width:132px;padding:8px 8px 26px;background:#fff;box-shadow:0 10px 24px rgba(90,70,40,.22);transform:rotate(-3.5deg);margin-bottom:22px}
+.cv-paper .snap img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85) sepia(.12)}
+.cv-paper .snap span{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:9px;color:#9a8a6a}
+.cv-paper .hand{font-family:'Aref Ruqaa',serif}
+.cv-paper .nm{font-size:38px;color:#4a3a28;line-height:1.5}
+.cv-paper .nm i{color:#a9762f;font-size:23px}
+.cv-paper .rule{width:56px;height:1px;background:#c3a97f;margin:16px auto}
+
+/* ============ 5. window — مشربية ============ */
+.cv-win{min-height:660px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 38px;background:#1c1208}
+.cv-win .behind{position:absolute;inset:0}
+.cv-win .behind img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.82) saturate(.9)}
+.cv-win .lat{position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,rgba(58,36,18,.92) 0 9px,transparent 9px 26px),
+ repeating-linear-gradient(0deg,rgba(58,36,18,.85) 0 9px,transparent 9px 26px),
+ radial-gradient(circle at 50% 45%,transparent 34%,rgba(28,18,8,.86) 78%)}
+.cv-win .lat:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 45deg at 50% 50%,rgba(90,60,30,.5) 0 8deg,transparent 8deg 16deg);mix-blend-mode:multiply;opacity:.5}
+.cv-win .plaque{position:relative;z-index:3;background:linear-gradient(160deg,#4a2f18,#2c1b0d);border:1px solid rgba(224,178,110,.55);border-radius:8px;padding:20px 24px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 4px rgba(0,0,0,.25)}
+.cv-win .plaque .nm{font-size:34px;color:#f0dcb6}
+.cv-win .plaque .nm i{color:#e0b26e;font-size:21px}
+.cv-win .brass{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:2px solid rgba(224,178,110,.6);display:flex;align-items:center;justify-content:center;color:#e0b26e;font-size:15px;z-index:3}
+
+/* ============ 6. mosaic — ليلة الفرح والنور ============ */
+.cv-mos{min-height:670px;padding:0 22px 34px;background:radial-gradient(120% 70% at 50% 0%,#1a2258 0%,#0a0e2c 55%,#05061a 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden}
+.cv-mos .stars{position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 20% 18%,#fff 50%,transparent),radial-gradient(1.6px 1.6px at 72% 12%,#ffe9a8 50%,transparent),radial-gradient(1.2px 1.2px at 46% 30%,#fff 50%,transparent),radial-gradient(1.6px 1.6px at 86% 38%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 12% 44%,#ffe9a8 50%,transparent),radial-gradient(1.4px 1.4px at 62% 52%,#fff 50%,transparent);opacity:.85}
+.cv-mos .lan{position:absolute;top:0;width:3px;height:96px;background:linear-gradient(#e0b556,transparent)}
+.cv-mos .lan i{position:absolute;bottom:-22px;left:-11px;width:25px;height:32px;border-radius:8px;background:linear-gradient(180deg,#ffe6a2,#e0b556);box-shadow:0 0 26px 8px rgba(224,181,86,.5);animation:sway 4.2s ease-in-out infinite}
+.cv-mos .lan.l2{right:76px;height:130px}.cv-mos .lan.l2 i{animation-delay:-1.4s}
+.cv-mos .lan.l1{right:34px}.cv-mos .lan.l3{left:44px;height:118px}.cv-mos .lan.l3 i{animation-delay:-2.2s}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.cv-mos .mosarch{position:relative;width:250px;height:330px;border-radius:130px 130px 10px 10px;overflow:hidden;border:10px solid transparent;background:linear-gradient(#0a0e2c,#0a0e2c) padding-box,repeating-conic-gradient(from 0deg,#e0b556 0 6deg,#2b3a8a 6deg 12deg) border-box;box-shadow:0 0 50px rgba(224,181,86,.24)}
+.cv-mos .mosarch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cv-mos .mosarch:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,26,.92),transparent 55%)}
+.cv-mos .cap{position:relative;z-index:3;text-align:center;margin-top:-90px}
+.cv-mos .nm{color:#fdf3d4}
+
+/* ============ 7. sea — فرح تحت البحر ============ */
+.cv-sea{min-height:660px;padding:0 22px 38px;background:linear-gradient(180deg,#0a4a58 0%,#06323d 45%,#021a20 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden}
+.cv-sea .bub{position:absolute;border-radius:50%;border:1px solid rgba(220,245,250,.5);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6),transparent 60%);animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(60px);opacity:0}20%{opacity:.85}to{transform:translateY(-620px);opacity:0}}
+.cv-sea .med{position:relative;width:214px;height:214px;border-radius:50%;overflow:hidden;border:6px solid rgba(220,245,250,.75);box-shadow:0 0 44px rgba(120,220,235,.4),inset 0 0 30px rgba(255,255,255,.3)}
+.cv-sea .med img{width:100%;height:100%;object-fit:cover}
+.cv-sea .med:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(140,230,240,.22),transparent 60%)}
+.cv-sea .cap{position:relative;z-index:3;text-align:center;margin-top:26px}
+.cv-sea .nm{color:#e6fbfe}
+.cv-sea .coral{position:absolute;bottom:0;left:0;right:0;height:120px;background:radial-gradient(60px 40px at 12% 100%,#0d5563 60%,transparent 62%),radial-gradient(70px 54px at 34% 100%,#0a4753 60%,transparent 62%),radial-gradient(80px 44px at 62% 100%,#0d5563 60%,transparent 62%),radial-gradient(64px 60px at 88% 100%,#0a4753 60%,transparent 62%)}
+
+/* ============ 8. poster — بوستر ريترو ============ */
+.cv-post{min-height:660px;padding:0;background:#f0a24a;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cv-post .sun{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ffd79a,#f0854a 70%);box-shadow:0 0 0 10px rgba(255,215,154,.25)}
+.cv-post .halo{position:absolute;inset:0;background-image:radial-gradient(rgba(58,31,20,.22) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.85}
+.cv-post .horizon{position:absolute;top:214px;left:0;right:0;height:2px;background:#3a1f14}
+.cv-post .mts{position:absolute;top:150px;left:0;right:0;height:70px;background:conic-gradient(from 200deg at 30% 100%,#3a1f14 0 20deg,transparent 20deg),conic-gradient(from 220deg at 70% 100%,#3a1f14 0 16deg,transparent 16deg);opacity:.85}
+.cv-post .typo{position:relative;z-index:3;margin-top:auto;padding:0 22px 0;text-align:center}
+.cv-post .big{font-family:'Reem Kufi',sans-serif;font-size:52px;line-height:1.05;color:#2a1409;letter-spacing:-.02em;text-shadow:2px 2px 0 rgba(255,231,196,.6)}
+.cv-post .ribbon{margin:16px -22px 0;background:#2a1409;color:#f7d9a8;padding:14px 22px 22px;text-align:center}
+.cv-post .ribbon .nm{font-size:30px;color:#f7d9a8}
+.cv-post .ribbon .nm i{color:#f0a24a;font-size:19px}
+.cv-post .stamp{position:absolute;top:18px;left:18px;border:2px dashed rgba(42,20,9,.55);border-radius:6px;padding:5px 10px;font-size:9px;color:#2a1409;letter-spacing:.1em;transform:rotate(-7deg)}
+
+/* ============ 9. gilt — ليلة سحرية ============ */
+.cv-gilt{min-height:660px;padding:0 24px 40px;background:radial-gradient(70% 46% at 50% 34%,#241d10 0%,#0b0906 62%,#050403 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.cv-gilt .spot{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:420px;height:520px;background:radial-gradient(ellipse at 50% 0%,rgba(230,205,141,.22),transparent 62%);pointer-events:none}
+.cv-gilt .gf{position:relative;width:246px;padding:9px;border-radius:2px;background:linear-gradient(150deg,#e6cd8d,#8c6b22 32%,#f3e3b4 52%,#8c6b22 74%,#e6cd8d)}
+.cv-gilt .gf img{width:100%;aspect-ratio:3/4.1;object-fit:cover;filter:contrast(1.06) saturate(.95)}
+.cv-gilt .gf:before,.cv-gilt .gf:after{content:"";position:absolute;width:26px;height:26px;border:2px solid #f3e3b4;opacity:.8}
+.cv-gilt .gf:before{top:-6px;right:-6px;border-left:0;border-bottom:0}
+.cv-gilt .gf:after{bottom:-6px;left:-6px;border-right:0;border-top:0}
+.cv-gilt .cap{position:relative;z-index:3;text-align:center;margin-top:30px}
+.cv-gilt .nm{color:#f5ead0}
+.cv-gilt .orn{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 4px;color:#c8a860;font-size:11px;letter-spacing:.2em}
+.cv-gilt .orn:before,.cv-gilt .orn:after{content:"";width:40px;height:1px;background:linear-gradient(90deg,transparent,#c8a860)}
+
+/* ============ 10. book — كتاب مغامراتنا ============ */
+.cv-book{min-height:660px;padding:0 26px 34px;background:linear-gradient(165deg,#f3e6c8,#e6d3ac 60%,#dcc59a);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center}
+.cv-book:before{content:"";position:absolute;inset:16px;border:2px dashed rgba(90,58,34,.4);border-radius:6px}
+.cv-book .stitch{position:absolute;top:0;bottom:0;right:26px;width:2px;background:repeating-linear-gradient(180deg,rgba(90,58,34,.55) 0 9px,transparent 9px 17px)}
+.cv-book .lab{position:relative;z-index:3;background:#fdf6e4;border:1px solid rgba(90,58,34,.35);border-radius:4px;padding:20px 22px;box-shadow:0 12px 30px rgba(90,58,34,.2);transform:rotate(-1.6deg);width:100%}
+.cv-book .snap{width:150px;margin:0 auto 16px;padding:7px 7px 20px;background:#fff;box-shadow:0 8px 18px rgba(90,58,34,.24);transform:rotate(2.4deg)}
+.cv-book .snap img{width:100%;aspect-ratio:1;object-fit:cover}
+.cv-book .nm{font-size:33px;color:#5a3a22}
+.cv-book .nm i{color:#c0563c;font-size:21px}
+.cv-book .ball{position:absolute;top:-26px;right:-14px;width:70px;height:96px;pointer-events:none}
+.cv-book .ball i{position:absolute;width:22px;height:26px;border-radius:50% 50% 46% 46%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.12)}
+
+/* ============ body skins ============ */
+.sk-letters .sec{background:transparent}
+.sk-letters .row{border-bottom:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.sk-chapters .sec{border-top:1px dashed var(--line)}
+.sk-chapters h4:before{content:"◆ ";font-size:8px}
+.sk-stubs .cd div{border-radius:6px;background:transparent;border-style:dashed}
+
+/* ============ opener ============ */
+.op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
+.op .art{position:absolute;inset:0;background-size:cover;background-position:50% 38%}
+.op .tip{position:absolute;left:0;right:0;bottom:42px;text-align:center;color:#fff;z-index:9;font-size:12px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.op .tip b{display:block;font-size:9px;letter-spacing:.24em;opacity:.75;margin-bottom:9px}
+.op .go{display:inline-block;margin-top:11px;background:#fff;color:#20180f;border-radius:99px;padding:11px 26px;font-size:13px;font-weight:600}
+.op .pnl{position:absolute;top:0;bottom:0;width:50.3%;background-size:cover;transition:transform 1s cubic-bezier(.6,.02,.2,1)}
+.op.go .pnl.l{transform:translateX(-101%)}
+.op.go .pnl.r{transform:translateX(101%)}
+.op .seal{position:absolute;top:50%;left:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#b8352c,#7d1d18);box-shadow:0 12px 30px rgba(0,0,0,.6),inset 0 0 0 5px rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#f7d9c4;font-family:'Aref Ruqaa',serif;font-size:22px;z-index:8;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .5s}
+.op.go .seal{transform:scale(1.7) rotate(18deg);opacity:0}
+.op .cur{position:absolute;top:0;bottom:0;width:52%;z-index:7;transition:transform 1.05s cubic-bezier(.7,0,.3,1)}
+.op .cur.l{right:0;background:linear-gradient(90deg,#5c1a2a,#7d2437 40%,#3f0f1c);box-shadow:8px 0 40px rgba(0,0,0,.5)}
+.op .cur.r{left:0;background:linear-gradient(270deg,#5c1a2a,#7d2437 40%,#3f0f1c);box-shadow:-8px 0 40px rgba(0,0,0,.5)}
+.op .cur:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 26px)}
+.op.go .cur.l{transform:translateX(101%)}
+.op.go .cur.r{transform:translateX(-101%)}
+.op .flap{position:absolute;top:0;left:0;right:0;height:56%;background:linear-gradient(180deg,#e8ddc6,#cfc0a2);transform-origin:top center;transition:transform .9s cubic-bezier(.5,0,.3,1);z-index:8;clip-path:polygon(0 0,100% 0,50% 100%)}
+.op.go .flap{transform:rotateX(180deg)}
+.op .shut{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column}
+.op .shut i{flex:1;background:#0c0c0c;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.op .shut i+ i{border-top:1px solid #1c1c1c}
+.op.go .shut i:nth-child(odd){transform:translateY(-100%)}
+.op.go .shut i:nth-child(even){transform:translateY(100%)}
+.op .iris{position:absolute;inset:0;z-index:7;background:#0a0906;transition:clip-path 1.1s cubic-bezier(.6,0,.2,1);clip-path:circle(140% at 50% 50%)}
+.op.go .iris{clip-path:circle(0% at 50% 50%)}
+.op .page{position:absolute;inset:0;z-index:7;background:linear-gradient(100deg,#f7efdc,#e8dcc2);transform-origin:right center;transition:transform 1.05s cubic-bezier(.6,0,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+.op .page:after{content:"";position:absolute;inset:24px;border:1px dashed rgba(90,58,34,.3);border-radius:4px}
+.op.go .page{transform:perspective(1400px) rotateY(-96deg)}
+.op .petal{position:absolute;width:12px;height:12px;border-radius:50% 50% 50% 0;background:#c9a06a;opacity:0;animation:fall 5s linear infinite}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:0}12%{opacity:.9}100%{transform:translateY(700px) rotate(320deg);opacity:0}}
+.op .veil{position:absolute;inset:0;z-index:7;background:radial-gradient(circle at 50% 44%,#fff6e2 0%,#e3d3ae 40%,#b99a5e 100%);transition:opacity 1.1s ease,transform 1.1s ease}
+.op.go .veil{opacity:0;transform:scale(1.35)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== Spark Invite — مكتبة التصميمات ===== */
+var IMG = {
+  couple: 'couple.avif', hall: 'hall.avif', hands: 'hands.avif',
+  table: 'table.avif', arch: 'arch.avif', door: 'door.avif', hero: 'hero.avif'
+};
+
+/* تصميمات دفعة ١ — مجموعة «اجمد اشكال» */
+var DES = [
+  { id:'kalamat', nm:'كلمة شرف', cat:'اجمد اشكال', price:500, lay:'frame', cov:'seal', body:'cards',
+    p:{bg:'#0c0a08', ink:'#f2e8d2', ac:'#c9a44c', sf:'rgba(201,164,76,.09)', line:'rgba(201,164,76,.28)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'أسود وذهبي وبرواز مؤرّخ' },
+
+  { id:'wisteria', nm:'تحت الوستارية', cat:'اجمد اشكال', price:500, lay:'arch', cov:'curtain', body:'cards',
+    p:{bg:'#1d1522', ink:'#f3e6f0', ac:'#c7aede', sf:'rgba(199,174,222,.1)', line:'rgba(199,174,222,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'قوس خشب وستارية بنفسجي' },
+
+  { id:'khettat', nm:'خطة العمر', cat:'اجمد اشكال', price:500, lay:'ticket', cov:'envelope', body:'stubs',
+    p:{bg:'#0a0d11', ink:'#e8dfc8', ac:'#d6b25e', sf:'rgba(214,178,94,.08)', line:'rgba(214,178,94,.24)'},
+    fd:"'Reem Kufi',sans-serif", fb:"'IBM Plex Sans Arabic',sans-serif", img:'hands',
+    tag:'دعوة فرح', note:'هلال وتذكرة بخطوط تقطيع' },
+
+  { id:'ward', nm:'ورد مجفّف', cat:'اجمد اشكال', price:300, lay:'paper', cov:'petals', body:'letters',
+    p:{bg:'#f7f0e2', ink:'#4a3a28', ac:'#a9762f', sf:'rgba(169,118,47,.07)', line:'rgba(120,90,50,.22)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
+    tag:'دعوة فرح', note:'ورق مخطوط وزهور مجففة' },
+
+  { id:'mashrabiya', nm:'مشربية', cat:'اجمد اشكال', price:300, lay:'window', cov:'shutter', body:'cards',
+    p:{bg:'#1c1208', ink:'#f0dcb6', ac:'#e0b26e', sf:'rgba(224,178,110,.1)', line:'rgba(224,178,110,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
+    tag:'دعوة فرح', note:'نافذة مشربية وصورة من وراها' },
+
+  { id:'nour', nm:'ليلة الفرح والنور', cat:'اجمد اشكال', price:300, lay:'mosaic', cov:'lantern', body:'cards',
+    p:{bg:'#05061a', ink:'#fdf3d4', ac:'#e0b556', sf:'rgba(224,181,86,.1)', line:'rgba(224,181,86,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
+    tag:'دعوة فرح', note:'قوس فسيفساء وفوانيس بتتحرك' },
+
+  { id:'bahr', nm:'فرح تحت البحر', cat:'اجمد اشكال', price:300, lay:'sea', cov:'bubbles', body:'cards',
+    p:{bg:'#021a20', ink:'#e6fbfe', ac:'#4fb3c4', sf:'rgba(79,179,196,.12)', line:'rgba(79,179,196,.28)'},
+    fd:"'IBM Plex Sans Arabic',sans-serif", fb:"'IBM Plex Sans Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'عالم تحت البحر بفقاعات' },
+
+  { id:'retro', nm:'تفاعل خاص جداً', cat:'اجمد اشكال', price:300, lay:'poster', cov:'iris', body:'cards',
+    p:{bg:'#2a1409', ink:'#f7d9a8', ac:'#f0a24a', sf:'rgba(240,162,74,.12)', line:'rgba(240,162,74,.3)'},
+    fd:"'Reem Kufi',sans-serif", fb:"'IBM Plex Sans Arabic',sans-serif", img:'hall',
+    tag:'دعوة فرح', note:'بوستر ريترو برتقالي بحروف كبيرة' },
+
+  { id:'saher', nm:'ليلة سحرية', cat:'اجمد اشكال', price:300, lay:'gilt', cov:'veil', body:'cards',
+    p:{bg:'#050403', ink:'#f5ead0', ac:'#c8a860', sf:'rgba(200,168,96,.09)', line:'rgba(200,168,96,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'برواز ذهبي مزخرف وضوء مسرحي' },
+
+  { id:'moghamra', nm:'كتاب مغامراتنا', cat:'اجمد اشكال', price:500, lay:'book', cov:'page', body:'chapters',
+    p:{bg:'#e6d3ac', ink:'#4a2f1c', ac:'#c0563c', sf:'rgba(192,86,60,.08)', line:'rgba(90,58,34,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hero',
+    tag:'دعوة فرح', note:'كتاب مخيط وبالونات وصفحة بتتقلب' }
+];
+
+var DATA = {
+  g: 'محمد', b: 'نور',
+  date: '2027-06-12T19:00:00',
+  arDate: '١٢ يونيو ٢٠٢٧',
+  day: 'السبت',
+  time: '٧ مساءً',
+  venue: 'قاعة الأندلس — مدينة نصر، القاهرة',
+  mapUrl: 'https://maps.google.com/?q=Al-Andalus+Hall+Nasr+City+Cairo',
+  verse: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+  verseRef: 'الروم ٢١',
+  prog: [['٧:٠٠ م','استقبال الضيوف'],['٨:٠٠ م','الزفة والدخول'],['٩:٠٠ م','العشاء'],['١١:٠٠ م','الحلويات والصور']],
+  thanks: [['أحمد سامي','مبروك يا محمد، ربنا يسعدكم'],['سارة فؤاد','ألف مبروك يا نور ❤'],['خالد ومريم','فرح سعيد يا رب']]
+};
+
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+function renderCover(d){
+  var p = d.p, img = IMG[d.img] || IMG.couple;
+  var nm = '<div class="nm">' + DATA.g + '<i>و</i>' + DATA.b + '</div>';
+  var dt = '<div class="dt">' + DATA.day + ' — ' + DATA.arDate + '<br>' + DATA.time + '</div>';
+  switch(d.lay){
+    case 'frame': return '<div class="cv cv-frame">' +
+      '<div class="brz"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><span class="tag">' + d.tag + '</span>' + nm + dt + '</div>' +
+      '<div class="strip"><div><b>التاريخ</b>' + DATA.arDate + '</div><div><b>المكان</b>قاعة الأندلس</div><div><b>الدعوة</b>دعوة فرح</div></div>' +
+      '</div>';
+    case 'arch': return '<div class="cv cv-arch">' +
+      '<div class="archwrap"><div class="wist l">' + wistDots(9) + '</div><div class="wist r">' + wistDots(9) + '</div>' +
+      '<div class="arch"><img src="' + img + '" alt=""></div></div>' +
+      '<div class="cap"><div class="ey">بسم الله الرحمن الرحيم</div>' + nm + '<div class="sprig"></div>' + dt + '</div></div>';
+    case 'ticket': return '<div class="cv cv-ticket">' +
+      '<div class="tk"><span class="num">Nº 00' + (d.price === 500 ? '2' : '7') + '</span>' +
+      '<div class="moon"><img src="' + img + '" alt=""></div>' +
+      '<div class="tear"></div><div class="cap" style="text-align:center;padding-bottom:14px">' + nm + dt + '</div>' +
+      '<div class="stubs"><div><b>الوقت</b>' + DATA.time + '</div><div><b>اليوم</b>' + DATA.day + '</div><div><b>الدخول</b>٧:٠٠ م</div></div>' +
+      '<span class="hole l"></span><span class="hole r"></span></div></div>';
+    case 'paper': return '<div class="cv cv-paper">' + driedFlowers('tl') + driedFlowers('br') +
+      '<div class="snap"><img src="' + img + '" alt=""><span></span></div>' +
+      '<div class="ey">بسم الله الرحمن الرحيم</div>' + nm + '<div class="rule"></div>' + dt +
+      '<p style="margin-top:14px;font-size:11.5px;opacity:.75;font-family:\'Aref Ruqaa\',serif">يسعدنا حضوركم</p></div>';
+    case 'window': return '<div class="cv cv-win">' +
+      '<div class="behind"><img src="' + img + '" alt=""></div><div class="lat"></div>' +
+      '<div class="brass">✦</div>' +
+      '<div class="plaque">' + nm + dt + '</div></div>';
+    case 'mosaic': return '<div class="cv cv-mos">' +
+      '<div class="stars"></div>' +
+      '<div class="lan l1"><i></i></div><div class="lan l2"><i></i></div><div class="lan l3"><i></i></div>' +
+      '<div class="mosarch"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">ليلة الفرح والنور</div>' + nm + dt + '</div></div>';
+    case 'sea': return '<div class="cv cv-sea">' + bubbles() +
+      '<div class="med"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">دعوة فرح</div>' + nm + dt + '</div><div class="coral"></div></div>';
+    case 'poster': return '<div class="cv cv-post">' +
+      '<div class="sun"></div><div class="mts"></div><div class="horizon"></div><div class="halo"></div>' +
+      '<span class="stamp">فرح ٢٠٢٧</span>' +
+      '<div class="typo"><div class="big">أجمل<br>يوم</div></div>' +
+      '<div class="ribbon">' + nm + dt + '</div></div>';
+    case 'gilt': return '<div class="cv cv-gilt"><div class="spot"></div>' +
+      '<div class="gf"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="orn">✦</div>' + nm + '<div class="orn">✦</div>' + dt + '</div></div>';
+    case 'book': return '<div class="cv cv-book"><div class="stitch"></div>' +
+      '<div class="lab"><div class="ball">' + balloonDots() + '</div>' +
+      '<div class="snap"><img src="' + img + '" alt=""></div>' + nm +
+      '<div class="ey" style="margin-top:10px">كتاب مغامراتنا</div>' + dt + '</div></div>';
+  }
+  return '<div class="cv">' + nm + '</div>';
+}
+
+function wistDots(n){ var s = ''; for (var i = 0; i < n; i++){ s += '<i style="top:' + (i * 26 + (i % 3) * 7) + 'px;right:' + (i % 4) * 16 + 'px"></i>'; } return s; }
+function balloonDots(){ var c = ['#c0563c','#e0b556','#4f8f7a','#c77b9a','#6d8fc0'], s = '';
+  for (var i = 0; i < 5; i++){ s += '<i style="background:' + c[i] + ';top:' + (i * 15) + 'px;right:' + (i % 3) * 18 + 'px"></i>'; } return s; }
+function driedFlowers(pos){ return '<svg class="flw ' + pos + '" viewBox="0 0 130 170" fill="none">' +
+  '<path d="M10 160 C40 120 60 80 70 20" stroke="#b9a17a" stroke-width="1.2"/>' +
+  '<path d="M30 140 C60 120 80 90 96 46" stroke="#b9a17a" stroke-width="1"/>' +
+  '<g fill="#c9b48e"><circle cx="70" cy="22" r="7"/><circle cx="96" cy="44" r="6"/><circle cx="40" cy="118" r="5"/><circle cx="62" cy="88" r="5.5"/><circle cx="24" cy="146" r="4.5"/><circle cx="82" cy="66" r="4"/></g>' +
+  '<g fill="#a89372" opacity=".85"><ellipse cx="52" cy="104" rx="7" ry="3.6" transform="rotate(-32 52 104)"/><ellipse cx="78" cy="34" rx="6" ry="3" transform="rotate(28 78 34)"/><ellipse cx="34" cy="130" rx="6" ry="3" transform="rotate(-20 34 130)"/></g></svg>'; }
+function bubbles(){ var s = '', a = [[8,18,1],[22,12,2],[38,20,1],[54,10,3],[68,16,2],[82,22,1],[92,14,2]];
+  a.forEach(function(b, i){ s += '<span class="bub" style="left:' + b[0] + '%;width:' + (8 + b[1]) + 'px;height:' + (8 + b[1]) + 'px;bottom:-40px;animation-duration:' + (7 + i) + 's;animation-delay:' + (i * 0.9) + 's"></span>'; }); return s; }
+
+function renderBody(d){
+  var rows = DATA.prog.map(function(r){ return '<div class="row"><span>' + r[1] + '</span><span class="tm">' + r[0] + '</span></div>'; }).join('');
+  var mom = ['couple','hall','hands','table'].map(function(k){ return '<img src="' + IMG[k] + '" alt="">'; }).join('');
+  var thanks = DATA.thanks.map(function(t){ return '<div class="gift" style="display:block"><b>' + t[0] + '</b><span style="opacity:.8">' + t[1] + '</span></div>'; }).join('');
+  return '' +
+    '<div class="sec"><h4>الآية</h4><p style="font-family:\'Aref Ruqaa\',serif;font-size:14.5px;line-height:2.3">' + DATA.verse + '</p>' +
+      '<p style="font-size:10.5px;opacity:.55;margin-top:8px">' + DATA.verseRef + '</p></div>' +
+    '<div class="sec"><h4>الوقت الباقي</h4><div class="cd" id="cd"><div><b>—</b><span>يوم</span></div><div><b>—</b><span>ساعة</span></div><div><b>—</b><span>دقيقة</span></div><div><b>—</b><span>ثانية</span></div></div></div>' +
+    '<div class="sec"><h4>لحظات مميزة</h4><div class="mom">' + mom + '</div></div>' +
+    '<div class="sec"><h4>برنامج اليوم</h4>' + rows + '</div>' +
+    '<div class="sec"><h4>المكان</h4><div class="map"><span class="pin">◉</span><b>' + DATA.venue + '</b>' +
+      '<a class="btn" href="' + DATA.mapUrl + '" target="_blank" rel="noopener">افتح في الخرائط</a></div></div>' +
+    '<div class="sec"><h4>تأكيد الحضور</h4><p>يسعدنا نعرف لو هتيجي، اضغط تحت وأكد معانا.</p><button class="btn">أكد حضورك</button></div>' +
+    '<div class="sec"><h4>المباركات</h4>' + thanks + '</div>' +
+    '<div class="ft"><b>' + DATA.g + ' و' + DATA.b + '</b>' + DATA.arDate + '</div>';
+}
+
+function renderInvite(d){
+  var p = d.p;
+  var st = '--bg:' + p.bg + ';--ink:' + p.ink + ';--ac:' + p.ac + ';--sf:' + p.sf + ';--line:' + p.line + ';--fd:' + d.fd + ';--fb:' + d.fb;
+  return '<div class="inv sk-' + d.body + '" style="' + st + '">' + renderCover(d) + renderBody(d) + '</div>';
+}
+
+/* ===== opener ===== */
+function renderOpener(d){
+  var img = IMG[d.img] || IMG.couple, inner = '';
+  var tip = '<div class="tip"><b>افتح الدعوة</b><span class="go">اضغط للفتح</span></div>';
+  if (d.cov === 'curtain') inner = '<div class="cur l"></div><div class="cur r"></div>';
+  else if (d.cov === 'envelope') inner = '<div class="flap"></div>';
+  else if (d.cov === 'shutter') inner = '<div class="shut"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  else if (d.cov === 'iris') inner = '<div class="iris"></div>';
+  else if (d.cov === 'page') inner = '<div class="page"></div>';
+  else if (d.cov === 'veil') inner = '<div class="veil"></div>';
+  else if (d.cov === 'seal') inner = '<div class="seal">✦</div>';
+  else if (d.cov === 'petals'){ inner = ''; for (var i = 0; i < 14; i++){ inner += '<span class="petal" style="left:' + (i * 7 + 4) + '%;top:0;animation-delay:' + (i * 0.35) + 's"></span>'; } }
+  else if (d.cov === 'lantern') inner = '';
+  else if (d.cov === 'bubbles') inner = '';
+  if (d.cov === 'door') inner = '<div class="pnl l" style="left:0;background-image:url(' + img + ')"></div><div class="pnl r" style="right:0;background-image:url(' + img + ')"></div>';
+  return '<div class="op" id="op" data-cov="' + d.cov + '">' +
+    '<div class="art" style="background-image:url(' + img + ')"></div>' + inner + tip + '</div>';
+}
+
+function mountOpener(){
+  var op = document.getElementById('op'); if (!op) return;
+  var open = function(){ op.classList.add('go'); setTimeout(function(){ op.style.transition = 'opacity .5s'; op.style.opacity = '0'; setTimeout(function(){ op.remove(); }, 520); }, 780); };
+  op.addEventListener('click', open);
+  setTimeout(open, 2600);
+}
+
+/* ===== countdown ===== */
+function tick(){
+  var el = document.getElementById('cd'); if (!el) return;
+  var t = new Date(DATA.date).getTime() - Date.now(); if (t < 0) t = 0;
+  var dd = Math.floor(t / 864e5), hh = Math.floor(t % 864e5 / 36e5), mm = Math.floor(t % 36e5 / 6e4), ss = Math.floor(t % 6e4 / 1e3);
+  var b = el.querySelectorAll('b');
+  b[0].textContent = dd; b[1].textContent = pad(hh); b[2].textContent = pad(mm); b[3].textContent = pad(ss);
+}
+
+/* ===== catalogue ===== */
+function renderCat(){
+  var cats = ['الكل','اجمد اشكال','كلاسيك','مصري','رسوم متحركة','سينما','عيد ميلاد'];
+  var chips = cats.map(function(c, i){ return '<button class="chip' + (i === 0 ? ' on' : '') + '" data-c="' + c + '">' + c + '</button>'; }).join('');
+  var cards = DES.map(function(d){
+    return '<div class="card" data-h="?d=' + d.id + '"><div class="thumb"><span class="badge">' + d.cat + '</span>' +
+      '<div class="stage">' + renderInvite(d) + '</div></div>' +
+      '<div class="meta"><b>' + d.nm + '</b><span>' + d.note + '</span><div class="pr">' + d.price + ' ج.م · شوف الدعوة</div></div></div>';
+  }).join('');
+  document.getElementById('app').innerHTML =
+    '<div class="cat"><h1>مكتبة التصميمات</h1>' +
+    '<p class="sub">' + DES.length + ' تصميم — كل تصميم لوحة كاملة بفكرتها وأنيميشن غلافها الخاص.</p>' +
+    '<div class="chips">' + chips + '</div><div class="grid" id="grid">' + cards + '</div></div>';
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('click', function(){ location.href = c.dataset.h; });
+  });
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var c = b.dataset.c;
+      document.querySelectorAll('.card').forEach(function(card, i){
+        card.style.display = (c === 'الكل' || DES[i].cat === c) ? '' : 'none';
+      });
+    });
+  });
+}
+
+(function(){
+  var id = new URLSearchParams(location.search).get('d');
+  if (!id){ renderCat(); return; }
+  var d = DES.filter(function(x){ return x.id === id; })[0] || DES[0];
+  document.getElementById('app').innerHTML = renderInvite(d) + renderOpener(d);
+  mountOpener(); tick(); setInterval(tick, 1000);
+})();
+
+</script>
+</body>
+</html>
