@@ -1327,10 +1327,11 @@ function renderCover(d){
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
       '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'balloons': {
-      var bcs = [['#e8928e',30],['#f3c98b',22],['#c98ba8',26],['#8fb8c9',19],['#e8b0a4',24]];
+      var bcs = [['#e8928e',30],['#f3c98b',22],['#c98ba8',26],['#8fb8c9',19],['#e8b0a4',24],['#d9a3c0',20],['#a9c6c2',26]];
       var bhtml = '';
       bcs.forEach(function(b, i){
-        bhtml += '<span class="bl" style="left:' + (6 + i * 19) + '%;width:' + b[1] + 'px;height:' + Math.round(b[1] * 1.22) + 'px;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.72),rgba(255,255,255,0) 56%),' + b[0] + ';animation-duration:' + (13 + i * 3) + 's;animation-delay:-' + (i * 2.6) + 's"></span>';
+        var dur = 14 + i * 2.2, dly = (i * dur / 7).toFixed(2);
+        bhtml += '<span class="bl" style="left:' + (4 + i * 14) + '%;width:' + b[1] + 'px;height:' + Math.round(b[1] * 1.22) + 'px;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.72),rgba(255,255,255,0) 56%),' + b[0] + ';animation-duration:' + dur + 's;animation-delay:-' + dly + 's"></span>';
       });
       return '<div class="cv cv-bal">' + bhtml +
         '<div class="hang"><img src="' + img + '" alt=""><span>' + DATA.arDate + '</span></div>' +
@@ -1342,7 +1343,7 @@ function renderCover(d){
     case 'bloom': {
       var pr = '', fl = '';
       for (var pi = 0; pi < 8; pi++){ pr += '<i style="transform:rotate(' + (pi * 45) + 'deg) translateY(-94px) rotate(' + (-pi * 45) + 'deg)"></i>'; }
-      for (var fi = 0; fi < 8; fi++){ fl += '<span class="fall" style="left:' + (5 + fi * 12) + '%;animation-duration:' + (9 + fi * 1.1) + 's;animation-delay:-' + (fi * 1.6) + 's"></span>'; }
+      for (var fi = 0; fi < 8; fi++){ var fdur = 9 + fi * 1.1, fdly = (fi * fdur / 8).toFixed(2); fl += '<span class="fall" style="left:' + (5 + fi * 12) + '%;animation-duration:' + fdur + 's;animation-delay:-' + fdly + 's"></span>'; }
       return '<div class="cv cv-blm">' + fl +
         '<div class="flw"><div class="ring">' + pr + '</div><div class="photo"><img src="' + img + '" alt=""></div></div>' +
         '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
