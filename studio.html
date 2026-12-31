@@ -437,6 +437,17 @@ saveBtn.onclick = function(){
   var dsel = DES.filter(function(x){ return x.id === S.design; })[0] || {};
   var ex = [];
   document.querySelectorAll('.sw.on').forEach(function(b){ ex.push(b.getAttribute('aria-label') || b.dataset.k); });
+  var FN = { cairo:'Cairo', tajawal:'Tajawal', almarai:'Almarai', kufi:'Noto Kufi Arabic', plex:'IBM Plex Sans Arabic',
+    messiri:'El Messiri', changa:'Changa', reem:'Reem Kufi', amiri:'Amiri', ruqaa:'Aref Ruqaa', lateef:'Lateef',
+    scheher:'Scheherazade New', rakkas:'Rakkas', lemonada:'Lemonada', marhey:'Marhey', baloo:'Baloo Bhaijaan 2' };
+  if (S.fn) ex.push('خط الأسامي: ' + (FN[S.fn] || S.fn));
+  if (S.sn && Number(S.sn) !== 1) ex.push('حجم الأسامي: ' + Math.round(S.sn * 100) + '٪');
+  if (S.fb) ex.push('خط النص: ' + (FN[S.fb] || S.fb));
+  if (S.sb && Number(S.sb) !== 1) ex.push('حجم النص: ' + Math.round(S.sb * 100) + '٪');
+  var gEl = document.getElementById('guest');
+  if (gEl && gEl.value.trim()) ex.push('اسم الضيف: ' + gEl.value.trim());
+  var nEl = document.getElementById('note');
+  if (nEl && nEl.value.trim()) ex.push('ملاحظة صوتية: ' + nEl.value.trim());
   fetch(API + '/api/order', {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ customer: cn, phone: (cpEl && cpEl.value || '').trim(), designId: S.design, designName: dsel.nm || S.design, extras: ex, total: total(), custom: { fontName: S.fn || '', fontBody: S.fb || '', sizeName: Number(S.sn) || 1, sizeBody: Number(S.sb) || 1, guest: (document.getElementById('guest') || {}).value || '', note: (document.getElementById('note') || {}).value || '', colors: S.colors || null } })
