@@ -1005,8 +1005,9 @@ a{color:inherit;text-decoration:none}
 .cv-plr .stack{position:relative;z-index:2;width:236px;height:290px;margin-bottom:8px}
 .cv-plr .card{position:absolute;inset:0;background:#fff;padding:11px 11px 34px;box-shadow:0 16px 36px rgba(90,70,50,.26)}
 .cv-plr .card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-.cv-plr .card:nth-child(1){transform:rotate(-11deg) translate(-26px,12px)}
-.cv-plr .card:nth-child(2){transform:rotate(7deg) translate(24px,-8px)}
+.cv-plr .card:nth-child(1){transform:rotate(-11deg) translate(-26px,12px);filter:brightness(.92) saturate(.85)}
+.cv-plr .card:nth-child(1) img,.cv-plr .card:nth-child(2) img{filter:grayscale(.35) brightness(.9)}
+.cv-plr .card:nth-child(2){transform:rotate(7deg) translate(24px,-8px);filter:brightness(.96)}
 .cv-plr .card:nth-child(3){transform:rotate(-1.5deg);animation:plrSway 7s ease-in-out infinite}
 @keyframes plrSway{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-7px)}}
 .cv-plr .cap{position:relative;z-index:3;margin-top:22px}
@@ -1031,11 +1032,11 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 62. cakecut — قطعة تورتة ============ */
 .cv-cut{min-height:672px;padding:34px 22px 40px;background:linear-gradient(165deg,#fffdf8,#fdeee2 58%,#f8ddc9);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
-.cv-cut .plate{position:relative;z-index:2;width:230px;height:170px;margin-bottom:10px}
-.cv-cut .slice{position:absolute;left:26px;bottom:16px;width:0;height:0;border-left:74px solid transparent;border-right:74px solid transparent;border-bottom:112px solid #f4b8cd;filter:drop-shadow(0 14px 20px rgba(190,110,140,.28))}
-.cv-cut .slice:before{content:'';position:absolute;left:-74px;bottom:-112px;width:148px;height:34px;background:#e2683f;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.cv-cut .slice:after{content:'';position:absolute;left:-74px;bottom:-112px;width:148px;height:18px;background:#fde3ec;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.cv-cut .cherry{position:absolute;left:104px;top:6px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c62b4a);box-shadow:0 3px 8px rgba(150,20,50,.35);animation:cherryB 4.2s ease-in-out infinite}
+.cv-cut .plate{position:relative;z-index:2;width:230px;height:186px;margin-bottom:6px}
+.cv-cut .slice{position:absolute;left:44px;bottom:22px;width:150px;height:132px;clip-path:polygon(0 100%,100% 100%,100% 0);background:linear-gradient(180deg,#f9c6d7 0 18%,#fff0f5 18% 26%,#f3a7c0 26% 56%,#fff0f5 56% 64%,#ee98b4 64% 100%);filter:drop-shadow(0 16px 22px rgba(190,110,140,.3))}
+.cv-cut .slice:after{content:'';position:absolute;right:0;top:0;width:100%;height:14px;background:#fde3ec;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.cv-cut .frost{position:absolute;left:44px;bottom:150px;width:150px;height:12px;border-radius:50%;background:#fde3ec;box-shadow:0 2px 0 rgba(226,104,63,.35)}
+.cv-cut .cherry{position:absolute;left:96px;top:2px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c62b4a);box-shadow:0 3px 8px rgba(150,20,50,.35);animation:cherryB 4.2s ease-in-out infinite}
 @keyframes cherryB{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .cv-cut .plate:after{content:'';position:absolute;left:6px;right:6px;bottom:0;height:16px;border-radius:50%;background:rgba(190,140,110,.28);filter:blur(3px)}
 .cv-cut .cap{position:relative;z-index:3;margin-top:14px}
@@ -1047,7 +1048,7 @@ a{color:inherit;text-decoration:none}
 /* ============ 63. balloonb — بالونات ============ */
 .cv-blb{min-height:672px;padding:34px 22px 40px;background:linear-gradient(180deg,#fff6fb,#ffe6f1 60%,#f9d3e3);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
 .cv-blb .bunch{position:absolute;inset:0;pointer-events:none}
-.cv-blb .bunch i{position:absolute;width:56px;height:70px;border-radius:50% 50% 46% 46%;animation:blRise linear infinite}
+.cv-blb .bunch i{position:absolute;border-radius:50% 50% 46% 46%;animation:blRise linear infinite;opacity:.9}
 .cv-blb .bunch i:after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:54px;margin-left:-0.75px;background:rgba(150,110,130,.35)}
 @keyframes blRise{0%{transform:translateY(40px) rotate(-4deg);opacity:0}12%{opacity:.95}88%{opacity:.95}100%{transform:translateY(-420px) rotate(5deg);opacity:0}}
 .cv-blb .med{position:relative;z-index:2;width:198px;height:198px;border-radius:50%;background:#fff;box-shadow:0 20px 44px rgba(200,120,160,.26),inset 0 0 0 2px #f7b7d3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
@@ -1073,9 +1074,11 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 65. ribbonbd — شريط ============ */
 .cv-rbn2{min-height:672px;padding:34px 22px 40px;background:linear-gradient(150deg,#101d1a,#0a1412 62%,#060d0b);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
-.cv-rbn2 .card{position:relative;z-index:2;width:250px;padding:26px 20px 24px;background:#12241f;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 1px rgba(214,178,100,.3)}
+.cv-rbn2 .card{position:relative;z-index:2;width:250px;min-height:176px;padding:30px 20px 26px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#12241f;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 1px rgba(214,178,100,.3)}
 .cv-rbn2 .band{position:absolute;left:-30px;right:-30px;top:50%;height:34px;margin-top:-17px;background:linear-gradient(90deg,#b98d3e,#e6c377,#b98d3e);transform:rotate(-7deg);box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .cv-rbn2 .seal{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d192,#a8792f);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:26px;color:#3a2a10;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.cv-rbn2 .ctop,.cv-rbn2 .cbot{position:relative;z-index:3;font-size:10px;letter-spacing:.3em;color:#cfc6ae}
+.cv-rbn2 .cbot{font-family:'Aref Ruqaa',serif;font-size:17px;letter-spacing:0;color:#f6efdc}
 .cv-rbn2 .cap{position:relative;z-index:3;margin-top:26px}
 .cv-rbn2 .ey{color:#d9b263;letter-spacing:.3em}
 .cv-rbn2 .nm{color:#f6efdc}
@@ -2024,8 +2027,9 @@ function renderCoverCore(d){
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'balloonb': {
       var bb = '', bcol = ['#ef8fae','#f7c948','#8fd0c0','#c9a0dc','#f2a65a','#e2683f'];
-      for (var bi2 = 0; bi2 < 9; bi2++){
-        bb += '<i style="left:' + (bi2 * 11 + 2) + '%;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.75),' + bcol[bi2 % 6] + ' 62%);animation-duration:' + (16 + (bi2 % 5) * 3.5) + 's;animation-delay:-' + (bi2 * 1.7).toFixed(1) + 's"></i>';
+      for (var bi2 = 0; bi2 < 15; bi2++){
+        var bw = 40 + (bi2 % 4) * 9, bh = Math.round(bw * 1.26);
+        bb += '<i style="left:' + (bi2 * 6.6 + 1) + '%;width:' + bw + 'px;height:' + bh + 'px;top:' + (40 + (bi2 % 5) * 46) + 'px;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.75),' + bcol[bi2 % 6] + ' 62%);animation-duration:' + (17 + (bi2 % 5) * 4) + 's;animation-delay:-' + (bi2 * 1.9).toFixed(1) + 's"></i>';
       }
       return '<div class="cv cv-blb"><div class="bunch">' + bb + '</div>' +
         '<div class="med"><div class="num">١٩</div><div class="lbl">سنة حلوة</div></div>' +
@@ -2034,7 +2038,7 @@ function renderCoverCore(d){
     case 'starburst': return '<div class="cv cv-stb"><div class="ray"></div>' +
       '<div class="disc"><img src="' + img + '" alt=""></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
-    case 'ribbonbd': return '<div class="cv cv-rbn2"><div class="card"><div class="band"></div><div class="seal">١٩</div></div>' +
+    case 'ribbonbd': return '<div class="cv cv-rbn2"><div class="card"><span class="ctop">عيد ميلاد</span><span class="cbot">١٩ سنة حلوة</span><div class="band"></div><div class="seal">١٩</div></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'bunting': {
       var fl = '', fcols = ['#e2683f','#f2b48f','#8fd0c0','#c9a0dc','#f7c948','#e2683f','#8fd0c0'];
