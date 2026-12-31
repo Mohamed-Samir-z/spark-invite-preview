@@ -68,13 +68,13 @@
       <p class="muted" style="font-size:11px;margin-top:8px">الدفع هنا تجريبي في النسخة الحالية. الأسعار في <a href="pricing.html" style="color:var(--gold)">صفحة الأسعار</a>.</p>
     </div>
 
-    <button class="btn" id="pay" type="button" style="width:100%;margin-top:14px">ادفع وانشر الموقع</button>
+    <button class="btn" id="pay" type="button" style="width:100%;margin-top:14px">معاينة نهائية قبل الدفع</button>
       <p class="muted" style="font-size:11px;margin-top:8px">دفع تجريبي في المعاينة. في النسخة الحقيقية بوابة دفع + نشر أوتوماتيك.</p>
     </div>
 
     <div class="card" id="ok" hidden style="margin-top:14px;text-align:center;border-color:var(--ac)">
       <h3 style="color:var(--ac)">الموقع اتنشر</h3>
-      <p style="margin-top:6px">لينك الدعوة: <b id="link" style="font-family:'Manrope',sans-serif;font-size:12px">sparkinvite.com/walid-mariam</b></p>
+      <p style="margin-top:6px">لينك الدعوة بعد النشر: <b id="link" style="font-family:'Manrope',sans-serif;font-size:12px">spark-invite-preview.mo2868417.workers.dev/i/walid-mariam</b></p>
       <div style="display:flex;gap:8px;margin-top:12px">
         <a class="btn sm" href="invite.html" style="flex:1">افتح الموقع</a>
         <a class="btn ghost sm" href="dash.html" style="flex:1">لوحة الضيوف</a>
@@ -114,7 +114,7 @@
               date:document.getElementById('date').value,venue:document.getElementById('venue').value,design:design};
     SparkStore.set(s);
     document.getElementById('ok').hidden=false;
-    document.getElementById('pay').textContent='اتنشر ✓';
+    document.getElementById('pay').textContent='جاهزة للنشر — الدفع هيتفعّل قريب';
     SparkToast('تم النشر، اللينك جاهز');
     document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'});
   });
