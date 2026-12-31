@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="c">
+<html lang="ar" dir="rtl" data-theme="d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,6 +9,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@400;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<style>
+  /* direction D: light, matches the editor */
+  html[data-theme="d"]{
+    --bg:#FAF6F0; --sf:#FFFFFF; --sf2:#F5EFE6; --line:#E8DFD1;
+    --tx:#1B1512; --mu:#7C7065; --ac:#E2542C; --ac-ink:#FFFFFF;
+    --f-display:'IBM Plex Sans Arabic',system-ui,sans-serif; --r:18px; --r-sm:12px;
+  }
+  html[data-theme="d"] h1,html[data-theme="d"] h2,html[data-theme="d"] h3,html[data-theme="d"] h4{font-weight:600}
+  html[data-theme="d"] .hd{background:rgba(250,246,240,.94)}
+  html[data-theme="d"] .hero .bg{position:relative;margin:14px 18px 0;height:380px;border-radius:var(--r);overflow:hidden}
+  html[data-theme="d"] .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  html[data-theme="d"] .hero .bg:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(20,14,10,.55),rgba(20,14,10,0) 45%)}
+  html[data-theme="d"] .hero .in{padding-top:20px}
+  html[data-theme="d"] .hero h1{font-size:34px;line-height:1.4;margin:8px 0 8px;letter-spacing:-.01em}
+  html[data-theme="d"] .hero h1 em{font-style:normal;color:var(--ac)}
+  html[data-theme="d"] .hero .lead{max-width:56ch}
+  html[data-theme="d"] .card{box-shadow:0 1px 3px rgba(40,25,10,.05)}
+  html[data-theme="d"] .btn.ghost{background:#fff}
+  html[data-theme="d"] .trust span{background:#F1E8DC;border-radius:999px;padding:3px 10px}
+  @media(min-width:900px){html[data-theme="d"] .hero .bg{height:460px}}
+</style>
+
 </head>
 <body>
 
@@ -23,7 +46,7 @@
     </nav>
     <span class="sp"></span>
     <a class="pill" href="card.html">كارت شخصي</a>
-    <a class="btn sm" href="editor.html">ابدأ مجانًا</a>
+    <a class="btn sm" href="editor.html">ابدأ دلوقتي</a>
   </div>
 </header>
 
@@ -34,7 +57,7 @@
     <h1>موقع فرح كامل،<br><em>جاهز في <span class="num">5</span> دقايق</em></h1>
     <p class="lead">دعوة سينمائية باسم العروسين، تأكيد حضور بالاسم على واتساب، باركود دخول، صور وأصوات المعازيم، وكروت شخصية. كله على لينك واحد.</p>
     <div class="cta">
-      <a class="btn" href="editor.html">اعمل دعوتك مجانًا</a>
+      <a class="btn" href="editor.html">ابدأ دلوقتي</a>
       <a class="btn ghost" href="invite.html">شوف دعوة جاهزة</a>
       <a class="btn ghost" href="pricing.html">احسب سعرك</a>
     </div>
@@ -127,5 +150,14 @@
 </footer>
 
 <script src="app.js"></script>
+<script>
+/* الرئيسية بتستخدم الاتجاه الفاتح (d) اللي بيطابق المحرّر؛ بنثبته بعد ما app.js يشتغل */
+(function(){
+  var h=document.documentElement;
+  function fix(){h.setAttribute('data-theme','d');var b=document.querySelector('.tsw');if(b)b.remove();}
+  fix();document.addEventListener('DOMContentLoaded',fix);
+  window.addEventListener('load',fix);setTimeout(fix,80);setTimeout(fix,400);
+})();
+</script>
 </body>
 </html>
