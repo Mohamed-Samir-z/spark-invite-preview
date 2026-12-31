@@ -1794,6 +1794,7 @@ var BDAY = {
   thanks: [['أحمد سامي','كل سنة وأنت طيب يا توتو'],['سارة فؤاد','عقبال ١٠٠ سنة'],['خالد','أحلى ليلة في السنة']]
 };
 function isBday(d){ return d && d.cat === 'عيد ميلاد'; }
+function srcOf(d){ return isBday(d) ? BDAY : DATA; }
 function withBday(d, fn){
   if (!isBday(d)) return fn();
   var sv = DATA; DATA = BDAY;
@@ -2330,9 +2331,10 @@ function mountOpener(){
 }
 
 /* ===== countdown ===== */
-function tick(){
+function tick(d){
   var el = document.getElementById('cd'); if (!el) return;
-  var t = new Date(DATA.date).getTime() - Date.now(); if (t < 0) t = 0;
+  var D = srcOf(d);
+  var t = new Date(D.date).getTime() - Date.now(); if (t < 0) t = 0;
   var dd = Math.floor(t / 864e5), hh = Math.floor(t % 864e5 / 36e5), mm = Math.floor(t % 36e5 / 6e4), ss = Math.floor(t % 6e4 / 1e3);
   var b = el.querySelectorAll('b');
   b[0].textContent = dd; b[1].textContent = pad(hh); b[2].textContent = pad(mm); b[3].textContent = pad(ss);
@@ -2346,7 +2348,8 @@ function rsvp(d){
   var bg = cs ? (cs.getPropertyValue('--bg') || '').trim() || '#fff' : '#fff';
   var ink = cs ? (cs.getPropertyValue('--ink') || '').trim() || '#20180f' : '#20180f';
   var btn = document.getElementById('rsvpBtn');
-  var name = (d && d.cat === 'عيد ميلاد') ? DATA.g : (DATA.g + (DATA.b ? ' و' + DATA.b : ''));
+  var D = srcOf(d);
+  var name = D.g + (D.b ? ' و' + D.b : '');
   if (window.confetti){
     var burst = {particleCount: 120, spread: 78, startVelocity: 42, origin: { y: .62 }, colors: [ac, '#ffffff', ink], disableForReducedMotion: true};
     window.confetti(burst);
@@ -2361,7 +2364,7 @@ function rsvp(d){
     title: 'تم تأكيد حضورك',
     html: '<div style="font-family:\'Noto Kufi Arabic\',sans-serif;font-size:13px;line-height:2">' +
           'سعدنا بيك يا ' + name + '<br>' +
-          '<span style="opacity:.7;font-size:12px">' + DATA.day + ' — ' + DATA.arDate + '<br>' + DATA.time + ' · ' + DATA.venue + '</span></div>',
+          '<span style="opacity:.7;font-size:12px">' + D.day + ' — ' + D.arDate + '<br>' + D.time + ' · ' + D.venue + '</span></div>',
     confirmButtonText: 'تمام',
     confirmButtonColor: ac,
     background: bg,
@@ -2550,7 +2553,7 @@ document.addEventListener('click', function(e){
     var rb = document.getElementById('rsvpBtn');
     if (rb) rb.addEventListener('click', function(e){ e.preventDefault(); rsvp(d); });
     icons();
-    tick(); setInterval(tick, 1000);
+    tick(d); setInterval(function(){ tick(d); }, 1000);
   });
 })();
 
