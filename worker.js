@@ -128,7 +128,7 @@ export default {
       return J({ error: 'not_found' }, 404);
     }
 
-    if (p === '/api/admin/initdb') {
+    if (p === '/api/initdb') {
       if (u.searchParams.get('key') !== 'sparkinit2027') return J({ error: 'forbidden' }, 403);
       const S2 = [
         "CREATE TABLE IF NOT EXISTS admins (id TEXT PRIMARY KEY, username TEXT UNIQUE, pass_hash TEXT, salt TEXT, iters INTEGER, created_at TEXT DEFAULT (datetime('now')));",
