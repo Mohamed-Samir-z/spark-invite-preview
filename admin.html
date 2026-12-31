@@ -58,6 +58,20 @@ th{font-size:10.5px;color:var(--dim);font-weight:500}
 .fxrow{display:grid;grid-template-columns:52px 1fr 1fr 44px;gap:8px;align-items:center;margin-bottom:8px}
 @media(max-width:640px){.fxrow{grid-template-columns:44px 1fr 1fr 44px}}
 .fxrow input[type=text]{font-size:12px;padding:7px 9px}
+
+/* micro-interactions */
+@keyframes squash{0%{transform:scale(1)}38%{transform:scaleX(.84) scaleY(1.1)}72%{transform:scaleX(1.06) scaleY(.95)}100%{transform:scale(1)}}
+.sw{transform-origin:50% 50%}
+.sw.sq{animation:squash .26s cubic-bezier(.3,.9,.3,1)}
+.tabs{position:relative}
+.pill{position:absolute;top:0;height:100%;border-radius:20px;background:var(--ink);z-index:0;transition:transform .3s cubic-bezier(.25,.9,.3,1),width .3s cubic-bezier(.25,.9,.3,1);pointer-events:none;opacity:0}
+.pill.on{opacity:1}
+.tab{position:relative;z-index:1;background:transparent}
+.tab.on{background:transparent;color:#fdf8ee;border-color:transparent}
+button.pri{position:relative;overflow:hidden}
+button.pri .fill{position:absolute;inset:0;width:0;background:rgba(255,255,255,.25);transition:width .5s cubic-bezier(.4,0,.2,1)}
+button.pri.done{background:var(--ok)}
+@media (prefers-reduced-motion: reduce){ .sw.sq{animation:none} .pill{transition:none} }
 </style>
 </head>
 <body>
@@ -151,14 +165,28 @@ var cur = 'home';
 
 function shell(){
   document.getElementById('app').innerHTML =
-    '<div class="tabs">' + TABS.map(function(t){
+    '<div class="tabs"><span class="pill" id="pill"></span>' + TABS.map(function(t){
       return '<button class="tab' + (t[0] === cur ? ' on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>';
     }).join('') + '</div>' +
     '<div class="pane on" id="pane"></div>';
   document.querySelectorAll('.tab').forEach(function(b){
     b.onclick = function(){ cur = b.dataset.t; shell(); };
   });
+  glide();
   paint();
+}
+
+function glide(){
+  var pill = document.getElementById('pill');
+  if (!pill) return;
+  var on = document.querySelector('.tab.on');
+  if (!on){ pill.classList.remove('on'); return; }
+  var wrap = on.parentElement.getBoundingClientRect();
+  var r = on.getBoundingClientRect();
+  pill.style.width = r.width + 'px';
+  pill.style.height = r.height + 'px';
+  pill.style.transform = 'translateX(' + (r.left - wrap.left) + 'px)';
+  pill.classList.add('on');
 }
 
 function paint(){
@@ -268,6 +296,24 @@ function fld(id, label, val){
 }
 
 /* ---------- wiring ---------- */
+function prog(btn, done, label){
+  if (!btn) return;
+  var f = btn.querySelector('.fill');
+  if (!f){ f = document.createElement('span'); f.className = 'fill'; btn.appendChild(f); }
+  f.style.width = '100%';
+  setTimeout(function(){
+    btn.classList.add('done');
+    var old = btn.textContent;
+    btn.textContent = 'اتحفظ ✓';
+    setTimeout(function(){
+      btn.classList.remove('done');
+      btn.textContent = old;
+      f.style.width = '0';
+      if (done) done();
+    }, 1000);
+  }, 520);
+}
+
 function wire(){
   var m = function(t, err){ var e = document.getElementById('m'); if (e){ e.textContent = t; e.className = 'msg' + (err ? ' err' : ''); } };
 
@@ -278,7 +324,7 @@ function wire(){
         base:g('base'), addImage:g('addImage'), addAudio:g('addAudio'), addVideo:g('addVideo'),
         driveStorage:g('driveStorage'), discountAll:g('discountAll'),
         tiers:[g('tier0'), g('tier1'), g('tier2')]
-      }).then(function(){ m('اتحفظ في D1'); setState('محفوظ'); }).catch(function(){ m('فشل الحفظ', 1); });
+      }).then(function(){ m('اتحفظ في D1'); setState('محفوظ'); prog(document.getElementById('save')); }).catch(function(){ m('فشل الحفظ', 1); });
     };
   }
 
@@ -286,13 +332,14 @@ function wire(){
     var off = (S.featuresOff || []).slice();
     document.querySelectorAll('[data-off]').forEach(function(b){
       b.onclick = function(){
+        b.classList.add('sq'); setTimeout(function(){ b.classList.remove('sq'); }, 280);
         var k = b.dataset.off, i = off.indexOf(k);
         if (i === -1) off.push(k); else off.splice(i, 1);
         b.classList.toggle('on');
       };
     });
     document.getElementById('savef').onclick = function(){
-      putSettings({ featuresOff: off }).then(function(){ m('اتحفظ في D1'); }).catch(function(){ m('فشل الحفظ', 1); });
+      putSettings({ featuresOff: off }).then(function(){ m('اتحفظ في D1'); prog(document.getElementById('savef')); }).catch(function(){ m('فشل الحفظ', 1); });
     };
   }
 
@@ -300,13 +347,14 @@ function wire(){
     var doff = (S.designsOff || []).slice();
     document.querySelectorAll('[data-doff]').forEach(function(b){
       b.onclick = function(){
+        b.classList.add('sq'); setTimeout(function(){ b.classList.remove('sq'); }, 280);
         var k = b.dataset.doff, i = doff.indexOf(k);
         if (i === -1) doff.push(k); else doff.splice(i, 1);
         b.classList.toggle('on');
       };
     });
     document.getElementById('saved').onclick = function(){
-      putSettings({ designsOff: doff }).then(function(){ m('اتحفظ في D1'); }).catch(function(){ m('فشل الحفظ', 1); });
+      putSettings({ designsOff: doff }).then(function(){ m('اتحفظ في D1'); prog(document.getElementById('saved')); }).catch(function(){ m('فشل الحفظ', 1); });
     };
   }
 
@@ -314,6 +362,7 @@ function wire(){
     var list = JSON.parse(JSON.stringify(S.effects || FX_DEFS));
     document.querySelectorAll('[data-fxo]').forEach(function(b){
       b.onclick = function(){
+        b.classList.add('sq'); setTimeout(function(){ b.classList.remove('sq'); }, 280);
         var i = Number(b.dataset.fxo);
         list[i].on = !(list[i].on === false);
         b.classList.toggle('on');
@@ -326,7 +375,7 @@ function wire(){
       inp.oninput = function(){ list[Number(inp.dataset.fxn)].nm = inp.value; };
     });
     document.getElementById('savefx').onclick = function(){
-      putSettings({ effects: list }).then(function(){ m('اتحفظ في D1'); }).catch(function(){ m('فشل الحفظ', 1); });
+      putSettings({ effects: list }).then(function(){ m('اتحفظ في D1'); prog(document.getElementById('savefx')); }).catch(function(){ m('فشل الحفظ', 1); });
     };
   }
 
@@ -345,7 +394,7 @@ function wire(){
           ink: document.getElementById('colInk').value,
           ac: document.getElementById('colAc').value
         }
-      }).then(function(){ m('اتحفظ في D1'); }).catch(function(){ m('فشل الحفظ', 1); });
+      }).then(function(){ m('اتحفظ في D1'); prog(document.getElementById('savec')); }).catch(function(){ m('فشل الحفظ', 1); });
     };
   }
 }
