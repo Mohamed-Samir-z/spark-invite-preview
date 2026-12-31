@@ -822,9 +822,9 @@ a{color:inherit;text-decoration:none}
 .cv-neo .vnu{font-size:10.5px;color:#8fb0bd;margin-top:9px}
 
 /* ============ 49. oscar — أوسكار ============ */
-.cv-osc{min-height:672px;padding:30px 22px 120px;background:linear-gradient(180deg,#141014,#0a080a 58%,#050405);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
-.cv-osc .stars{position:absolute;bottom:0;left:0;right:0;height:104px;display:flex;justify-content:space-around;align-items:center}
-.cv-osc .stars i{width:42px;height:42px;background:#c9a44c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:starPulse 3.6s ease-in-out infinite}
+.cv-osc{min-height:672px;padding:38px 22px 46px;background:linear-gradient(180deg,#141014,#0a080a 58%,#050405);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-osc .stars{position:relative;z-index:3;margin-top:26px;display:flex;gap:15px;justify-content:center;align-items:center}
+.cv-osc .stars i{width:26px;height:26px;background:#c9a44c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:starPulse 3.6s ease-in-out infinite}
 @keyframes starPulse{0%,100%{opacity:.3}50%{opacity:.78}}
 .cv-osc .ring{position:relative;z-index:2;width:224px;height:224px;border-radius:50%;overflow:hidden;border:3px solid #c9a44c;box-shadow:0 0 60px rgba(201,164,76,.35),0 0 0 8px rgba(201,164,76,.08)}
 .cv-osc .ring img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
@@ -860,10 +860,13 @@ a{color:inherit;text-decoration:none}
 .cv-3d .nm{color:#f4f4f6;text-shadow:-1.5px 0 rgba(255,80,110,.55),1.5px 0 rgba(80,220,255,.55)}
 .cv-3d .dt{color:#c8c8d2}
 .cv-3d .vnu{font-size:10.5px;color:#8e8e9c;margin-top:9px}
-.cv-3d .glasses{display:flex;gap:0;margin-top:16px}
-.cv-3d .glasses i{width:26px;height:16px;border:2px solid #4a4a56;border-radius:3px}
-.cv-3d .glasses i:first-child{border-color:#ff506e}
-.cv-3d .glasses i:last-child{border-color:#50dcff}
+.cv-3d .glasses{position:relative;margin-top:20px;font-family:'Aref Ruqaa',serif;font-size:26px;letter-spacing:.12em;line-height:1}
+.cv-3d .glasses .a,.cv-3d .glasses .b{position:absolute;inset:0}
+.cv-3d .glasses .a{color:#ff506e;transform:translateX(-3px);opacity:.85;animation:anaLa 3.2s ease-in-out infinite}
+.cv-3d .glasses .b{color:#50dcff;transform:translateX(3px);opacity:.85;animation:anaRb 3.2s ease-in-out infinite}
+.cv-3d .glasses .c0{color:#f4f4f6;position:relative}
+@keyframes anaLa{0%,100%{transform:translateX(-2px)}50%{transform:translateX(-5px)}}
+@keyframes anaRb{0%,100%{transform:translateX(2px)}50%{transform:translateX(5px)}}
 
 /* ============ 52. credits — كريدت ============ */
 .cv-crd{min-height:672px;padding:0 26px 30px;background:#060607;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden;text-align:center}
@@ -873,17 +876,24 @@ a{color:inherit;text-decoration:none}
 .cv-crd .cap{position:relative;z-index:3;margin-top:-26px}
 .cv-crd .ey{color:#9a9a9a;letter-spacing:.34em}
 .cv-crd .nm{color:#f6f6f6}
-.cv-crd .roll{position:relative;z-index:3;width:100%;height:190px;overflow:hidden;margin-top:14px;-webkit-mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
-.cv-crd .roll .in{animation:credits 26s linear infinite}
-.cv-crd .roll div{display:flex;justify-content:space-between;font-size:10.5px;color:#c9c9c9;padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
-.cv-crd .roll div b{color:#8a8a8a;font-weight:400;letter-spacing:.1em}
-@keyframes credits{0%{transform:translateY(190px)}100%{transform:translateY(-100%)}}
+.cv-crd .roll{position:relative;z-index:3;width:100%;max-width:260px;height:186px;overflow:hidden;margin-top:14px;-webkit-mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+.cv-crd .roll .in{display:flex;flex-direction:column;align-items:center;gap:13px;animation:credits 26s linear infinite}
+.cv-crd .roll div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;direction:rtl;white-space:nowrap}
+.cv-crd .roll div b{color:#8f8577;font-weight:400;font-size:9px;letter-spacing:.28em}
+.cv-crd .roll div span{color:#eceae6;font-size:13px;font-family:'Aref Ruqaa',serif}
+.cv-crd .roll div i{display:block;width:22px;height:1px;background:rgba(201,164,76,.45);margin-top:2px}
+@keyframes credits{0%{transform:translateY(186px)}100%{transform:translateY(-100%)}}
 
 /* ============ 53. smoke — دخان ============ */
 .cv-smk{min-height:672px;padding:34px 22px 32px;background:radial-gradient(90% 60% at 50% 18%,#26211b,#0b0908 64%,#050404);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
-.cv-smk .fog{position:absolute;width:430px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(224,214,192,.17),transparent 66%);filter:blur(14px);animation:drift 17s ease-in-out infinite}
-.cv-smk .fog.b{animation-duration:23s;animation-direction:reverse;opacity:.72}
-@keyframes drift{0%,100%{transform:translate(-58px,18px)}50%{transform:translate(58px,-28px)}}
+.cv-smk .fog{position:absolute;width:300px;height:420px;border-radius:50%;background:radial-gradient(circle at 50% 70%,rgba(228,220,203,.42),rgba(228,220,203,.14) 48%,transparent 72%);filter:blur(16px);animation:drift 19s ease-in-out infinite}
+.cv-smk .fog.b{width:230px;height:340px;left:auto;right:-40px;top:auto;bottom:-30px;animation-duration:25s;animation-direction:reverse;opacity:.85}
+.cv-smk .fog.c{width:200px;height:300px;left:-40px;top:40px;animation-duration:31s;opacity:.7}
+.cv-smk .pl{position:absolute;left:50%;bottom:-90px;width:150px;height:340px;background:radial-gradient(ellipse at 50% 80%,rgba(236,229,214,.5),rgba(236,229,214,.16) 46%,transparent 74%);filter:blur(13px);transform:translateX(-50%);animation:plume 13s ease-in-out infinite}
+.cv-smk .pl.p2{left:38%;animation-duration:17s;animation-delay:-4s;opacity:.75}
+.cv-smk .pl.p3{left:64%;animation-duration:21s;animation-delay:-9s;opacity:.6}
+@keyframes drift{0%,100%{transform:translate(-52px,16px)}50%{transform:translate(52px,-26px)}}
+@keyframes plume{0%{transform:translate(-50%,40px) scale(.72);opacity:0}30%{opacity:.85}100%{transform:translate(-50%,-320px) scale(1.5);opacity:0}}
 .cv-smk .port{position:relative;z-index:2;width:236px;height:296px;overflow:hidden;border-radius:2px;box-shadow:0 26px 60px rgba(0,0,0,.7);border:1px solid rgba(224,214,192,.22)}
 .cv-smk .port img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.88) contrast(1.05)}
 .cv-smk .cap{position:relative;z-index:3;margin-top:24px}
@@ -1731,16 +1741,17 @@ function renderCover(d){
     case 'threed': return '<div class="cv cv-3d"><div class="ph"><img src="' + img + '" alt="">' +
       '<img class="g" src="' + img + '" alt=""><img class="r" src="' + img + '" alt=""><img class="c" src="' + img + '" alt=""></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div>' +
-      '<div class="glasses"><i></i><i></i></div></div></div>';
+      '<div class="glasses"><span class="a">د</span><span class="b">د</span><span class="c0">د</span></div></div></div>';
     case 'credits': {
       var rows = [['بطولة', DATA.g + ' و' + DATA.b], ['إخراج', 'قلبين اتقابلوا'], ['موسيقى', 'ضحكة نور'], ['تصوير', 'أحلى لحظة'], ['مونتاج', 'سنين من الحب'], ['إنتاج', DATA.arDate]];
-      var rl = rows.map(function(r){ return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
+      var rl = rows.map(function(r){ return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span><i></i></div>'; }).join('');
       return '<div class="cv cv-crd"><div class="scr"><img src="' + img + '" alt=""></div>' +
         '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '</div>' +
         '<div class="roll"><div class="in">' + rl + rl + '</div></div>' +
         '<div class="vnu" style="position:relative;z-index:3;font-size:10.5px;color:#9a9a9a;margin-top:8px">' + DATA.venue + '</div></div>';
     }
-    case 'smoke': return '<div class="cv cv-smk"><div class="fog"></div><div class="fog b"></div>' +
+    case 'smoke': return '<div class="cv cv-smk"><div class="fog"></div><div class="fog b"></div><div class="fog c"></div>' +
+      '<div class="pl"></div><div class="pl p2"></div><div class="pl p3"></div>' +
       '<div class="port"><img src="' + img + '" alt=""></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
   }
