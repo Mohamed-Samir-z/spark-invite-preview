@@ -236,3 +236,6 @@ body{padding-bottom:52px}
   .sec h2{font-size:30px}
   .grid{gap:16px}
 }
+
+/* one identity: hide the theme demo switcher on every page */
+.tsw{display:none!important}
