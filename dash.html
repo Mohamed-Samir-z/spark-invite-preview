@@ -136,7 +136,7 @@
     document.getElementById('composer').hidden=false;
     document.getElementById('msg').value=buildMsg(p[0]);
     document.getElementById('pend').innerHTML=p.map(function(g){
-      var href=g.phone?'https://wa.me/2'+g.phone.replace(/^0/,'')+'?text='+encodeURIComponent(buildMsg(g)):'#';
+      var href=g.phone?'https://wa.me/20'+g.phone.replace(/^0/,'')+'?text='+encodeURIComponent(buildMsg(g)):'#';
       return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)">'
         +'<span style="font-size:12.5px">'+g.name+'</span>'
         +(g.phone?'<a class="btn ghost sm" style="padding:4px 10px;font-size:11px" href="'+href+'" target="_blank" rel="noopener">ابعت</a>':'<span class="muted" style="font-size:10.5px">مفيش رقم</span>')
