@@ -55,8 +55,8 @@ export default {
         "seats INTEGER, created_at TEXT DEFAULT (datetime('now')));"
       ].join(' ');
       await env.DB.exec(S);
-      const Q = "INSERT OR IGNORE INTO guests (id,invitation_id,name,token,code,status,seats) VALUES (?,?,?,?,?,?,?)";
-      const rows = [['t1', 'Salma and family', 3], ['t2', 'Ahmed Fathy', 0], ['t3', 'Nour Hassan', 0]];
+      const Q = "INSERT OR REPLACE INTO guests (id,invitation_id,name,token,code,status,seats) VALUES (?,?,?,?,?,?,?)";
+      const rows = [['t1', 'سلمى وأسرتها', 3], ['t2', 'أحمد فتحي', 0], ['t3', 'نور حسن', 0]];
       for (const r of rows) {
         await env.DB.prepare(Q).bind('g' + r[0], 'inv-1', r[1], r[0], 'GW-' + r[0], 'pending', r[2]).run();
       }
@@ -110,6 +110,21 @@ export default {
       const t = h.replace(/^Bearer\s+/i, '');
       if (t) await env.DB.prepare('DELETE FROM admin_sessions WHERE token_hash=?').bind(await sha256hex(t)).run();
       return J({ ok: true });
+    }
+
+    if (p === '/api/admin/guest' && req.method === 'POST') {
+      const who = await adminFrom(req, env);
+      if (!who) return J({ error: 'unauthorized' }, 401);
+      const b = await req.json().catch(() => ({}));
+      const nm = String(b.name || '').trim().slice(0, 80);
+      if (nm.length < 2) return J({ error: 'bad_name' }, 400);
+      const n = await env.DB.prepare("SELECT count(*) AS c FROM guests").first();
+      const k = (n && n.c ? n.c : 0) + 1;
+      const gid = 'g' + Date.now().toString(36);
+      const tok = 't' + Math.random().toString(36).slice(2, 10);
+      const code = 'GW-' + String(1000 + k);
+      await env.DB.prepare("INSERT INTO guests (id,invitation_id,name,phone,token,code,status,seats) VALUES (?,?,?,?,?,?,'pending',0)").bind(gid, 'inv-1', nm, String(b.phone || '').slice(0, 20), tok, code).run();
+      return J({ ok: true, guest: { id: gid, name: nm, code: code, token: tok } });
     }
 
     if (p.startsWith('/api/admin/') && req.method === 'GET') {
