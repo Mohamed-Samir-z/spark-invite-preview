@@ -223,6 +223,43 @@
     </div>
 
     <div class="card">
+      <h3>الغلاف والحركة</h3>
+      <div class="hint">شكل فتح الدعوة، وحركة دخول الأقسام. كل حاجة اختيارية غير الغلاف.</div>
+      <div class="two">
+        <div class="fld"><label>نوع الغلاف</label>
+          <select id="cov">
+            <option value="none">بدون فتحة</option>
+            <option value="door">باب بيتفتح</option>
+            <option value="envelope">ظرف بيتفضّ</option>
+            <option value="curtain">ستارة</option>
+            <option value="seal">ختم شمع</option>
+          </select>
+        </div>
+        <div class="fld"><label>حركة الدخول</label>
+          <select id="anim">
+            <option value="soft">هادية</option>
+            <option value="up">دخول من تحت</option>
+            <option value="fade">تلاشي</option>
+            <option value="none">بدون حركة</option>
+          </select>
+        </div>
+      </div>
+      <button class="upbtn" id="tryOpen" style="width:100%">جرّب الفتحة في المعاينة</button>
+    </div>
+
+    <div class="card">
+      <h3>صور الضيوف</h3>
+      <div class="hint">الضيوف بيرفعوا صورهم فين؟</div>
+      <div class="fld"><label>المكان</label>
+        <select id="gm2">
+          <option value="drive">درايف العميل (صفر تكلفة)</option>
+          <option value="spark">درايف سبارك (خدمة مدفوعة)</option>
+        </select>
+      </div>
+      <div class="fld" id="driveWrap"><label>لينك فولدر الدرايف</label><input id="driveUrl" placeholder="https://drive.google.com/..." value=""></div>
+    </div>
+
+    <div class="card">
       <h3>الخطوط</h3>
       <div class="hint">غيّر خط الدعوة كلها مرة واحدة، أو خط عنصر واحد بس (الأسماء، التاريخ، العناوين، النص).</div>
       <div class="fld"><label>خط التصميم كله</label>
@@ -308,7 +345,10 @@
   var LAY={door:'باب',center:'وسط',side:'جنب',envelope:'ظرف',bigdate:'تاريخ كبير'};
   var SECS=[
     {id:'cover',nm:'الغلاف',on:true,req:true},
+    {id:'bism',nm:'البسملة',on:false},
+    {id:'verse',nm:'آية قرآنية',on:false},
     {id:'count',nm:'العدد التنازلي',on:true},
+    {id:'moments',nm:'لحظات مميزة (٢×٢)',on:false},
     {id:'prog',nm:'برنامج اليوم',on:true},
     {id:'venue',nm:'المكان + الخريطة',on:true},
     {id:'rsvp',nm:'تأكيد الحضور',on:true},
@@ -319,7 +359,7 @@
   ];
   var BASE=499;
   var THX=[['كتابة',true,0],['صورة',false,150],['صوت',false,300],['فيديو',false,450]];
-  var S={fAll:'',fNm:'',fDt:'',fHd:'',fTx:'',des:0,thx:THX.map(function(t){return t[1]}),snd:false,after:'عدّى على فرحتنا',img:null,imgs:[],aud:null,col:null,wa:'',insta:'',vf:'',giftMode:'both',dens:{},gt:'كتابة'};
+  var S={cov:'none',anim:'soft',gm2:'drive',driveUrl:'',mom:[null,null,null,null],fAll:'',fNm:'',fDt:'',fHd:'',fTx:'',des:0,thx:THX.map(function(t){return t[1]}),snd:false,after:'عدّى على فرحتنا',img:null,imgs:[],aud:null,col:null,wa:'',insta:'',vf:'',giftMode:'both',dens:{},gt:'كتابة'};
   var K='spark-studio-v1';
   var $=function(id){return document.getElementById(id)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -381,7 +421,7 @@
       }
     }
     var lay=d.lay||'center';
-    p.setAttribute('data-lay',lay);
+    p.setAttribute('data-lay',lay); p.setAttribute('data-anim',S.anim||'soft');
     var fam=function(x){return x?"'"+x+"',serif":''};
     p.style.setProperty('--f-nm',fam(S.fNm||S.fAll)||'inherit');
     p.style.setProperty('--f-dt',fam(S.fDt||S.fAll)||'inherit');
@@ -396,7 +436,22 @@
        '<div class="dt">'+esc(d.ms)+'<br>'+esc(d.tm)+' · '+esc(d.vn)+'</div>'+
        (lay==='envelope'?'<span class="btn">افتحوا الدعوة</span>':'')+
        (S.snd?'<div class="snd">♪ موسيقى الدعوة</div>':'')+'</div>';
+    if(S.cov&&S.cov!=='none'){
+      var ci=S.img||'couple.avif', bgimg='background-image:url('+ci+')', op='';
+      if(S.cov==='door') op='<div class="pnl l" style="'+bgimg+'"></div><div class="pnl r" style="'+bgimg+'"></div>';
+      else if(S.cov==='envelope') op='<div class="env"><div class="flap"></div><div class="seal">✦</div></div>';
+      else if(S.cov==='curtain') op='<div class="ogb" style="'+bgimg+'"></div><div class="drp l"></div><div class="drp r"></div>';
+      else op='<div class="ogb" style="'+bgimg+'"></div><div class="seal" style="width:64px;height:64px;font-size:22px">✦</div>';
+      h+='<div class="opener" id="pvOpen" data-cov="'+S.cov+'">'+op+'<div class="tip">اضغط لفتح الدعوة</div></div>';
+    }
     h+=cd;
+    if(d.secs.indexOf('bism')>-1) h+='<div class="sec" style="text-align:center;border-top:0"><div style="font-family:var(--f-display);font-size:12px;color:var(--pac)">بسم الله الرحمن الرحيم</div></div>';
+    if(d.secs.indexOf('verse')>-1) h+='<div class="sec" style="text-align:center"><div style="font-family:var(--f-display);font-size:12.5px;line-height:1.9;color:var(--pac)">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ﴾</div><div style="font-size:9px;color:var(--pmu);margin-top:4px">سورة الروم · ٢١</div></div>';
+    if(d.secs.indexOf('moments')>-1){
+      var dfm=['couple.avif','hall.avif','hands.avif','table.avif'];
+      var four=[0,1,2,3].map(function(i){return S.mom[i]||S.imgs[i]||dfm[i]});
+      h+='<div class="sec"><h4>MOMENTS</h4><div class="mom">'+four.map(function(u){return '<img src="'+u+'" alt="">'}).join('')+'</div></div>';
+    }
     if(d.secs.indexOf('prog')>-1) h+='<div class="sec"><h4>PROGRAM</h4><div class="row"><span>استقبال الضيوف</span><span class="tm">7:30 م</span></div><div class="row"><span>دخول العروسين</span><span class="tm">8:30 م</span></div><div class="row"><span>العشاء</span><span class="tm">9:15 م</span></div></div>';
     if(d.secs.indexOf('venue')>-1) h+='<div class="sec"><h4>VENUE</h4><div style="font-size:11.5px">'+esc(d.vn)+'</div><div class="mp">خريطة المكان</div></div>';
     if(d.secs.indexOf('rsvp')>-1) h+='<div class="sec"><h4>RSVP</h4><div style="font-size:11.5px">هتحضر؟</div><span class="btn">أكد حضورك</span></div>';
@@ -444,12 +499,13 @@
     L.push('واتساب التأكيد: '+(d.wa||'—'));
     L.push('الهدايا: '+(d.giftMode==='vf'?'فودافون كاش '+(d.vf||'—'):d.giftMode==='insta'?'إنستاباي '+(d.insta||'—'):'إنستاباي '+(d.insta||'—')+' / فودافون '+(d.vf||'—')));
     L.push('السعر التقديري: '+tot+' ج.م');
+    L.push('صور الضيوف: '+(S.gm2==='drive'?('درايف العميل — '+S.driveUrl):'درايف سبارك (خدمة مدفوعة)'));
     L.push('الصور: '+(S.imgs.length?S.imgs.length+' صورة — هبعتها هنا في نفس المحادثة':'هبعتها هنا في نفس المحادثة'));
     return L.join('\n');
   }
 
   function save(){
-    var o={fAll:S.fAll,fNm:S.fNm,fDt:S.fDt,fHd:S.fHd,fTx:S.fTx,des:S.des,thx:S.thx,snd:S.snd,after:S.after,col:S.col,wa:S.wa,insta:S.insta,vf:S.vf,giftMode:S.giftMode,dens:S.dens,same:S.same,
+    var o={cov:S.cov,anim:S.anim,gm2:S.gm2,driveUrl:S.driveUrl,mom:S.mom,fAll:S.fAll,fNm:S.fNm,fDt:S.fDt,fHd:S.fHd,fTx:S.fTx,des:S.des,thx:S.thx,snd:S.snd,after:S.after,col:S.col,wa:S.wa,insta:S.insta,vf:S.vf,giftMode:S.giftMode,dens:S.dens,same:S.same,
       n1:val('n1'),n2:val('n2'),dt:val('dt'),tm:val('tm'),vn:val('vn'),ms:val('ms'),
       secs:SECS.map(function(s){return s.on})};
     try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
@@ -458,7 +514,7 @@
   function load(){
     var o; try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
     if(!o) return;
-    ['fAll','fNm','fDt','fHd','fTx'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); S.des=o.des||0; S.thx=o.thx||S.thx; S.snd=!!o.snd; if(o.after)S.after=o.after; if(o.col)S.col=o.col; ['wa','insta','vf'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; $(k).value=o[k] } }); if(o.giftMode)S.giftMode=o.giftMode; if(o.dens)S.dens=o.dens; if(o.same!==undefined)S.same=o.same;
+    ['cov','anim','gm2','driveUrl'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); if(o.mom) S.mom=o.mom; ['fAll','fNm','fDt','fHd','fTx'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); S.des=o.des||0; S.thx=o.thx||S.thx; S.snd=!!o.snd; if(o.after)S.after=o.after; if(o.col)S.col=o.col; ['wa','insta','vf'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; $(k).value=o[k] } }); if(o.giftMode)S.giftMode=o.giftMode; if(o.dens)S.dens=o.dens; if(o.same!==undefined)S.same=o.same;
     ['n1','n2','dt','tm','vn','ms'].forEach(function(k){ if(o[k]!=null) $(k).value=o[k] });
     if(o.secs) SECS.forEach(function(s,i){ s.on = (s.req?true:!!o.secs[i]) });
   }
@@ -536,6 +592,18 @@
   $('fAll').addEventListener('change',function(){S.fAll=this.value;render();save()});
   [['fNm','fNm'],['fDt','fDt'],['fHd','fHd'],['fTx','fTx']].forEach(function(p){
     $(p[0]).addEventListener('change',function(){ S[p[1]]=this.value; render(); save(); });
+  });
+  $('cov').addEventListener('change',function(){S.cov=this.value;render();save()});
+  $('anim').addEventListener('change',function(){S.anim=this.value;render();save()});
+  $('gm2').addEventListener('change',function(){S.gm2=this.value;var w=$('driveWrap'); if(w) w.style.display=(this.value==='drive'?'':'none'); render();save()});
+  $('driveUrl').addEventListener('input',function(){S.driveUrl=this.value;render();save()});
+  $('tryOpen').addEventListener('click',function(){
+    var o=document.getElementById('pvOpen');
+    if(!o){toast('اختار نوع غلاف الأول');return}
+    o.classList.remove('open'); void o.offsetWidth; setTimeout(function(){o.classList.add('open')},30);
+  });
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('#pvOpen'); if(o){ o.classList.add('open'); setTimeout(function(){o.style.display='none'},1100); }
   });
   $('swSnd').addEventListener('click',function(){S.snd=!S.snd;render();save()});
   $('aud').addEventListener('change',function(e){
