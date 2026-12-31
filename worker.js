@@ -85,6 +85,7 @@ export default {
     }
 
     if (p === '/api/admin/login' && req.method === 'POST') {
+      try {
       const ih = await ipHash(req);
       const since = new Date(Date.now() - 15 * 60 * 1000).toISOString().replace('T', ' ').slice(0, 19);
       const fails = await env.DB.prepare("SELECT count(*) AS c FROM login_attempts WHERE ip_hash=? AND ok=0 AND at>?").bind(ih, since).first();
@@ -101,6 +102,7 @@ export default {
       const tok = b64(crypto.getRandomValues(new Uint8Array(32))).replace(/[^A-Za-z0-9]/g, '').slice(0, 40);
       await env.DB.prepare("INSERT INTO admin_sessions (id,admin_id,token_hash,expires_at,ip_hash) VALUES (?,?,?,datetime('now','+7 days'),?)").bind('as-' + Date.now(), a.id, await sha256hex(tok), ih).run();
       return J({ ok: true, token: tok });
+      } catch (e) { return J({ error: 'login_failed', detail: String((e && e.message) || e) }, 500); }
     }
 
     if (p.startsWith('/api/admin/') && req.method === 'GET') {
