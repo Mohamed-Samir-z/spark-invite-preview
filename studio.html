@@ -67,7 +67,7 @@
   .pv .mp{height:110px;border-radius:10px;background:
       repeating-linear-gradient(45deg,#EFE7DA 0 8px,#E7DDCD 8px 16px);display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#8B7C68;margin-top:8px}
   .pv .btn{display:block;text-align:center;background:var(--pac);color:#fff;border-radius:10px;padding:10px;font-size:12px;font-weight:600;margin-top:10px}
-  .pv .snd{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--pac);border:1px solid var(--pac);border-radius:99px;padding:4px 10px;margin-top:10px}
+  .pv .snd{display:inline-flex;align-items:center;gap:5px;font-size:9px;line-height:1;color:var(--pac);border:1px solid var(--pac);border-radius:99px;padding:5px 9px;margin-top:8px;max-width:100%;white-space:nowrap;background:transparent;box-shadow:none}
   .pv .thx{background:var(--psf,#fff);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:9px;font-size:11px;margin-top:7px}
   .pv .thx b{color:var(--pac);display:block;font-size:11px;margin-bottom:2px}
   .bar{position:sticky;bottom:0;background:rgba(250,246,240,.96);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;align-items:center}
@@ -244,6 +244,16 @@
           </select>
         </div>
       </div>
+      <div class="two">
+        <div class="fld"><label>اتجاه العدّاد</label>
+          <select id="cdDir">
+            <option value="auto">تلقائي (قبل التاريخ / بعده)</option>
+            <option value="down">فاضل على الفرح</option>
+            <option value="up">الوقت اللي عدّى</option>
+          </select>
+        </div>
+        <div class="fld"><label>نص العدّاد (اختياري)</label><input id="cdTxt" placeholder="فاضل على فرحنا" value=""></div>
+      </div>
       <button class="upbtn" id="tryOpen" style="width:100%">جرّب الفتحة في المعاينة</button>
     </div>
 
@@ -359,7 +369,7 @@
   ];
   var BASE=499;
   var THX=[['كتابة',true,0],['صورة',false,150],['صوت',false,300],['فيديو',false,450]];
-  var S={cov:'none',anim:'soft',gm2:'drive',driveUrl:'',mom:[null,null,null,null],fAll:'',fNm:'',fDt:'',fHd:'',fTx:'',des:0,thx:THX.map(function(t){return t[1]}),snd:false,after:'عدّى على فرحتنا',img:null,imgs:[],aud:null,col:null,wa:'',insta:'',vf:'',giftMode:'both',dens:{},gt:'كتابة'};
+  var S={cov:'envelope',cdDir:'auto',cdTxt:'',anim:'soft',gm2:'drive',driveUrl:'',mom:[null,null,null,null],fAll:'',fNm:'',fDt:'',fHd:'',fTx:'',des:0,thx:THX.map(function(t){return t[1]}),snd:false,after:'عدّى على فرحتنا',img:null,imgs:[],aud:null,col:null,wa:'',insta:'',vf:'',giftMode:'both',dens:{},gt:'كتابة'};
   var K='spark-studio-v1';
   var $=function(id){return document.getElementById(id)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -414,11 +424,12 @@
     p.style.setProperty('--pbg',d.bg); p.style.setProperty('--ptx',d.tx); p.style.setProperty('--pac',d.ac); p.style.setProperty('--pfd',"'"+d.fd+"'"); p.style.setProperty('--psf',(S.col?S.col.sf:'#ffffff'));
     var dd=daysTo(), cd='';
     if(d.secs.indexOf('count')>-1){
-      if(dd>=0){
-        cd='<div class="sec"><h4>COUNTDOWN</h4><div class="cd"><div><b>'+dd+'</b><span>يوم</span></div><div><b>03</b><span>ساعة</span></div><div><b>12</b><span>دقيقة</span></div></div></div>';
-      }else{
-        cd='<div class="sec"><h4>COUNTDOWN</h4><div style="font-size:12.5px;line-height:1.9">'+esc(S.after)+' <b style="color:var(--pac)">'+Math.abs(dd)+'</b> يوم 🤍</div></div>';
-      }
+      var dleft=Math.round((new Date((d.dt||'2027-01-01')+'T20:00:00').getTime()-Date.now())/86400000);
+      var dir=S.cdDir||'auto';
+      var showUp = dir==='up' || (dir==='auto' && dleft<0);
+      var label = S.cdTxt || (showUp?'عدّى على فرحتنا':'فاضل على الفرح');
+      if(showUp) h+='<div class="sec"><h4>COUNTDOWN</h4><div style="font-size:13px">'+esc(label)+' <b style="color:var(--pac)">'+Math.abs(dleft)+'</b> يوم</div></div>';
+      else h+='<div class="sec"><h4>COUNTDOWN</h4><div style="font-size:12px;margin-bottom:6px">'+esc(label)+'</div><div class="cd"><div><b>'+dleft+'</b><span>يوم</span></div><div><b>12</b><span>ساعة</span></div><div><b>40</b><span>دقيقة</span></div></div></div>';
     }
     var lay=d.lay||'center';
     p.setAttribute('data-lay',lay); p.setAttribute('data-anim',S.anim||'soft');
@@ -435,7 +446,7 @@
        '<div class="nm">'+esc(d.n1)+' <span>&</span> '+esc(d.n2)+'</div>'+
        '<div class="dt">'+esc(d.ms)+'<br>'+esc(d.tm)+' · '+esc(d.vn)+'</div>'+
        (lay==='envelope'?'<span class="btn">افتحوا الدعوة</span>':'')+
-       (S.snd?'<div class="snd">♪ موسيقى الدعوة</div>':'')+'</div>';
+       (S.snd?'<div class="snd">♪ موسيقى</div>':'')+'</div>';
     if(S.cov&&S.cov!=='none'){
       var ci=S.img||'couple.avif', bgimg='background-image:url('+ci+')', op='';
       if(S.cov==='door') op='<div class="pnl l" style="'+bgimg+'"></div><div class="pnl r" style="'+bgimg+'"></div>';
@@ -445,8 +456,8 @@
       h+='<div class="opener" id="pvOpen" data-cov="'+S.cov+'">'+op+'<div class="tip">اضغط لفتح الدعوة</div></div>';
     }
     h+=cd;
-    if(d.secs.indexOf('bism')>-1) h+='<div class="sec" style="text-align:center;border-top:0"><div style="font-family:var(--f-display);font-size:12px;color:var(--pac)">بسم الله الرحمن الرحيم</div></div>';
-    if(d.secs.indexOf('verse')>-1) h+='<div class="sec" style="text-align:center"><div style="font-family:var(--f-display);font-size:12.5px;line-height:1.9;color:var(--pac)">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ﴾</div><div style="font-size:9px;color:var(--pmu);margin-top:4px">سورة الروم · ٢١</div></div>';
+    if(d.secs.indexOf('bism')>-1) h+='<div class="sec" style="text-align:center;border-top:0"><div style="font-family:var(--f-display);font-size:12px;color:'+d.ac+'">بسم الله الرحمن الرحيم</div></div>';
+    if(d.secs.indexOf('verse')>-1) h+='<div class="sec" style="text-align:center"><div style="font-family:var(--f-display);font-size:12.5px;line-height:1.9;color:'+d.ac+';text-align:center;text-wrap:balance">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ﴾</div><div style="font-size:9px;color:var(--pmu);margin-top:4px">سورة الروم · ٢١</div></div>';
     if(d.secs.indexOf('moments')>-1){
       var dfm=['couple.avif','hall.avif','hands.avif','table.avif'];
       var four=[0,1,2,3].map(function(i){return S.mom[i]||S.imgs[i]||dfm[i]});
@@ -505,7 +516,7 @@
   }
 
   function save(){
-    var o={cov:S.cov,anim:S.anim,gm2:S.gm2,driveUrl:S.driveUrl,mom:S.mom,fAll:S.fAll,fNm:S.fNm,fDt:S.fDt,fHd:S.fHd,fTx:S.fTx,des:S.des,thx:S.thx,snd:S.snd,after:S.after,col:S.col,wa:S.wa,insta:S.insta,vf:S.vf,giftMode:S.giftMode,dens:S.dens,same:S.same,
+    var o={cov:S.cov,cdDir:S.cdDir,cdTxt:S.cdTxt,anim:S.anim,gm2:S.gm2,driveUrl:S.driveUrl,mom:S.mom,fAll:S.fAll,fNm:S.fNm,fDt:S.fDt,fHd:S.fHd,fTx:S.fTx,des:S.des,thx:S.thx,snd:S.snd,after:S.after,col:S.col,wa:S.wa,insta:S.insta,vf:S.vf,giftMode:S.giftMode,dens:S.dens,same:S.same,
       n1:val('n1'),n2:val('n2'),dt:val('dt'),tm:val('tm'),vn:val('vn'),ms:val('ms'),
       secs:SECS.map(function(s){return s.on})};
     try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
@@ -514,7 +525,7 @@
   function load(){
     var o; try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
     if(!o) return;
-    ['cov','anim','gm2','driveUrl'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); if(o.mom) S.mom=o.mom; ['fAll','fNm','fDt','fHd','fTx'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); S.des=o.des||0; S.thx=o.thx||S.thx; S.snd=!!o.snd; if(o.after)S.after=o.after; if(o.col)S.col=o.col; ['wa','insta','vf'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; $(k).value=o[k] } }); if(o.giftMode)S.giftMode=o.giftMode; if(o.dens)S.dens=o.dens; if(o.same!==undefined)S.same=o.same;
+    ['cov','cdDir','cdTxt','anim','gm2','driveUrl'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); if(o.mom) S.mom=o.mom; ['fAll','fNm','fDt','fHd','fTx'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; var el=$(k); if(el) el.value=o[k] } }); S.des=o.des||0; S.thx=o.thx||S.thx; S.snd=!!o.snd; if(o.after)S.after=o.after; if(o.col)S.col=o.col; ['wa','insta','vf'].forEach(function(k){ if(o[k]!=null){ S[k]=o[k]; $(k).value=o[k] } }); if(o.giftMode)S.giftMode=o.giftMode; if(o.dens)S.dens=o.dens; if(o.same!==undefined)S.same=o.same;
     ['n1','n2','dt','tm','vn','ms'].forEach(function(k){ if(o[k]!=null) $(k).value=o[k] });
     if(o.secs) SECS.forEach(function(s,i){ s.on = (s.req?true:!!o.secs[i]) });
   }
@@ -593,6 +604,8 @@
   [['fNm','fNm'],['fDt','fDt'],['fHd','fHd'],['fTx','fTx']].forEach(function(p){
     $(p[0]).addEventListener('change',function(){ S[p[1]]=this.value; render(); save(); });
   });
+  $('cdDir').addEventListener('change',function(){S.cdDir=this.value;render();save()});
+  $('cdTxt').addEventListener('input',function(){S.cdTxt=this.value;render();save()});
   $('cov').addEventListener('change',function(){S.cov=this.value;render();save()});
   $('anim').addEventListener('change',function(){S.anim=this.value;render();save()});
   $('gm2').addEventListener('change',function(){S.gm2=this.value;var w=$('driveWrap'); if(w) w.style.display=(this.value==='drive'?'':'none'); render();save()});
