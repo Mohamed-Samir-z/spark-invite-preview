@@ -93,33 +93,45 @@ a{color:inherit;text-decoration:none}
 .cv-arch .sprig{width:74px;height:1px;background:linear-gradient(90deg,transparent,#c7aede,transparent);margin:14px auto}
 
 /* ============ 3. ticket — خطة العمر ============ */
-.cv-ticket{min-height:640px;padding:34px 22px 0;background:linear-gradient(160deg,#141a20,#0a0d11 60%,#10161c);display:flex;flex-direction:column;align-items:center}
-.cv-ticket .tk{position:relative;width:100%;background:linear-gradient(170deg,#1b232b,#111820);border:1px solid rgba(214,178,94,.42);border-radius:16px;padding:22px 18px 0;box-shadow:0 26px 60px rgba(0,0,0,.6)}
-.cv-ticket .tk .hole{position:absolute;width:20px;height:20px;border-radius:50%;background:#0a0d11;top:56%;border:1px solid rgba(214,178,94,.3)}
-.cv-ticket .tk .hole.l{right:-11px}.cv-ticket .tk .hole.r{left:-11px}
-.cv-ticket .moon{position:relative;width:100%;aspect-ratio:4/3.4;border-radius:120px 120px 8px 8px;overflow:hidden;border:1px solid rgba(214,178,94,.5)}
-.cv-ticket .moon img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.cv-ticket .moon:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,13,17,.95),transparent 62%)}
-.cv-ticket .tear{height:1px;margin:16px -18px;background:repeating-linear-gradient(90deg,rgba(214,178,94,.55) 0 6px,transparent 6px 12px)}
-.cv-ticket .stubs{display:flex;margin:0 -18px;border-top:1px solid rgba(214,178,94,.28);background:rgba(214,178,94,.06)}
-.cv-ticket .stubs div{flex:1;padding:12px 6px;text-align:center;font-size:10px;color:#e6dcc4;line-height:1.7}
-.cv-ticket .stubs div+div{border-right:1px solid rgba(214,178,94,.22)}
-.cv-ticket .stubs b{display:block;font-size:8.5px;letter-spacing:.15em;color:#d6b25e;margin-bottom:3px}
-.cv-ticket .num{position:absolute;top:12px;right:14px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:10px;color:#d6b25e;letter-spacing:.1em}
+.cv-ticket{min-height:640px;padding:26px 20px 0;background:radial-gradient(120% 80% at 50% 0%,#1b242c,#0a0d11 64%);display:flex;flex-direction:column;align-items:center}
+.cv-ticket .tk{position:relative;width:100%;background:linear-gradient(170deg,#1e2731,#0f151b);border:1px solid rgba(214,178,94,.5);border-radius:18px;box-shadow:0 28px 64px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.04);overflow:hidden}
+.cv-ticket .tk:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,236,190,.12) 47%,transparent 58%);pointer-events:none;z-index:4}
+.cv-ticket .moon{position:relative;margin:13px 13px 0;aspect-ratio:1/1.04;border-radius:150px 150px 6px 6px;overflow:hidden;border:1px solid rgba(214,178,94,.55);box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.cv-ticket .moon img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cv-ticket .moon:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,13,17,.94),transparent 56%)}
+.cv-ticket .moontag{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:'Aref Ruqaa',serif;font-size:14px;color:#e9d7a8;letter-spacing:.06em;z-index:2}
+.cv-ticket .num{position:absolute;top:24px;left:24px;z-index:5;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:9px;color:#e6c987;letter-spacing:.16em;background:rgba(10,13,17,.65);padding:4px 9px;border-radius:99px;border:1px solid rgba(214,178,94,.4)}
+.cv-ticket .tear{height:0;margin:15px 0 0;border-top:1px dashed rgba(214,178,94,.45);position:relative}
+.cv-ticket .tear:before,.cv-ticket .tear:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#0a0d11;border:1px solid rgba(214,178,94,.35)}
+.cv-ticket .tear:before{left:-11px}.cv-ticket .tear:after{right:-11px}
+.cv-ticket .cap{text-align:center;padding:18px 16px 15px}
+.cv-ticket .cap .nm{font-size:33px;color:#f3e7cd}
+.cv-ticket .stubs{display:flex;border-top:1px solid rgba(214,178,94,.24);background:rgba(214,178,94,.07)}
+.cv-ticket .stubs div{flex:1;padding:11px 5px;text-align:center;font-size:9.5px;color:#e6dcc4;line-height:1.7}
+.cv-ticket .stubs div+div{border-right:1px solid rgba(214,178,94,.18)}
+.cv-ticket .stubs b{display:block;font-size:8px;letter-spacing:.14em;color:#d6b25e;margin-bottom:3px}
 
 /* ============ 4. paper — ورد مجفّف ============ */
-.cv-paper{min-height:650px;padding:44px 30px 34px;background:#f7f0e2;color:#4a3a28;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.cv-paper:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(150,120,80,.13) 1px,transparent 1px);background-size:5px 5px;opacity:.7}
-.cv-paper .flw{position:absolute;width:130px;height:170px;opacity:.92;pointer-events:none}
-.cv-paper .flw.tl{top:-14px;right:-18px}
-.cv-paper .flw.br{bottom:-10px;left:-20px;transform:rotate(180deg)}
-.cv-paper .snap{position:relative;width:152px;padding:8px 8px 26px;background:#fff;box-shadow:0 10px 24px rgba(90,70,40,.22);transform:rotate(-3.5deg);margin-bottom:22px}
-.cv-paper .snap img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85) sepia(.12)}
-.cv-paper .snap span{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:9px;color:#9a8a6a}
-.cv-paper .hand{font-family:'Aref Ruqaa',serif}
-.cv-paper .nm{font-size:40px;color:#4a3a28;line-height:1.5}
+.cv-paper{min-height:650px;padding:38px 24px 30px;background:linear-gradient(165deg,#faf4e8,#f2e9d6 55%,#ebdfc6);color:#4a3a28;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-paper:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(150,120,80,.17) 1px,transparent 1px);background-size:4px 4px;opacity:.5}
+.cv-paper .deckle{position:absolute;inset:12px;border:1px solid rgba(160,130,90,.42);box-shadow:inset 0 0 44px rgba(160,130,90,.14);pointer-events:none}
+.cv-paper .sprig{position:absolute;width:130px;height:210px;pointer-events:none;opacity:.9}
+.cv-paper .sprig.tl{top:-4px;right:-16px;transform:rotate(9deg)}
+.cv-paper .sprig.br{bottom:-4px;left:-18px;transform:rotate(189deg)}
+.cv-paper .sprig .stem{position:absolute;top:34px;left:64px;width:1.5px;height:150px;background:linear-gradient(#b3a179,#8d7a55);transform:rotate(-7deg);border-radius:2px}
+.cv-paper .sprig .pet{position:absolute;border-radius:60% 40% 55% 45%;background:radial-gradient(circle at 34% 28%,#d7bb8f,#a5854f 72%)}
+.cv-paper .sprig .bud{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#e2cba6,#9a7a4a)}
+.cv-paper .snap{position:relative;width:208px;padding:9px 9px 30px;background:#fffdf8;box-shadow:0 16px 32px rgba(90,70,40,.26),inset 0 0 0 1px rgba(200,180,150,.5);transform:rotate(-2.4deg);margin-bottom:18px}
+.cv-paper .snap img{width:100%;aspect-ratio:1/1.06;object-fit:cover;filter:saturate(.82) sepia(.16) contrast(1.02)}
+.cv-paper .snap span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:8.5px;color:#a08c68;font-family:'Aref Ruqaa',serif}
+.cv-paper .snap .tape{position:absolute;width:46px;height:15px;background:rgba(228,211,172,.8);box-shadow:0 1px 3px rgba(120,90,50,.22)}
+.cv-paper .snap .tape.a{top:-8px;right:-10px;transform:rotate(24deg)}
+.cv-paper .snap .tape.b{bottom:16px;left:-15px;transform:rotate(-38deg)}
+.cv-paper .nm{font-size:37px;color:#42321f;line-height:1.5;text-shadow:0 1px 0 rgba(255,255,255,.85)}
 .cv-paper .nm i{color:#a9762f;font-size:23px}
-.cv-paper .rule{width:56px;height:1px;background:#c3a97f;margin:16px auto}
+.cv-paper .rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,#c3a97f,transparent);margin:13px auto}
+.cv-paper .sealw{width:40px;height:40px;border-radius:50%;border:1px solid rgba(150,110,60,.5);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:16px;color:#8a6a3a;margin-top:14px;transform:rotate(-7deg)}
+.cv-paper .sign{margin-top:9px;font-size:12px;opacity:.72;font-family:'Aref Ruqaa',serif}
 
 /* ============ 5. window — مشربية ============ */
 .cv-win{min-height:660px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 38px;background:#1c1208}
@@ -150,28 +162,36 @@ a{color:inherit;text-decoration:none}
 .cv-mos .nm{color:#fdf3d4}
 
 /* ============ 7. sea — فرح تحت البحر ============ */
-.cv-sea{min-height:660px;padding:0 22px 38px;background:linear-gradient(180deg,#0a4a58 0%,#06323d 45%,#021a20 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden}
+.cv-sea{min-height:660px;padding:0 22px 30px;background:linear-gradient(180deg,#0e7285 0%,#0a4a58 28%,#052c36 60%,#01151a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cv-sea .rays{position:absolute;top:-16%;left:-10%;right:-10%;height:86%;background:repeating-linear-gradient(100deg,rgba(205,255,255,.12) 0 16px,transparent 16px 74px);filter:blur(7px);transform:skewX(-7deg)}
+.cv-sea .floor{position:absolute;bottom:0;left:0;right:0;height:150px;background:linear-gradient(to top,#082a31,rgba(8,42,49,0))}
 .cv-sea .bub{position:absolute;border-radius:50%;border:1px solid rgba(220,245,250,.5);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6),transparent 60%);animation:rise linear infinite}
 @keyframes rise{from{transform:translateY(60px);opacity:0}20%{opacity:.85}to{transform:translateY(-620px);opacity:0}}
-.cv-sea .med{position:relative;width:214px;height:214px;border-radius:50%;overflow:hidden;border:6px solid rgba(220,245,250,.75);box-shadow:0 0 44px rgba(120,220,235,.4),inset 0 0 30px rgba(255,255,255,.3)}
+.cv-sea .med{position:relative;z-index:2;width:238px;height:238px;border-radius:50%;overflow:hidden;border:5px solid rgba(226,250,252,.88);box-shadow:0 0 64px rgba(120,220,235,.45),inset 0 0 34px rgba(255,255,255,.32),0 0 0 11px rgba(255,255,255,.07)}
 .cv-sea .med img{width:100%;height:100%;object-fit:cover}
-.cv-sea .med:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(140,230,240,.22),transparent 60%)}
-.cv-sea .cap{position:relative;z-index:3;text-align:center;margin-top:26px}
-.cv-sea .nm{color:#e6fbfe}
-.cv-sea .coral{position:absolute;bottom:0;left:0;right:0;height:120px;background:radial-gradient(60px 40px at 12% 100%,#0d5563 60%,transparent 62%),radial-gradient(70px 54px at 34% 100%,#0a4753 60%,transparent 62%),radial-gradient(80px 44px at 62% 100%,#0d5563 60%,transparent 62%),radial-gradient(64px 60px at 88% 100%,#0a4753 60%,transparent 62%)}
+.cv-sea .med:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(150,235,245,.24),transparent 62%)}
+.cv-sea .cap{position:relative;z-index:3;text-align:center;margin-top:22px}
+.cv-sea .cap .ey{color:#bfeef4}
+.cv-sea .nm{color:#e9fdff;text-shadow:0 2px 18px rgba(0,40,50,.6)}
+.cv-sea .plq{position:relative;z-index:3;margin-top:14px;padding:9px 22px;border-radius:99px;background:rgba(4,34,41,.55);border:1px solid rgba(190,240,245,.4);color:#d9f7fb;font-size:11.5px;font-family:'Aref Ruqaa',serif}
+.cv-sea .coral{position:absolute;bottom:0;left:0;right:0;height:130px;background:radial-gradient(60px 42px at 12% 100%,#0e6272 60%,transparent 62%),radial-gradient(72px 56px at 34% 100%,#0a4e5b 60%,transparent 62%),radial-gradient(82px 46px at 62% 100%,#0e6272 60%,transparent 62%),radial-gradient(66px 62px at 88% 100%,#0a4e5b 60%,transparent 62%)}
 
-/* ============ 8. poster — بوستر ريترو ============ */
-.cv-post{min-height:660px;padding:0;background:#f0a24a;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.cv-post .sun{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ffd79a,#f0854a 70%);box-shadow:0 0 0 10px rgba(255,215,154,.25)}
-.cv-post .halo{position:absolute;inset:0;background-image:radial-gradient(rgba(58,31,20,.22) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.85}
-.cv-post .horizon{position:absolute;top:214px;left:0;right:0;height:2px;background:#3a1f14}
-.cv-post .mts{position:absolute;top:150px;left:0;right:0;height:70px;background:conic-gradient(from 200deg at 30% 100%,#3a1f14 0 20deg,transparent 20deg),conic-gradient(from 220deg at 70% 100%,#3a1f14 0 16deg,transparent 16deg);opacity:.85}
-.cv-post .typo{position:relative;z-index:3;margin-top:auto;padding:0 22px 0;text-align:center}
-.cv-post .big{font-family:'Reem Kufi',sans-serif;font-size:52px;line-height:1.05;color:#2a1409;letter-spacing:-.02em;text-shadow:2px 2px 0 rgba(255,231,196,.6)}
-.cv-post .ribbon{margin:16px -22px 0;background:#2a1409;color:#f7d9a8;padding:14px 22px 22px;text-align:center}
+/* ============ 8. poster — تفاعل خاص جداً ============ */
+.cv-post{min-height:660px;padding:0;background:linear-gradient(180deg,#f5ab52,#ee8f3f 62%,#e07c33);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cv-post .burst{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:520px;height:520px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,228,180,.5) 0 5deg,transparent 5deg 11deg);border-radius:50%;opacity:.55}
+.cv-post .sun{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:184px;height:184px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#ffe0a8,#f0854a 72%);box-shadow:0 0 0 10px rgba(255,222,170,.32),0 0 60px rgba(255,180,110,.6)}
+.cv-post .halo{position:absolute;inset:0;background-image:radial-gradient(rgba(58,31,20,.26) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.8}
+.cv-post .horizon{position:absolute;top:226px;left:0;right:0;height:2px;background:#3a1f14;opacity:.8}
+.cv-post .mts{position:absolute;top:166px;left:0;right:0;height:70px;background:conic-gradient(from 200deg at 30% 100%,#3a1f14 0 20deg,transparent 20deg),conic-gradient(from 220deg at 70% 100%,#3a1f14 0 16deg,transparent 16deg);opacity:.85}
+.cv-post .band{position:relative;z-index:3;margin:238px 20px 0;height:104px;border:2px solid #2a1409;overflow:hidden;box-shadow:0 8px 0 rgba(42,20,9,.18)}
+.cv-post .band img{width:100%;height:100%;object-fit:cover;filter:sepia(.45) saturate(1.25) contrast(1.08)}
+.cv-post .band:after{content:"";position:absolute;inset:0;background:#ef8f42;mix-blend-mode:multiply;opacity:.42}
+.cv-post .typo{position:relative;z-index:3;margin-top:auto;padding:16px 22px 0;text-align:center}
+.cv-post .big{font-family:'Reem Kufi',sans-serif;font-size:50px;line-height:1.04;color:#2a1409;letter-spacing:-.02em;text-shadow:2px 2px 0 rgba(255,231,196,.6)}
+.cv-post .ribbon{margin:14px -22px 0;background:#2a1409;color:#f7d9a8;padding:14px 22px 20px;text-align:center}
 .cv-post .ribbon .nm{font-size:30px;color:#f7d9a8}
 .cv-post .ribbon .nm i{color:#f0a24a;font-size:19px}
-.cv-post .stamp{position:absolute;top:18px;left:18px;border:2px dashed rgba(42,20,9,.55);border-radius:6px;padding:5px 10px;font-size:9px;color:#2a1409;letter-spacing:.1em;transform:rotate(-7deg)}
+.cv-post .stamp{position:absolute;top:18px;left:18px;z-index:4;border:2px dashed rgba(42,20,9,.55);border-radius:6px;padding:5px 10px;font-size:9px;color:#2a1409;letter-spacing:.1em;transform:rotate(-7deg)}
 
 /* ============ 9. gilt — ليلة سحرية ============ */
 .cv-gilt{min-height:660px;padding:0 24px 40px;background:radial-gradient(70% 46% at 50% 34%,#241d10 0%,#0b0906 62%,#050403 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
@@ -187,23 +207,18 @@ a{color:inherit;text-decoration:none}
 .cv-gilt .orn:before,.cv-gilt .orn:after{content:"";width:40px;height:1px;background:linear-gradient(90deg,transparent,#c8a860)}
 
 /* ============ 10. book — كتاب مغامراتنا ============ */
-.cv-book{min-height:660px;padding:0 26px 34px;background:linear-gradient(165deg,#f3e6c8,#e6d3ac 60%,#dcc59a);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center}
-.cv-book:before{content:"";position:absolute;inset:16px;border:2px dashed rgba(90,58,34,.4);border-radius:6px}
-.cv-book .stitch{position:absolute;top:0;bottom:0;right:26px;width:2px;background:repeating-linear-gradient(180deg,rgba(90,58,34,.55) 0 9px,transparent 9px 17px)}
-.cv-book .lab{position:relative;z-index:3;background:#fdf6e4;border:1px solid rgba(90,58,34,.35);border-radius:4px;padding:20px 22px;box-shadow:0 12px 30px rgba(90,58,34,.2);transform:rotate(-1.6deg);width:100%}
-.cv-book .snap{width:150px;margin:0 auto 16px;padding:7px 7px 20px;background:#fff;box-shadow:0 8px 18px rgba(90,58,34,.24);transform:rotate(2.4deg)}
-.cv-book .snap img{width:100%;aspect-ratio:1;object-fit:cover}
-.cv-book .nm{font-size:33px;color:#5a3a22}
-.cv-book .nm i{color:#c0563c;font-size:21px}
-.cv-book .ball{position:absolute;top:-26px;right:-14px;width:70px;height:96px;pointer-events:none}
-.cv-book .ball i{position:absolute;width:22px;height:26px;border-radius:50% 50% 46% 46%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.12)}
-
-/* ============ body skins ============ */
-.sk-letters .sec{background:transparent}
-.sk-letters .row{border-bottom:0;padding:14px 0;border-bottom:1px solid var(--line)}
-.sk-chapters .sec{border-top:1px dashed var(--line)}
-.sk-chapters h4:before{content:"◆ ";font-size:8px}
-.sk-stubs .cd div{border-radius:6px;background:transparent;border-style:dashed}
+.cv-book{min-height:660px;padding:0;background:linear-gradient(165deg,#3d2917,#2a1b0f 58%,#1b1108);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-book .stars{position:absolute;inset:0;background-image:radial-gradient(rgba(255,235,190,.5) 1px,transparent 1px),radial-gradient(rgba(255,235,190,.28) 1px,transparent 1px);background-size:72px 72px,118px 118px;background-position:0 0,36px 48px}
+.cv-book .cov{position:relative;z-index:3;width:min(296px,88%);background:linear-gradient(160deg,#f8eed6,#e9d7b0);border-radius:5px;padding:24px 20px 22px;box-shadow:0 26px 54px rgba(0,0,0,.58),inset 0 0 0 1px rgba(120,90,50,.32),inset 16px 0 26px -18px rgba(120,90,50,.75);transform:rotate(-1.3deg)}
+.cv-book .cov:before{content:"";position:absolute;inset:10px;border:1px solid rgba(150,110,60,.5);border-radius:2px;pointer-events:none}
+.cv-book .ribbon{position:absolute;top:-4px;left:24px;width:15px;height:58px;background:#a8452f;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.cv-book .snap{position:relative;width:160px;margin:4px auto 14px;padding:7px 7px 18px;background:#fff;box-shadow:0 10px 22px rgba(90,58,34,.32);transform:rotate(2deg)}
+.cv-book .snap img{width:100%;aspect-ratio:1/1.04;object-fit:cover}
+.cv-book .nm{font-size:33px;color:#5a3a22;line-height:1.45}
+.cv-book .nm i{color:#a8452f}
+.cv-book .lab2{font-family:'Aref Ruqaa',serif;font-size:12px;color:#8a6a3a;letter-spacing:.12em;margin-top:8px}
+.cv-book .ball{position:absolute;top:-16px;right:16px;display:flex;gap:5px}
+.cv-book .ball i{display:block;width:13px;height:16px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 34% 28%,#f2c7a2,#b8532f);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 
 /* ============ opener v2 — card + design-specific reveal ============ */
 .op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
@@ -309,6 +324,13 @@ a{color:inherit;text-decoration:none}
 .op .ocard.envcard{opacity:0;transform:translate(-50%,-50%) scale(.62);transition:opacity .3s,transform 1.05s cubic-bezier(.5,0,.25,1) .3s}
 .op.go .ocard.envcard{opacity:1;z-index:6;transform:translate(-50%,-50%) scale(1.06)}
 .op.go .envwrap{opacity:0;transform:translate(-50%,-50%) translateY(46px) scale(.9);transition:transform .6s .6s,opacity .6s .6s}
+@media(max-width:520px){
+ .cat{padding:36px 14px 70px}
+ .cat h1{font-size:29px;line-height:1.65;margin-bottom:4px}
+ .cat .sub{font-size:11.5px;line-height:1.9}
+ .card .meta{padding:12px 12px 14px}
+ .card .meta .pr{font-size:11px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -390,6 +412,17 @@ var DATA = {
 
 function pad(n){ return n < 10 ? '0' + n : '' + n; }
 
+function pressedSprig(pos){
+  var pts = [[64,40],[52,74],[78,70],[44,108],[84,104],[56,138],[72,132],[60,166]];
+  var s = '<div class="sprig ' + pos + '"><span class="stem"></span>';
+  pts.forEach(function(p, i){
+    var w = 12 + (i % 3) * 3, hh = 9 + (i % 2) * 3;
+    s += '<span class="pet" style="left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + w + 'px;height:' + hh + 'px;transform:rotate(' + (i * 37) + 'deg)"></span>';
+  });
+  s += '<span class="bud" style="left:60px;top:26px"></span><span class="bud" style="left:44px;top:96px"></span></div>';
+  return s;
+}
+
 function renderCover(d){
   var p = d.p, img = IMG[d.img] || IMG.couple;
   var nm = '<div class="nm">' + DATA.g + '<i>و</i>' + DATA.b + '</div>';
@@ -405,15 +438,17 @@ function renderCover(d){
       '<div class="arch"><img src="' + img + '" alt=""></div></div>' +
       '<div class="cap"><div class="ey">بسم الله الرحمن الرحيم</div>' + nm + '<div class="sprig"></div>' + dt + '</div></div>';
     case 'ticket': return '<div class="cv cv-ticket">' +
-      '<div class="tk"><span class="num">Nº 00' + (d.price === 500 ? '2' : '7') + '</span>' +
-      '<div class="moon"><img src="' + img + '" alt=""></div>' +
-      '<div class="tear"></div><div class="cap" style="text-align:center;padding-bottom:14px">' + nm + dt + '</div>' +
+      '<div class="tk"><span class="num">Nº 002</span>' +
+      '<div class="moon"><img src="' + img + '" alt=""><span class="moontag">خطة العمر</span></div>' +
+      '<div class="tear"></div>' +
+      '<div class="cap">' + nm + dt + '</div>' +
       '<div class="stubs"><div><b>الوقت</b>' + DATA.time + '</div><div><b>اليوم</b>' + DATA.day + '</div><div><b>الدخول</b>٧:٠٠ م</div></div>' +
-      '<span class="hole l"></span><span class="hole r"></span></div></div>';
-    case 'paper': return '<div class="cv cv-paper">' + driedFlowers('tl') + driedFlowers('br') +
-      '<div class="snap"><img src="' + img + '" alt=""><span></span></div>' +
+      '</div></div>';
+    case 'paper': return '<div class="cv cv-paper"><div class="deckle"></div>' + pressedSprig('tl') + pressedSprig('br') +
+      '<div class="snap"><span class="tape a"></span><span class="tape b"></span><img src="' + img + '" alt=""><span>١٢ يونيو ٢٠٢٧</span></div>' +
       '<div class="ey">بسم الله الرحمن الرحيم</div>' + nm + '<div class="rule"></div>' + dt +
-      '<p style="margin-top:14px;font-size:11.5px;opacity:.75;font-family:\'Aref Ruqaa\',serif">يسعدنا حضوركم</p></div>';
+      '<div class="sealw">م</div>' +
+      '<p class="sign">يسعدنا حضوركم</p></div>';
     case 'window': return '<div class="cv cv-win">' +
       '<div class="behind"><img src="' + img + '" alt=""></div><div class="lat"></div>' +
       '<div class="brass">✦</div>' +
@@ -423,21 +458,22 @@ function renderCover(d){
       '<div class="lan l1"><i></i></div><div class="lan l2"><i></i></div><div class="lan l3"><i></i></div>' +
       '<div class="mosarch"><img src="' + img + '" alt=""></div>' +
       '<div class="cap"><div class="ey">ليلة الفرح والنور</div>' + nm + dt + '</div></div>';
-    case 'sea': return '<div class="cv cv-sea">' + bubbles() +
+    case 'sea': return '<div class="cv cv-sea"><div class="rays"></div><div class="floor"></div>' + bubbles() +
       '<div class="med"><img src="' + img + '" alt=""></div>' +
-      '<div class="cap"><div class="ey">دعوة فرح</div>' + nm + dt + '</div><div class="coral"></div></div>';
-    case 'poster': return '<div class="cv cv-post">' +
-      '<div class="sun"></div><div class="mts"></div><div class="horizon"></div><div class="halo"></div>' +
+      '<div class="cap"><div class="ey">دعوة فرح</div>' + nm + dt + '</div>' +
+      '<div class="plq">فرح تحت البحر · قاعة الأندلس</div><div class="coral"></div></div>';
+    case 'poster': return '<div class="cv cv-post"><div class="burst"></div><div class="sun"></div><div class="mts"></div><div class="horizon"></div><div class="halo"></div>' +
       '<span class="stamp">فرح ٢٠٢٧</span>' +
+      '<div class="band"><img src="' + img + '" alt=""></div>' +
       '<div class="typo"><div class="big">أجمل<br>يوم</div></div>' +
       '<div class="ribbon">' + nm + dt + '</div></div>';
     case 'gilt': return '<div class="cv cv-gilt"><div class="spot"></div>' +
       '<div class="gf"><img src="' + img + '" alt=""></div>' +
       '<div class="cap"><div class="orn">✦</div>' + nm + '<div class="orn">✦</div>' + dt + '</div></div>';
-    case 'book': return '<div class="cv cv-book"><div class="stitch"></div>' +
-      '<div class="lab"><div class="ball">' + balloonDots() + '</div>' +
+    case 'book': return '<div class="cv cv-book"><div class="stars"></div>' +
+      '<div class="cov"><span class="ribbon"></span><div class="ball"><i></i><i></i><i></i></div>' +
       '<div class="snap"><img src="' + img + '" alt=""></div>' + nm +
-      '<div class="ey" style="margin-top:10px">كتاب مغامراتنا</div>' + dt + '</div></div>';
+      '<div class="lab2">كتاب مغامراتنا</div>' + dt + '</div></div>';
   }
   return '<div class="cv">' + nm + '</div>';
 }
@@ -512,7 +548,12 @@ function mountOpener(){
   var open = function(){
     if (op.classList.contains('go')) return;
     op.classList.add('go');
-    setTimeout(function(){ op.style.transition = 'opacity .6s'; op.style.opacity = '0'; setTimeout(function(){ op.remove(); }, 640); }, hold);
+    setTimeout(function(){
+      var c = op.querySelector('.ocard');
+      if (c){ c.style.transition = 'opacity .45s'; c.style.opacity = '0'; }
+      op.style.transition = 'opacity .6s'; op.style.opacity = '0';
+      setTimeout(function(){ op.remove(); }, 640);
+    }, hold);
   };
   op.addEventListener('click', open);
 }
