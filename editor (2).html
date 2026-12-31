@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اعمل دعوتك · Spark Invite</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hd">
+  <div class="in">
+    <a class="brand" href="index.html"><i></i>SPARK <small>INVITE</small></a>
+    <span class="sp"></span>
+    <a class="pill" href="dash.html">لوحة الضيوف</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="sec" style="padding-top:22px">
+    <div class="eyebrow">CREATE · خطوة 1 من 3</div>
+    <h1 style="font-size:25px">بيانات الفرح</h1>
+    <p class="lead">اكتب، وشوف المعاينة بتتحدّث في نفس اللحظة.</p>
+    <div class="steps3"><div class="on"></div><div class="on"></div><div></div></div>
+
+    <div class="fld"><label>اسم العريس</label><input id="groom" value="وليد"></div>
+    <div class="fld"><label>اسم العروسة</label><input id="bride" value="مريم"></div>
+    <div class="fld"><label>تاريخ الفرح</label><input id="date" type="date" value="2027-03-19"></div>
+    <div class="fld"><label>المكان</label><input id="venue" value="قصر المنى، القاهرة"></div>
+    <div class="fld"><label>التصميم</label>
+      <div class="designs" id="designs">
+        <button type="button" data-d="hall" class="on"><img src="hall.webp" alt=""><span>قاعة ذهبي</span></button>
+        <button type="button" data-d="hands"><img src="hands.webp" alt=""><span>حنة زيتوني</span></button>
+        <button type="button" data-d="table"><img src="table.webp" alt=""><span>سفرة داكن</span></button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;text-align:center">
+      <div class="eyebrow">PREVIEW</div>
+      <div style="border-radius:var(--r-sm);overflow:hidden;margin-top:8px">
+        <img id="pv-img" src="hall.webp" alt="" style="height:150px;width:100%;object-fit:cover">
+      </div>
+      <div id="pv-names" style="font-family:var(--f-display);font-size:22px;margin-top:10px">وليد &amp; مريم</div>
+      <div id="pv-meta" class="muted" style="font-size:11.5px;margin-top:4px">19 مارس 2027 · قصر المنى، القاهرة</div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="price"><b>499</b><span>ج.م · مرة واحدة</span></div>
+      <ul class="ticks">
+        <li>موقع كامل + لوحة ضيوف + باركود دخول</li>
+        <li>صور وأصوات المعازيم مجانًا</li>
+        <li>سنة أونلاين بدون تجديد تلقائي</li>
+      </ul>
+      <div class="card" style="margin-top:14px;padding:14px">
+      <div class="eyebrow">FREE PREVIEW</div>
+      <p style="font-size:12.5px;margin-top:6px">شوف موقعك كامل قبل ما تدفع مليم. المعاينة بتفتح بلينك مؤقت وبتشتغل بكل حاجة ما عدا استقبال تأكيدات الضيوف.</p>
+      <a class="btn ghost" href="invite.html" target="_blank" rel="noopener" style="width:100%;margin-top:10px">افتح المعاينة المجانية</a>
+    </div>
+
+    <div class="card" style="margin-top:12px;padding:14px">
+      <div class="eyebrow">PAYMENT</div>
+      <p style="font-size:12.5px;margin-top:6px">اختار طريقة الدفع. النشر بيحصل في نفس الدقيقة بعد التأكيد.</p>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="radio" name="pm" value="instapay" checked> انستاباي</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="radio" name="pm" value="wallet"> فودافون كاش</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input type="radio" name="pm" value="card"> بطاقة بنكية</label>
+      </div>
+      <p class="muted" style="font-size:11px;margin-top:8px">الدفع هنا تجريبي في النسخة الحالية. الأسعار في <a href="pricing.html" style="color:var(--gold)">صفحة الأسعار</a>.</p>
+    </div>
+
+    <button class="btn" id="pay" type="button" style="width:100%;margin-top:14px">ادفع وانشر الموقع</button>
+      <p class="muted" style="font-size:11px;margin-top:8px">دفع تجريبي في المعاينة. في النسخة الحقيقية بوابة دفع + نشر أوتوماتيك.</p>
+    </div>
+
+    <div class="card" id="ok" hidden style="margin-top:14px;text-align:center;border-color:var(--ac)">
+      <h3 style="color:var(--ac)">الموقع اتنشر</h3>
+      <p style="margin-top:6px">لينك الدعوة: <b id="link" style="font-family:'Manrope',sans-serif;font-size:12px">sparkinvite.com/walid-mariam</b></p>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <a class="btn sm" href="invite.html" style="flex:1">افتح الموقع</a>
+        <a class="btn ghost sm" href="dash.html" style="flex:1">لوحة الضيوف</a>
+      </div>
+    </div>
+  </section>
+  <footer class="ft"><div class="brand"><i></i>SPARK <small>INVITE</small></div></footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var design='hall';
+  var MAP={hall:'قاعة ذهبي',hands:'حنة زيتوني',table:'سفرة داكن'};
+  function upd(){
+    var g=document.getElementById('groom').value||'العريس';
+    var b=document.getElementById('bride').value||'العروسة';
+    var d=document.getElementById('date').value;
+    var v=document.getElementById('venue').value;
+    document.getElementById('pv-names').textContent=g+' & '+b;
+    document.getElementById('pv-img').src=''+design+'.webp';
+    var dt=d?new Date(d).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
+    document.getElementById('pv-meta').textContent=dt+' · '+v;
+  }
+  ['groom','bride','date','venue'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',upd);
+  });
+  document.getElementById('designs').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    design=b.dataset.d;
+    document.querySelectorAll('#designs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    upd();
+  });
+  document.getElementById('pay').addEventListener('click',function(){
+    var s=SparkStore.get();
+    s.invite={groom:document.getElementById('groom').value,bride:document.getElementById('bride').value,
+              date:document.getElementById('date').value,venue:document.getElementById('venue').value,design:design};
+    SparkStore.set(s);
+    document.getElementById('ok').hidden=false;
+    document.getElementById('pay').textContent='اتنشر ✓';
+    SparkToast('تم النشر، اللينك جاهز');
+    document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  upd();
+})();
+</script>
+</body>
+</html>
