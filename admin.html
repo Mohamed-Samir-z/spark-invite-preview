@@ -400,16 +400,36 @@ function wire(){
 }
 
 function loadOrders(){
-  fetch(API + '/api/dash?key=' + KEY + '&t=' + Date.now(), { cache:'no-store' })
+  fetch(API + '/api/admin/orders?key=' + KEY + '&t=' + Date.now(), { cache:'no-store' })
     .then(function(r){ return r.json(); })
     .then(function(j){
       var el = document.getElementById('orders');
-      var rows = (j.orders || j.invitations || []);
+      var rows = j.orders || [];
       if (!rows.length){ el.innerHTML = '<div class="empty">مفيش طلبات لسه.</div>'; return; }
-      el.innerHTML = '<table><thead><tr><th>#</th><th>الاسم</th><th>الباقة</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
-        rows.slice(0, 30).map(function(o, i){
-          return '<tr><td>' + (i + 1) + '</td><td>' + esc(o.name || o.groom || '—') + '</td><td>' + esc(o.tier || o.pkg || '—') + '</td><td>' + esc(o.total || o.amount || '—') + '</td><td>' + esc(o.status || '—') + '</td></tr>';
+      var LBL = { new:'جديد', contacted:'تم التواصل', paid:'مدفوع', cancelled:'ملغي' };
+      var rev = 0;
+      rows.forEach(function(o){ if (o.status === 'paid') rev += Number(o.total) || 0; });
+      el.innerHTML = '<div class="hint" style="margin-bottom:8px">' + rows.length + ' طلب · إجمالي المدفوع ' + rev + ' ' + (P.currency || 'ج.م') + '</div>' +
+        '<table><thead><tr><th>#</th><th>الاسم</th><th>التليفون</th><th>التصميم</th><th>الإضافات</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
+        rows.map(function(o, i){
+          var ex = []; try { ex = JSON.parse(o.extras || '[]'); } catch (e) {}
+          var opts = ['new','contacted','paid','cancelled'].map(function(k){
+            return '<option value="' + k + '"' + (o.status === k ? ' selected' : '') + '>' + LBL[k] + '</option>';
+          }).join('');
+          return '<tr><td>' + (i + 1) + '</td><td>' + esc(o.customer || '—') + '</td><td>' + esc(o.phone || '—') + '</td><td>' +
+            esc(o.design_name || '—') + '</td><td>' + esc(ex.join('، ') || '—') + '</td><td>' + esc(String(o.total || 0)) +
+            '</td><td><select data-oid="' + esc(o.id) + '" class="ostat">' + opts + '</select></td></tr>';
         }).join('') + '</tbody></table>';
+      Array.prototype.forEach.call(el.querySelectorAll('select.ostat'), function(sel){
+        sel.onchange = function(){
+          sel.disabled = true;
+          fetch(API + '/api/admin/order?key=' + KEY, { method:'POST', headers:{ 'content-type':'application/json' },
+            body: JSON.stringify({ id: sel.getAttribute('data-oid'), status: sel.value }) })
+            .then(function(r){ return r.json(); })
+            .then(function(j2){ sel.disabled = false; if (!j2 || !j2.ok) alert('الحالة ما اتحفظتش'); })
+            .catch(function(){ sel.disabled = false; alert('مشكلة في الاتصال'); });
+        };
+      });
     })
     .catch(function(){ document.getElementById('orders').innerHTML = '<div class="empty">تعذر تحميل الطلبات.</div>'; });
 }
