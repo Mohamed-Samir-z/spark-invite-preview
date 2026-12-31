@@ -2422,7 +2422,7 @@ function renderCat(){
       '<div class="chips" style="margin:0">' + chips + '</div>' +
     '</div>' +
     '<div class="grid" id="grid">' + cards + '</div></div>';
-  document.querySelectorAll('.card').forEach(function(c){
+  document.querySelectorAll('#grid > .card').forEach(function(c){
     c.addEventListener('click', function(){ location.href = c.dataset.h; });
   });
   paintPrices();
@@ -2454,7 +2454,7 @@ function renderCat(){
 
   /* chips filter + search — real add/remove so AutoAnimate tweens the reflow */
   var gridEl = document.getElementById('grid');
-  var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var allCards = Array.prototype.slice.call(gridEl.children);
   var activeCat = 'الكل';
   if (window.autoAnimate && gridEl) autoAnimate(gridEl, { duration: 260, easing: 'ease-out' });
   function applyView(){
