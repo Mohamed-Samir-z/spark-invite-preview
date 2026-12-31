@@ -118,7 +118,7 @@ a{color:inherit;text-decoration:none}
 .cv-ticket .stubs b{display:block;font-size:8px;letter-spacing:.14em;color:#d6b25e;margin-bottom:3px}
 
 /* ============ 4. paper — ورد مجفّف ============ */
-.cv-paper{min-height:660px;padding:34px 24px 28px;background:linear-gradient(165deg,#fdf9f0,#f4e9d3 52%,#e6d5b4);color:#3a2a16;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-paper{min-height:660px;padding:26px 24px 24px;background:linear-gradient(165deg,#fdf9f0,#f4e9d3 52%,#e6d5b4);color:#3a2a16;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .cv-paper:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(150,120,80,.17) 1px,transparent 1px);background-size:4px 4px;opacity:.5}
 .cv-paper .deckle{position:absolute;inset:12px;border:1px solid rgba(160,130,90,.42);box-shadow:inset 0 0 44px rgba(160,130,90,.14);pointer-events:none}
 .cv-paper .sprig{position:absolute;width:130px;height:210px;pointer-events:none;opacity:.9}
@@ -131,16 +131,16 @@ a{color:inherit;text-decoration:none}
 .cv-paper .sprig .stem{position:absolute;top:34px;left:64px;width:1.5px;height:150px;background:linear-gradient(#b3a179,#8d7a55);transform:rotate(-7deg);border-radius:2px}
 .cv-paper .sprig .pet{position:absolute;border-radius:60% 40% 55% 45%;background:radial-gradient(circle at 34% 28%,#d7bb8f,#a5854f 72%)}
 .cv-paper .sprig .bud{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#e2cba6,#9a7a4a)}
-.cv-paper .snap{position:relative;width:208px;padding:9px 9px 30px;background:#fffdf8;box-shadow:0 16px 32px rgba(90,70,40,.26),inset 0 0 0 1px rgba(200,180,150,.5);transform:rotate(-2.4deg);margin-bottom:18px}
+.cv-paper .snap{position:relative;width:214px;padding:9px 9px 30px;background:#fffdf8;box-shadow:0 16px 32px rgba(90,70,40,.3),inset 0 0 0 1px rgba(200,180,150,.55);transform:rotate(-2.4deg);margin-bottom:12px}
 .cv-paper .snap img{width:100%;aspect-ratio:1/1.06;object-fit:cover;filter:saturate(.82) sepia(.16) contrast(1.02)}
 .cv-paper .snap span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:8.5px;color:#a08c68;font-family:'Aref Ruqaa',serif}
 .cv-paper .snap .tape{position:absolute;width:46px;height:15px;background:rgba(228,211,172,.8);box-shadow:0 1px 3px rgba(120,90,50,.22)}
 .cv-paper .snap .tape.a{top:-8px;right:-10px;transform:rotate(24deg)}
 .cv-paper .snap .tape.b{bottom:16px;left:-15px;transform:rotate(-38deg)}
-.cv-paper .nm{font-size:47px;color:#2e1f0d;line-height:1.42;text-shadow:0 1px 0 #fff,0 10px 26px rgba(110,80,40,.22)}
+.cv-paper .nm{font-size:46px;font-weight:700;color:#1c1105;line-height:1.38;text-shadow:0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(90,60,25,.3)}
 .cv-paper .nm i{color:#a9762f;font-size:23px}
-.cv-paper .rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,#c3a97f,transparent);margin:13px auto}
-.cv-paper .sealw{width:40px;height:40px;border-radius:50%;border:1px solid rgba(150,110,60,.5);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:16px;color:#8a6a3a;margin-top:14px;transform:rotate(-7deg)}
+.cv-paper .rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,#b09262,transparent);margin:9px auto}
+.cv-paper .sealw{width:36px;height:36px;border-radius:50%;border:1px solid rgba(150,110,60,.5);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:16px;color:#7a5a2c;margin-top:10px;transform:rotate(-7deg)}
 .cv-paper .sign{margin-top:9px;font-size:12px;opacity:.72;font-family:'Aref Ruqaa',serif}
 
 /* ============ 5. window — مشربية ============ */
@@ -234,6 +234,77 @@ a{color:inherit;text-decoration:none}
 .cv-book .ball{position:absolute;top:-16px;right:16px;display:flex;gap:5px}
 .cv-book .ball i{display:block;width:13px;height:16px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 34% 28%,#f2c7a2,#b8532f);box-shadow:0 2px 5px rgba(0,0,0,.25)}
 
+/* ============ 11. palace — قصر عاجي ============ */
+.cv-palace{min-height:640px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#fbf6ec}
+.cv-palace .ph{position:absolute;inset:0}
+.cv-palace .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:brightness(.95) saturate(.92)}
+.cv-palace .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,246,236,.15) 0%,rgba(251,246,236,.55) 46%,#fbf6ec 74%)}
+.cv-palace .inner{position:relative;z-index:3;width:100%;padding:0 26px 42px;text-align:center}
+.cv-palace .inner:before{content:"";position:absolute;inset:14px 18px 26px;border:1px solid rgba(168,134,63,.5);pointer-events:none}
+.cv-palace .inner:after{content:"";position:absolute;inset:19px 23px 31px;border:1px solid rgba(168,134,63,.24);pointer-events:none}
+.cv-palace .ey2{font-size:9px;letter-spacing:.3em;color:#a8863f;margin-bottom:10px}
+.cv-palace .nm{color:#2f2210;font-size:44px}
+.cv-palace .rule2{width:60px;height:1px;background:#c3a76a;margin:12px auto}
+.cv-palace .dt{color:#5b4a30;opacity:1}
+.cv-palace .vnu{font-size:10.5px;color:#6d5a3a;margin-top:9px;letter-spacing:.05em}
+
+/* ============ 12. nile — ليل النيل ============ */
+.cv-nile{min-height:650px;padding:56px 24px 40px;background:radial-gradient(120% 80% at 50% 0%,#0d3b42,#062a30 60%,#03191d);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-nile .band{position:relative;width:100%;max-width:330px;height:300px;overflow:hidden;border-radius:120px 120px 6px 6px;box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(201,164,76,.5)}
+.cv-nile .band img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cv-nile .wv{position:absolute;left:0;right:0;height:46px;background:repeating-linear-gradient(180deg,rgba(201,164,76,.5) 0 1px,transparent 1px 9px);opacity:.5}
+.cv-nile .wv.top{top:14px}.cv-nile .wv.bot{bottom:118px}
+.cv-nile .cap{position:relative;z-index:3;margin-top:22px}
+.cv-nile .nm{color:#f4f8f2;font-size:42px}
+.cv-nile .ey{color:#c9a44c}
+.cv-nile .vnu{font-size:10.5px;color:#a9c9c2;margin-top:9px}
+
+/* ============ 13. split — عود ومسك ============ */
+.cv-split{min-height:650px;display:flex;background:#1a1008;position:relative;overflow:hidden}
+.cv-split .ph{width:46%;position:relative}
+.cv-split .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:sepia(.22) contrast(1.04)}
+.cv-split .pane{width:54%;padding:34px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-right:1px solid rgba(195,154,90,.35);background:linear-gradient(180deg,#22160b,#150d06)}
+.cv-split .vr{width:1px;height:64px;background:linear-gradient(transparent,#c39a5a);margin-bottom:16px}
+.cv-split .nm{font-size:34px;color:#f4e8ce;line-height:1.45}
+.cv-split .orn2{color:#c39a5a;font-size:11px;letter-spacing:.4em;margin:12px 0 2px}
+.cv-split .vnu{font-size:9.5px;color:#cbb48c;margin-top:9px;line-height:1.9}
+
+/* ============ 14. circle — زنبق ============ */
+.cv-circle{min-height:650px;padding:44px 26px 38px;background:radial-gradient(120% 80% at 50% 0%,#ffffff,#f2f6ee 60%,#e6eee0);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-circle .disc{width:236px;height:236px;border-radius:50%;overflow:hidden;border:7px solid #fff;box-shadow:0 18px 40px rgba(60,80,50,.22),0 0 0 1px rgba(93,122,78,.35)}
+.cv-circle .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cv-circle .brn{position:absolute;width:120px;height:300px;border-radius:50%;border:1px solid rgba(93,122,78,.32);top:-30px}
+.cv-circle .brn.l{left:-34px;transform:rotate(14deg)}.cv-circle .brn.r{right:-34px;transform:rotate(-14deg)}
+.cv-circle .brn:before,.cv-circle .brn:after{content:"";position:absolute;width:9px;height:5px;border-radius:50%;background:rgba(93,122,78,.3)}
+.cv-circle .brn:before{top:70px;left:18px}.cv-circle .brn:after{top:150px;right:14px}
+.cv-circle .cap{margin-top:22px;position:relative;z-index:3}
+.cv-circle .nm{color:#1d2c1a;font-size:42px}
+.cv-circle .rule2{width:54px;height:1px;background:#9db28c;margin:12px auto}
+.cv-circle .vnu{font-size:10.5px;color:#4e6442;margin-top:9px}
+
+/* ============ 15. marble — مرمر ============ */
+.cv-marble{min-height:650px;padding:34px 26px 40px;background:linear-gradient(150deg,#fbfaf7,#eceae4 46%,#dedbd3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-marble:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,transparent 0 26px,rgba(120,116,108,.06) 26px 27px),repeating-linear-gradient(64deg,transparent 0 44px,rgba(120,116,108,.05) 44px 45px)}
+.cv-marble .fr{position:absolute;inset:20px;pointer-events:none}
+.cv-marble .fr span{position:absolute;background:#1e1c19}
+.cv-marble .fr span:first-child{left:0;top:0;width:1px;height:100%}
+.cv-marble .fr span:last-child{left:0;bottom:0;width:100%;height:1px}
+.cv-marble .archo{position:absolute;width:250px;height:330px;border:1px solid rgba(30,28,25,.35);border-radius:125px 125px 0 0;top:58px}
+.cv-marble .cap{position:relative;z-index:3;margin-top:96px}
+.cv-marble .nm{font-family:'Reem Kufi',sans-serif;color:#141311;font-size:40px;letter-spacing:.02em}
+.cv-marble .ey{color:#7d766a;letter-spacing:.34em}
+.cv-marble .vnu{font-size:10.5px;color:#57534b;margin-top:9px;letter-spacing:.08em}
+
+/* ============ 16. crown — تاج ============ */
+.cv-crown{min-height:650px;padding:40px 26px 40px;background:radial-gradient(120% 80% at 50% 6%,#0a3a30,#04231d 58%,#021512);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.cv-crown .crn{position:relative;z-index:3;color:#d4af57;font-size:30px;margin-bottom:12px;text-shadow:0 0 26px rgba(212,175,87,.5)}
+.cv-crown .mh{position:relative;width:210px;height:280px;border-radius:110px 110px 8px 8px;overflow:hidden;box-shadow:0 20px 46px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,87,.45),0 0 0 6px rgba(212,175,87,.1)}
+.cv-crown .mh img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cv-crown .cap{position:relative;z-index:3;margin-top:20px}
+.cv-crown .nm{color:#f6ecd0;font-size:40px}
+.cv-crown .orn2{color:#d4af57;font-size:12px;letter-spacing:.3em;margin:10px 0 2px}
+.cv-crown .vnu{font-size:10.5px;color:#bcd6c8;margin-top:9px}
+
 /* ============ opener v2 — card + design-specific reveal ============ */
 .op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
 .op .art{position:absolute;inset:0;background-size:cover;background-position:50% 38%;filter:blur(6px) brightness(.5);transform:scale(1.06)}
@@ -290,6 +361,48 @@ a{color:inherit;text-decoration:none}
 /* iris */
 .op .iris{position:absolute;inset:0;z-index:3;background:#080706;clip-path:circle(150% at 50% 50%);transition:clip-path 1.15s cubic-bezier(.6,0,.2,1)}
 .op.go .iris{clip-path:circle(6% at 50% 50%)}
+/* fan — كروت بتتفتح زي المروحة */
+.op .fc{position:absolute;top:50%;left:50%;width:min(302px,74vw);height:min(420px,58vh);border-radius:5px;z-index:2;
+ background:linear-gradient(160deg,#f8efda,#e3d3b2);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(140,110,60,.35);
+ transform:translate(-50%,-50%) rotate(0);transition:transform .95s cubic-bezier(.6,0,.2,1),opacity .8s ease .2s}
+.op.go .fc.a{transform:translate(-50%,-50%) rotate(-24deg) translateY(-42vh);opacity:0}
+.op.go .fc.b{transform:translate(-50%,-50%) rotate(-12deg) translateY(-42vh);opacity:0}
+.op.go .fc.c{transform:translate(-50%,-50%) rotate(12deg) translateY(-42vh);opacity:0}
+.op.go .fc.d{transform:translate(-50%,-50%) rotate(24deg) translateY(-42vh);opacity:0}
+/* silk — ستارة حرير بتتزحلق */
+.op .sk{position:absolute;top:0;bottom:0;width:51%;z-index:3;transition:transform 1.15s cubic-bezier(.7,0,.3,1)}
+.op .sk.l{right:0;background:linear-gradient(100deg,#f7edd6,#e6d5b0 46%,#cbb489);box-shadow:-6px 0 34px rgba(0,0,0,.35)}
+.op .sk.r{left:0;background:linear-gradient(260deg,#f7edd6,#e6d5b0 46%,#cbb489);box-shadow:6px 0 34px rgba(0,0,0,.35)}
+.op .sk:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(96deg,rgba(255,255,255,.4) 0 2px,transparent 2px 22px);opacity:.6}
+.op.go .sk.l{transform:translateX(102%)}
+.op.go .sk.r{transform:translateX(-102%)}
+/* bloom — ورق بيتفتّح */
+.op .bl{position:absolute;top:50%;left:50%;width:150px;height:230px;border-radius:50% 50% 48% 48%;z-index:3;
+ background:linear-gradient(160deg,#f3f8ee,#cfe0c4);box-shadow:0 10px 30px rgba(0,0,0,.3);
+ transform:translate(-50%,-50%) scale(.4) rotate(0);transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .8s ease .3s}
+.op.go .bl{opacity:0}
+.op.go .bl:nth-child(1){transform:translate(-50%,-50%) rotate(-52deg) translateY(-46vh) scale(1.1)}
+.op.go .bl:nth-child(2){transform:translate(-50%,-50%) rotate(-26deg) translateY(-46vh) scale(1.1)}
+.op.go .bl:nth-child(3){transform:translate(-50%,-50%) rotate(0deg) translateY(-46vh) scale(1.1)}
+.op.go .bl:nth-child(4){transform:translate(-50%,-50%) rotate(26deg) translateY(-46vh) scale(1.1)}
+.op.go .bl:nth-child(5){transform:translate(-50%,-50%) rotate(52deg) translateY(-46vh) scale(1.1)}
+/* gates — بوابتين حديد */
+.op .gt{position:absolute;top:0;bottom:0;width:51%;z-index:3;transition:transform 1.05s cubic-bezier(.7,0,.3,1)}
+.op .gt.l{right:0;transform-origin:right center;background:linear-gradient(90deg,#16181a,#2a2d31 55%,#101214)}
+.op .gt.r{left:0;transform-origin:left center;background:linear-gradient(270deg,#16181a,#2a2d31 55%,#101214)}
+.op .gt:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(212,175,87,.5) 0 3px,transparent 3px 30px)}
+.op.go .gt.l{transform:perspective(1200px) rotateY(-104deg)}
+.op.go .gt.r{transform:perspective(1200px) rotateY(104deg)}
+/* sparks — شعاع بيتفتح */
+.op .spk{position:absolute;top:50%;left:50%;width:150vmax;height:150vmax;z-index:3;transform:translate(-50%,-50%);
+ background:repeating-conic-gradient(from 0deg,rgba(212,175,87,.95) 0 3deg,rgba(6,32,26,.98) 3deg 12deg);
+ transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .9s}
+.op.go .spk{transform:translate(-50%,-50%) rotate(26deg) scale(.02);opacity:0}
+/* ribbon — شريط ساتان */
+.op .rbn{position:absolute;top:-30%;left:-30%;width:160%;height:160%;z-index:4;
+ background:linear-gradient(105deg,#f2e2bc 0 34%,#d9bf85 34% 52%,#f2e2bc 52% 100%);
+ box-shadow:0 20px 60px rgba(0,0,0,.4);transform:rotate(-14deg);transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .9s}
+.op.go .rbn{transform:rotate(-14deg) translateY(-140%);opacity:.2}
 /* petals / bubbles / lanterns */
 .op .petal{position:absolute;width:11px;height:11px;border-radius:50% 50% 50% 0;background:#c9a06a;z-index:6;animation:fall 5.5s linear infinite;opacity:.9}
 @keyframes fall{0%{transform:translateY(-60px) rotate(0);opacity:0}15%{opacity:.95}100%{transform:translateY(105vh) rotate(340deg);opacity:0}}
@@ -407,7 +520,38 @@ var DES = [
   { id:'moghamra', nm:'كتاب مغامراتنا', cat:'اجمد اشكال', price:500, lay:'book', cov:'page', body:'chapters',
     p:{bg:'#e6d3ac', ink:'#4a2f1c', ac:'#c0563c', sf:'rgba(192,86,60,.08)', line:'rgba(90,58,34,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hero',
-    tag:'دعوة فرح', note:'كتاب مخيط وبالونات وصفحة بتتقلب' }
+    tag:'دعوة فرح', note:'كتاب مخيط وبالونات وصفحة بتتقلب' },
+
+  /* ===== دفعة كلاسيك — ١ ===== */
+  { id:'ivory', nm:'قصر عاجي', cat:'كلاسيك', price:279, lay:'palace', cov:'curtain', body:'cards',
+    p:{bg:'#fbf6ec', ink:'#3b2b18', ac:'#a8863f', sf:'rgba(168,134,63,.08)', line:'rgba(120,95,50,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hall',
+    tag:'دعوة فرح', note:'صورة كاملة وش curtain ستان' },
+
+  { id:'nile', nm:'ليل النيل', cat:'كلاسيك', price:279, lay:'nile', cov:'fan', body:'cards',
+    p:{bg:'#062a30', ink:'#eaf7f4', ac:'#c9a44c', sf:'rgba(201,164,76,.1)', line:'rgba(201,164,76,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'arch',
+    tag:'دعوة فرح', note:'شريط صورة بموج نيل وكروت بتتفتح' },
+
+  { id:'oud', nm:'عود ومسك', cat:'كلاسيك', price:279, lay:'split', cov:'silk', body:'letters',
+    p:{bg:'#1a1008', ink:'#f0e2c8', ac:'#c39a5a', sf:'rgba(195,154,90,.09)', line:'rgba(195,154,90,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
+    tag:'دعوة فرح', note:'نص الصفحة مقسوم وحرير بيتزحلق' },
+
+  { id:'lily', nm:'زنبق', cat:'كلاسيك', price:279, lay:'circle', cov:'bloom', body:'cards',
+    p:{bg:'#f8faf6', ink:'#22321f', ac:'#5d7a4e', sf:'rgba(93,122,78,.08)', line:'rgba(93,122,78,.22)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'couple',
+    tag:'دعوة فرح', note:'دائرة صورة وفروع زنبق وورق بيتفتّح' },
+
+  { id:'marmar', nm:'مرمر', cat:'كلاسيك', price:279, lay:'marble', cov:'gates', body:'cards',
+    p:{bg:'#f4f2ee', ink:'#1e1c19', ac:'#8b8377', sf:'rgba(139,131,119,.1)', line:'rgba(90,86,78,.26)'},
+    fd:"'Reem Kufi',sans-serif", fb:"'IBM Plex Sans Arabic',sans-serif", img:'arch',
+    tag:'دعوة فرح', note:'مرمر وأسود وأبيض وبوابتين حديد' },
+
+  { id:'taj', nm:'تاج', cat:'كلاسيك', price:279, lay:'crown', cov:'sparks', body:'stubs',
+    p:{bg:'#04231d', ink:'#f2e7c9', ac:'#d4af57', sf:'rgba(212,175,87,.1)', line:'rgba(212,175,87,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'hands',
+    tag:'دعوة فرح', note:'أخضر زمردي وتاج ذهبي وشعاع بيتفتح' }
 ];
 
 var DATA = {
@@ -501,6 +645,25 @@ function renderCover(d){
       '<div class="cov"><span class="ribbon"></span><div class="ball"><i></i><i></i><i></i></div>' +
       '<div class="snap"><img src="' + img + '" alt=""></div>' + nm +
       '<div class="lab2">كتاب مغامراتنا</div>' + dt + '</div></div>';
+    case 'palace': return '<div class="cv cv-palace"><div class="ph"><img src="' + img + '" alt=""></div><div class="wash"></div>' +
+      '<div class="inner"><div class="ey2">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
+      '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'nile': return '<div class="cv cv-nile"><div class="wv top"></div>' +
+      '<div class="band"><img src="' + img + '" alt=""></div><div class="wv bot"></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'split': return '<div class="cv cv-split"><div class="ph"><img src="' + img + '" alt=""></div>' +
+      '<div class="pane"><div class="vr"></div><div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '</div>' +
+      '<div class="orn2">✦ ✦ ✦</div><div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'circle': return '<div class="cv cv-circle"><div class="brn l"></div><div class="brn r"></div>' +
+      '<div class="disc"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
+      '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'marble': return '<div class="cv cv-marble"><div class="fr"><span></span><span></span></div>' +
+      '<div class="archo"></div><div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt +
+      '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'crown': return '<div class="cv cv-crown"><div class="crn">♛</div>' +
+      '<div class="mh"><img src="' + img + '" alt=""></div>' +
+      '<div class="cap">' + nm + '<div class="orn2">✦</div>' + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
   }
   return '<div class="cv">' + nm + '</div>';
 }
@@ -551,6 +714,12 @@ function renderOpener(d){
     '<div class="orn">✦</div>' +
     '<div class="odt">' + DATA.day + ' · ' + DATA.arDate + '<br>' + DATA.time + '</div></div>';
   if (d.cov === 'curtain') inner = '<div class="cur l"></div><div class="cur r"></div>';
+  else if (d.cov === 'fan') inner = '<div class="fc a"></div><div class="fc b"></div><div class="fc c"></div><div class="fc d"></div>';
+  else if (d.cov === 'silk') inner = '<div class="sk l"></div><div class="sk r"></div>';
+  else if (d.cov === 'bloom') inner = '<div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div><div class="bl"></div>';
+  else if (d.cov === 'gates') inner = '<div class="gt l"></div><div class="gt r"></div>';
+  else if (d.cov === 'sparks') inner = '<div class="spk"></div>';
+  else if (d.cov === 'ribbon') inner = '<div class="rbn"></div>';
   else if (d.cov === 'envelope') inner = '<div class="envwrap"><div class="envback"></div><div class="envfront"></div><div class="envseal">✦</div><div class="flap"></div></div>';
   else if (d.cov === 'shutter') inner = '<div class="shut"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   else if (d.cov === 'iris') inner = '<div class="iris"></div>';
