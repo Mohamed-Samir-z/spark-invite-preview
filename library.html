@@ -2456,7 +2456,7 @@ function renderCat(){
   var gridEl = document.getElementById('grid');
   var allCards = Array.prototype.slice.call(gridEl.children);
   var activeCat = 'الكل';
-  if (window.autoAnimate && gridEl) autoAnimate(gridEl, { duration: 260, easing: 'ease-out' });
+  if (window.__aa && gridEl) { try { window.__aa(gridEl, { duration: 260, easing: 'ease-out' }); } catch (e) {} }
   function applyView(){
     var q = (sq && sq.value || '').trim();
     allCards.forEach(function(card){
@@ -2565,7 +2565,11 @@ document.addEventListener('click', function(e){
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@formkit/auto-animate@0.8.2/index.min.js"></script>
+<script type="module">
+import autoAnimate from 'https://cdn.jsdelivr.net/npm/@formkit/auto-animate@0.8.2/index.min.js';
+window.__aa = autoAnimate;
+try { document.querySelectorAll('#grid').forEach(function(g){ autoAnimate(g, {duration: 260, easing: 'ease-out'}); }); } catch (e) {}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" onload="if(window.lucide){try{lucide.createIcons();document.documentElement.classList.add('has-icons');}catch(e){}}"></script>
 </body>
 </html>
