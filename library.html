@@ -253,7 +253,7 @@ a{color:inherit;text-decoration:none}
 .cv-nile .band{position:relative;width:100%;max-width:330px;height:300px;overflow:hidden;border-radius:120px 120px 6px 6px;box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(201,164,76,.5)}
 .cv-nile .band img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .cv-nile .wv{position:absolute;left:0;right:0;height:46px;background:repeating-linear-gradient(180deg,rgba(201,164,76,.5) 0 1px,transparent 1px 9px);opacity:.5}
-.cv-nile .wv.top{top:14px}.cv-nile .wv.bot{bottom:118px}
+.cv-nile .wv.top{display:none}.cv-nile .wv.bot{bottom:132px}
 .cv-nile .cap{position:relative;z-index:3;margin-top:22px}
 .cv-nile .nm{color:#f4f8f2;font-size:42px}
 .cv-nile .ey{color:#c9a44c}
@@ -289,8 +289,9 @@ a{color:inherit;text-decoration:none}
 .cv-marble .fr span{position:absolute;background:#1e1c19}
 .cv-marble .fr span:first-child{left:0;top:0;width:1px;height:100%}
 .cv-marble .fr span:last-child{left:0;bottom:0;width:100%;height:1px}
-.cv-marble .archo{position:absolute;width:250px;height:330px;border:1px solid rgba(30,28,25,.35);border-radius:125px 125px 0 0;top:58px}
-.cv-marble .cap{position:relative;z-index:3;margin-top:96px}
+.cv-marble .archo{position:relative;width:232px;height:296px;border:1px solid rgba(30,28,25,.35);border-radius:116px 116px 0 0;overflow:hidden;box-shadow:0 18px 40px rgba(60,58,52,.18)}
+.cv-marble .archo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:grayscale(.42) contrast(1.06) brightness(1.02)}
+.cv-marble .cap{position:relative;z-index:3;margin-top:24px}
 .cv-marble .nm{font-family:'Reem Kufi',sans-serif;color:#141311;font-size:40px;letter-spacing:.02em}
 .cv-marble .ey{color:#7d766a;letter-spacing:.34em}
 .cv-marble .vnu{font-size:10.5px;color:#57534b;margin-top:9px;letter-spacing:.08em}
@@ -659,7 +660,7 @@ function renderCover(d){
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + '<div class="rule2"></div>' + dt +
       '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'marble': return '<div class="cv cv-marble"><div class="fr"><span></span><span></span></div>' +
-      '<div class="archo"></div><div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt +
+      '<div class="archo"><img src="' + img + '" alt=""></div><div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt +
       '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'crown': return '<div class="cv cv-crown"><div class="crn">♛</div>' +
       '<div class="mh"><img src="' + img + '" alt=""></div>' +
