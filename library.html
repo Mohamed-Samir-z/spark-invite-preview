@@ -1002,14 +1002,15 @@ a{color:inherit;text-decoration:none}
 
 /* ============ 60. polaroid — بولارويد ============ */
 .cv-plr{min-height:672px;padding:34px 22px 40px;background:linear-gradient(160deg,#f3efe7,#e7dfd1 60%,#ddd2c0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
-.cv-plr .stack{position:relative;z-index:2;width:236px;height:290px;margin-bottom:8px}
-.cv-plr .card{position:absolute;inset:0;background:#fff;padding:11px 11px 34px;box-shadow:0 16px 36px rgba(90,70,50,.26)}
+.cv-plr .stack{position:relative;z-index:2;width:236px;height:300px;margin-bottom:8px}
+.cv-plr .card{position:absolute;left:0;top:0;width:196px;height:250px;background:#fff;padding:10px 10px 30px;box-shadow:0 16px 34px rgba(90,70,50,.28);transform-origin:50% 120%}
 .cv-plr .card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-.cv-plr .card:nth-child(1){transform:rotate(-11deg) translate(-26px,12px);filter:brightness(.92) saturate(.85)}
-.cv-plr .card:nth-child(1) img,.cv-plr .card:nth-child(2) img{filter:grayscale(.35) brightness(.9)}
-.cv-plr .card:nth-child(2){transform:rotate(7deg) translate(24px,-8px);filter:brightness(.96)}
-.cv-plr .card:nth-child(3){transform:rotate(-1.5deg);animation:plrSway 7s ease-in-out infinite}
-@keyframes plrSway{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.2deg) translateY(-7px)}}
+.cv-plr .card:nth-child(1){left:2px;top:34px;transform:rotate(-15deg)}
+.cv-plr .card:nth-child(2){left:38px;top:16px;transform:rotate(-2deg)}
+.cv-plr .card:nth-child(1) img,.cv-plr .card:nth-child(2) img{filter:grayscale(.3) brightness(.92)}
+.cv-plr .card:nth-child(2){z-index:2}
+.cv-plr .card:nth-child(3){left:20px;top:0;z-index:3;transform:rotate(11deg);animation:plrSway 7s ease-in-out infinite}
+@keyframes plrSway{0%,100%{transform:rotate(11deg) translateY(0)}50%{transform:rotate(8deg) translateY(-7px)}}
 .cv-plr .cap{position:relative;z-index:3;margin-top:22px}
 .cv-plr .ey{color:#8a7256;letter-spacing:.3em}
 .cv-plr .nm{color:#3f3427}
@@ -1036,7 +1037,7 @@ a{color:inherit;text-decoration:none}
 .cv-cut .slice{position:absolute;left:44px;bottom:22px;width:150px;height:132px;clip-path:polygon(0 100%,100% 100%,100% 0);background:linear-gradient(180deg,#f9c6d7 0 18%,#fff0f5 18% 26%,#f3a7c0 26% 56%,#fff0f5 56% 64%,#ee98b4 64% 100%);filter:drop-shadow(0 16px 22px rgba(190,110,140,.3))}
 .cv-cut .slice:after{content:'';position:absolute;right:0;top:0;width:100%;height:14px;background:#fde3ec;clip-path:polygon(100% 0,100% 100%,0 100%)}
 .cv-cut .frost{position:absolute;left:44px;bottom:150px;width:150px;height:12px;border-radius:50%;background:#fde3ec;box-shadow:0 2px 0 rgba(226,104,63,.35)}
-.cv-cut .cherry{position:absolute;left:96px;top:2px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c62b4a);box-shadow:0 3px 8px rgba(150,20,50,.35);animation:cherryB 4.2s ease-in-out infinite}
+.cv-cut .cherry{position:absolute;left:150px;top:124px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c62b4a);box-shadow:0 3px 8px rgba(150,20,50,.35);animation:cherryB 4.2s ease-in-out infinite}
 @keyframes cherryB{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .cv-cut .plate:after{content:'';position:absolute;left:6px;right:6px;bottom:0;height:16px;border-radius:50%;background:rgba(190,140,110,.28);filter:blur(3px)}
 .cv-cut .cap{position:relative;z-index:3;margin-top:14px}
@@ -1084,6 +1085,61 @@ a{color:inherit;text-decoration:none}
 .cv-rbn2 .nm{color:#f6efdc}
 .cv-rbn2 .dt{color:#cfc6ae}
 .cv-rbn2 .vnu{font-size:10.5px;color:#9d978a;margin-top:9px}
+
+
+/* ============ 66. photowall — حيطة صور ============ */
+.cv-pwl{min-height:672px;padding:34px 22px 40px;background:linear-gradient(170deg,#141018,#0b0810 62%,#060409);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-pwl .wall{position:relative;z-index:2;width:262px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.cv-pwl .wall img{width:100%;height:104px;object-fit:cover;border-radius:3px;opacity:.92;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.cv-pwl .wall img:nth-child(1){animation:pwIn 9s ease-in-out infinite}
+.cv-pwl .wall img:nth-child(2){animation:pwIn 9s ease-in-out -2.2s infinite}
+.cv-pwl .wall img:nth-child(3){animation:pwIn 9s ease-in-out -4.4s infinite}
+.cv-pwl .wall img:nth-child(4){animation:pwIn 9s ease-in-out -6.6s infinite}
+@keyframes pwIn{0%,100%{filter:brightness(.75)}50%{filter:brightness(1.05)}}
+.cv-pwl .cap{position:relative;z-index:3}
+.cv-pwl .ey{color:#c9a0dc;letter-spacing:.3em}
+.cv-pwl .nm{color:#f7f2ff}
+.cv-pwl .dt{color:#cfc4e2}
+.cv-pwl .vnu{font-size:10.5px;color:#9a90b2;margin-top:9px}
+
+/* ============ 67. neonbd — نيون عيد ============ */
+.cv-nnb{min-height:672px;padding:34px 22px 40px;background:radial-gradient(70% 50% at 50% 34%,#241a33,#100a1a 62%,#050308);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-nnb .tube{position:absolute;left:50%;top:30%;width:250px;height:120px;margin-left:-125px;border:3px solid #ff5f9e;border-radius:16px;box-shadow:0 0 18px #ff5f9e,0 0 46px rgba(255,95,158,.6),inset 0 0 22px rgba(255,95,158,.5);animation:neonPulse 3.4s ease-in-out infinite}
+.cv-nnb .tube:after{content:'';position:absolute;inset:8px;border:2px solid #7ee8ff;border-radius:11px;box-shadow:0 0 14px #7ee8ff,inset 0 0 16px rgba(126,232,255,.5);opacity:.85}
+@keyframes neonPulse{0%,100%{opacity:.86}48%{opacity:1}52%{opacity:.62}}
+.cv-nnb .agebig{position:relative;z-index:2;font-family:'Aref Ruqaa',serif;font-size:96px;line-height:1;color:#fff;text-shadow:0 0 10px #ff5f9e,0 0 30px rgba(255,95,158,.85),0 0 60px rgba(255,95,158,.5);margin:44px 0 8px}
+.cv-nnb .cap{position:relative;z-index:3;margin-top:10px}
+.cv-nnb .ey{color:#7ee8ff;letter-spacing:.3em}
+.cv-nnb .nm{color:#fff;text-shadow:0 0 14px rgba(255,95,158,.8)}
+.cv-nnb .dt{color:#e3d6ef}
+.cv-nnb .vnu{font-size:10.5px;color:#a695bd;margin-top:9px}
+
+/* ============ 68. ticketbd — تذكرة عيد ============ */
+.cv-tkb{min-height:672px;padding:34px 22px 40px;background:linear-gradient(160deg,#fdf7ec,#f7e9d2 62%,#eeddc0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-tkb .tk{position:relative;z-index:2;width:258px;background:#fffdf7;border:1px solid rgba(160,120,70,.35);border-radius:6px;box-shadow:0 20px 44px rgba(150,110,60,.26);overflow:hidden}
+.cv-tkb .tk .hd{background:#8c3a2e;color:#f8e8c8;padding:9px 0;font-size:9.5px;letter-spacing:.34em}
+.cv-tkb .tk .bd{padding:18px 16px 20px}
+.cv-tkb .tk .age{font-family:'Aref Ruqaa',serif;font-size:46px;color:#8c3a2e;line-height:1.1}
+.cv-tkb .tk .nm2{font-family:'Aref Ruqaa',serif;font-size:22px;color:#3a2416;margin-top:4px}
+.cv-tkb .tk .st{display:flex;justify-content:space-between;padding:10px 16px;border-top:1px dashed rgba(160,120,70,.45);font-size:9.5px;color:#6b4c2e;letter-spacing:.1em}
+.cv-tkb .tk .st b{font-weight:400;color:#8c3a2e}
+.cv-tkb .cap{position:relative;z-index:3;margin-top:22px}
+.cv-tkb .ey{color:#8c3a2e;letter-spacing:.3em}
+.cv-tkb .nm{color:#3a2416;font-size:30px}
+.cv-tkb .dt{color:#4f3620}
+.cv-tkb .vnu{font-size:10.5px;color:#6b4c2e;margin-top:9px}
+
+/* ============ 69. typebd — تايبوغرافي ============ */
+.cv-typb{min-height:672px;padding:40px 24px;background:#0f1412;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.cv-typb .l1{font-family:'Aref Ruqaa',serif;font-size:44px;line-height:1.5;color:#f3ede0}
+.cv-typb .l2{font-family:'Aref Ruqaa',serif;font-size:44px;line-height:1.5;color:#d9b263}
+.cv-typb .rule{width:64px;height:1px;background:rgba(217,178,99,.5);margin:22px 0}
+.cv-typb .age{font-size:11px;letter-spacing:.34em;color:#9db3a6}
+.cv-typb .cap{position:relative;z-index:3;margin-top:26px}
+.cv-typb .ey{color:#d9b263;letter-spacing:.3em}
+.cv-typb .nm{color:#f3ede0;font-size:32px}
+.cv-typb .dt{color:#c3cdc6}
+.cv-typb .vnu{font-size:10.5px;color:#8b9a90;margin-top:9px}
 
 /* ============ opener v2 — card + design-specific reveal ============ */
 .op{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:#0a0906}
@@ -1627,6 +1683,26 @@ var DES = [
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'table',
     tag:'دعوة فرح', note:'كريدت بيجري تحت الصورة' },
 
+  { id:'photowall', nm:'حيطة صور', cat:'عيد ميلاد', price:279, lay:'photowall', cov:'panel', body:'cards',
+    p:{bg:'#0b0810', ink:'#f7f2ff', ac:'#c9a0dc', sf:'rgba(201,160,220,.1)', line:'rgba(201,160,220,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'conf',
+    tag:'عيد ميلاد', note:'حيطة صور صغيرة بتنوّر بالدور' },
+
+  { id:'neonbd', nm:'نيون عيد', cat:'عيد ميلاد', price:749, lay:'neonbd', cov:'sparks', body:'bands',
+    p:{bg:'#100a1a', ink:'#fff', ac:'#ff5f9e', sf:'rgba(255,95,158,.1)', line:'rgba(255,95,158,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'bokeh',
+    tag:'عيد ميلاد', note:'برواز نيون بينبض على الرقم' },
+
+  { id:'ticketbd', nm:'تذكرة عيد', cat:'عيد ميلاد', price:279, lay:'ticketbd', cov:'panel', body:'stubs',
+    p:{bg:'#fdf7ec', ink:'#3a2416', ac:'#8c3a2e', sf:'rgba(140,58,46,.1)', line:'rgba(140,58,46,.26)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'spark',
+    tag:'عيد ميلاد', note:'تذكرة دخول للعيد' },
+
+  { id:'typebd', nm:'تايبوغرافي', cat:'عيد ميلاد', price:279, lay:'typebd', cov:'panel', body:'minimal',
+    p:{bg:'#0f1412', ink:'#f3ede0', ac:'#d9b263', sf:'rgba(217,178,99,.1)', line:'rgba(217,178,99,.24)'},
+    fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'spark',
+    tag:'عيد ميلاد', note:'تايبوغرافي كبير على خلفية غامقة' },
+
   { id:'cakecut', nm:'قطعة تورتة', cat:'عيد ميلاد', price:279, lay:'cakecut', cov:'bloom', body:'cards',
     p:{bg:'#fffdf8', ink:'#8f3a1e', ac:'#e2683f', sf:'rgba(226,104,63,.1)', line:'rgba(226,104,63,.24)'},
     fd:"'Aref Ruqaa',serif", fb:"'Noto Kufi Arabic',sans-serif", img:'conf',
@@ -2023,6 +2099,22 @@ function renderCoverCore(d){
         '<div class="roll"><div class="in">' + rl + rl + '</div></div>' +
         '<div class="vnu" style="position:relative;z-index:3;font-size:10.5px;color:#9a9a9a;margin-top:8px">' + DATA.venue + '</div></div>';
     }
+    case 'photowall': {
+      var wall = '';
+      var wkeys = ['conf','bokeh','balloon','spark'];
+      for (var wi = 0; wi < 4; wi++){ wall += '<img src="' + BIMG[wkeys[wi]] + '" alt="">'; }
+      return '<div class="cv cv-pwl"><div class="wall">' + wall + '</div>' +
+        '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    }
+    case 'neonbd': return '<div class="cv cv-nnb"><div class="tube"></div><div class="agebig">١٩</div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'ticketbd': return '<div class="cv cv-tkb"><div class="tk"><div class="hd">ADMIT ONE · عيد ميلاد</div>' +
+      '<div class="bd"><div class="age">١٩ سنة حلوة</div><div class="nm2">' + DATA.g + '</div></div>' +
+      '<div class="st"><span>' + DATA.day + ' ' + DATA.arDate + '</span><b>' + DATA.time + '</b></div></div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
+    case 'typebd': return '<div class="cv cv-typb"><div class="l1">كل سنة</div><div class="l2">وأنت طيب</div>' +
+      '<div class="rule"></div><div class="age">١٩ سنة حلوة</div>' +
+      '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'cakecut': return '<div class="cv cv-cut"><div class="plate"><div class="slice"></div><div class="cherry"></div></div>' +
       '<div class="cap"><div class="ey">' + d.tag + '</div>' + nm + dt + '<div class="vnu">' + DATA.venue + '</div></div></div>';
     case 'balloonb': {
