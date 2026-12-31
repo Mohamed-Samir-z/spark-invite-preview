@@ -159,6 +159,7 @@ var TABS = [
   ['designs','التصميمات'],
   ['effects','المؤثرات'],
   ['orders','الطلبات'],
+  ['rsvps','الحضور'],
   ['copy','النصوص والألوان']
 ];
 var cur = 'home';
@@ -197,6 +198,7 @@ function paint(){
   if (cur === 'designs') p.innerHTML = viewDesigns();
   if (cur === 'effects') p.innerHTML = viewEffects();
   if (cur === 'orders') { p.innerHTML = viewOrders(); loadOrders(); }
+  if (cur === 'rsvps') { p.innerHTML = viewRsvps(); loadRsvps(); }
   if (cur === 'copy') p.innerHTML = viewCopy();
   wire();
 }
@@ -272,6 +274,33 @@ function viewEffects(){
 
 function viewOrders(){
   return '<h2>الطلبات</h2><div class="hint">أحدث الطلبات من D1.</div><div id="orders"><div class="empty">جاري التحميل…</div></div>';
+}
+
+function viewRsvps(){
+  return '<h2>الحضور</h2><div class="hint">كل تأكيد حضور جاي من صفحات الدعوة، من D1.</div>' +
+    '<div class="kpi" id="rsum"></div><div id="rsvps"><div class="empty">جاري التحميل…</div></div>';
+}
+
+function loadRsvps(){
+  fetch(API + '/api/admin/rsvps?key=' + KEY + '&t=' + Date.now(), { cache:'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var rows = j.rsvps || [], sm = j.summary || {};
+      var sum = document.getElementById('rsum');
+      if (sum){
+        sum.innerHTML = [
+          ['حضر', sm.yes || 0], ['اعتذر', sm.no || 0], ['عدد الكراسي', sm.seats || 0], ['إجمالي الردود', sm.total || 0]
+        ].map(function(x){ return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
+      }
+      var el = document.getElementById('rsvps');
+      if (!rows.length){ el.innerHTML = '<div class="empty">مفيش ردود لسه.</div>'; return; }
+      el.innerHTML = '<table><thead><tr><th>#</th><th>الاسم</th><th>التصميم</th><th>الرد</th><th>العدد</th><th>الوقت</th></tr></thead><tbody>' +
+        rows.map(function(o, i){
+          return '<tr><td>' + (i + 1) + '</td><td>' + esc(o.name || '—') + '</td><td>' + esc(o.design_id || '—') + '</td><td>' +
+            (o.status === 'yes' ? 'حضر' : 'اعتذر') + '</td><td>' + esc(String(o.guests || 0)) + '</td><td>' + esc(o.created_at || '—') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    })
+    .catch(function(){ document.getElementById('rsvps').innerHTML = '<div class="empty">تعذر تحميل الردود.</div>'; });
 }
 
 function viewCopy(){
