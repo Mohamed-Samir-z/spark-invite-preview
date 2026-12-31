@@ -265,7 +265,7 @@ function renderFx(){
 }
 
 function openDesign(){
-  document.getElementById('pv').src = 'library.html?d=' + encodeURIComponent(S.design) + '&studio=1';
+  document.getElementById('pv').src = 'library.html?d=' + encodeURIComponent(S.design) + '&studio=1&v=' + Date.now();
   var d = DES.filter(function(x){ return x.id === S.design; })[0];
   document.getElementById('curName').textContent = d ? d.nm : '—';
 }
