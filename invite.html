@@ -158,6 +158,8 @@ body{padding-bottom:100px}
         <button type="button" data-v="yes">أيوه، جاي</button>
         <button type="button" data-v="no">مش هقدر</button>
       </div>
+      <input id="gname" type="text" maxlength="60" placeholder="اسمك" autocomplete="name"
+             style="width:100%;margin-top:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-family:inherit;font-size:13px">
       <div class="seats" id="seatsRow" hidden>
         <span style="font-size:12px">عدد الأفراد</span>
         <div class="st"><i data-step="-1">−</i><b id="seats" style="font-family:'Manrope',sans-serif">2</b><i data-step="1">+</i></div>
@@ -260,6 +262,7 @@ body{padding-bottom:100px}
   var API='https://spark-invite-preview.mo2868417.workers.dev';
   var apiGuest=null;
   if(gtok){ fetch(API+'/api/guest/'+encodeURIComponent(gtok)).then(function(r){return r.json()}).then(function(j){ if(j&&j.guest){ apiGuest=j.guest; document.getElementById('code').textContent=j.guest.code; drawQR(j.guest.code); me=me||{name:j.guest.name,status:j.guest.status,seats:j.guest.seats||2,id:null,token:gtok}; } }).catch(function(){}); }
+  try{ if(gtok){ var gne=document.getElementById('gname'); if(gne){ gne.hidden=true; gne.style.display='none'; } } }catch(e){}
   var all=SparkStore.get().guests||[];
   var me=null;
   if(gtok){ me=all.find(function(g){return String(g.id)===gtok;})||null; }
@@ -327,7 +330,20 @@ body{padding-bottom:100px}
         SparkToast('التأكيد اتحفظ على الجهاز بس');
       });
     }
-    if(!apiTok && doneMsg) doneMsg.textContent='سجلنا اختيارك على الجهاز ده. كارت الدخول بيوصلك على واتساب من العروسين.';
+    if(!apiTok && doneMsg){
+      var gne2=document.getElementById('gname');
+      var gnm=gne2?String(gne2.value||'').trim():'';
+      var gdn=''; try{ gdn=new URLSearchParams(location.search).get('d')||''; }catch(e){}
+      doneMsg.textContent='بنبعت تأكيدك...';
+      fetch(API+'/api/rsvp-public',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({name:gnm,status:v,guests:seats,designId:gdn})})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(j&&j.ok){ doneMsg.textContent='وصلنا تأكيدك ✓ العروسين هيشوفوه في لوحة التحكم.'; SparkToast('تم إرسال تأكيدك للعروسين'); }
+        else { doneMsg.textContent='سجلنا اختيارك على الجهاز ده، بس ماقدرناش نبعته. جرّب تاني بعد شوية.'; }
+      })
+      .catch(function(){ doneMsg.textContent='سجلنا اختيارك على الجهاز ده، بس ماقدرناش نبعته. جرّب تاني لما النت يرجع.'; });
+    }
     document.getElementById('done').hidden=false;
     document.getElementById('send').style.display='none';
     row.hidden=true;
