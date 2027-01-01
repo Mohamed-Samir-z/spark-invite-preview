@@ -386,7 +386,7 @@
   var API='https://spark-invite-preview.mo2868417.workers.dev';
   var PRICE={base:null,currency:'ج.م'};
   function loadPrice(){
-    fetch(API+'/api/settings?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    return fetch(API+'/api/settings?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       var st=(j&&j.settings)||{};
       if(typeof st.base==='number') PRICE.base=st.base;
       if(st.currency) PRICE.currency=st.currency;
@@ -525,6 +525,16 @@
       var msg=document.getElementById('omsg');
       if(!nm){ msg.textContent='اكتب اسمك الأول'; return; }
       if(ph.replace(/\D/g,'').length<8){ msg.textContent='رقم الواتساب ناقص'; return; }
+      if(!PRICE.base){
+        msg.textContent='بنجيب السعر…';
+        document.getElementById('osend').disabled=true;
+        loadPrice().then(function(){
+          document.getElementById('osend').disabled=false;
+          if(PRICE.base){ msg.textContent='السعر ظهر، دوس تاني'; }
+          else { msg.textContent='مش قادرين نجيب السعر دلوقتي. جرّب تاني بعد شوية، أو كلّمنا على واتساب.'; }
+        });
+        return;
+      }
       msg.textContent='بيتبعت…';
       var extras=['الموقع: '+v('slug'),'التاريخ: '+v('date')+' · '+v('time'),'المكان: '+v('venue'),'الدعوة: '+(v('tagline')||'')];
       fetch(API+'/api/order',{method:'POST',headers:{'content-type':'application/json'},
