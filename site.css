@@ -178,6 +178,7 @@ body{padding-bottom:52px}
 .bar{position:fixed;inset-inline:0;bottom:0;z-index:50;display:flex;gap:8px;align-items:center;
      padding:10px 14px 14px;background:color-mix(in srgb,var(--bg) 94%,transparent);
      border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+@media (min-width:720px){.bar{padding-inline:max(14px,calc((100% - 588px)/2))}}
 .bar .ic{width:44px;height:44px;border-radius:var(--r-sm);border:1px solid var(--line);
          display:flex;align-items:center;justify-content:center;flex:0 0 44px}
 .bar .go{flex:1;text-align:center;background:var(--ac);color:var(--ac-ink);font-weight:600;font-size:14px;
