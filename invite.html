@@ -79,6 +79,7 @@
 #cd > div > b{font-size:26px;line-height:1.1}
 body{padding-bottom:100px}
 </style>
+<script src="store.js"></script>
 </head>
 <body>
 
@@ -190,7 +191,7 @@ body{padding-bottom:100px}
     </div>
     <div class="voice"><div class="p">▶</div><div class="wv"><i style="height:6px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:17px"></i><i style="height:10px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:6px"></i><i style="height:11px"></i><i style="height:15px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:14px"></i><i style="height:7px"></i></div><div class="muted" style="font-size:9.5px;font-family:'Manrope',sans-serif">0:24</div></div>
     <div class="voice"><div class="p">▶</div><div class="wv"><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:6px"></i><i style="height:13px"></i><i style="height:17px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:15px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:6px"></i></div><div class="muted" style="font-size:9.5px;font-family:'Manrope',sans-serif">0:11</div></div>
-    <a class="btn ghost" href="#" onclick="SparkToast('رفع الصور وصوت الضيف يشتغل في النسخة المنشورة');return false" style="width:100%;margin-top:10px">ارفع صورة أو سيب رسالة بصوتك</a>
+    <div class="muted" style="width:100%;margin-top:10px;font-size:11.5px;text-align:center">صور المعازيم بتتجمّع من لينكات الدعوة الشخصية، وبتظهر هنا أول ما تنزل.</div>
   </section>
 
   <section class="sec">
@@ -271,9 +272,9 @@ body{padding-bottom:100px}
   /* per-guest personalisation: ?g=TOKEN */
   var params=new URLSearchParams(location.search);
   var gtok=params.get('g');
-  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var API='';
   var apiGuest=null;
-  if(gtok){ fetch(API+'/api/guest/'+encodeURIComponent(gtok)).then(function(r){return r.json()}).then(function(j){ if(j&&j.guest){ apiGuest=j.guest; document.getElementById('code').textContent=j.guest.code; drawQR(j.guest.code); me=me||{name:j.guest.name,status:j.guest.status,seats:j.guest.seats||2,id:null,token:gtok}; } }).catch(function(){}); }
+  if(gtok){ fetch(API+'/api/guest/'+encodeURIComponent(gtok)).then(function(r){return r.json()}).then(function(j){ if(j&&j.guest){ apiGuest=j.guest; document.getElementById('code').textContent=j.guest.code; drawQR(j.guest.code); me=me||{name:j.guest.name,status:j.guest.status,seats:j.guest.seats||2,id:null,token:gtok}; var hb=document.getElementById('hello'); if(hb&&j.guest.name){ hb.hidden=false; hb.innerHTML='أهلًا <b>'+j.guest.name+'</b> · الدعوة باسمك، والتأكيد بيتسجل على طول.'; } } }).catch(function(){}); }
   try{ if(gtok){ var gne=document.getElementById('gname'); if(gne){ gne.hidden=true; gne.style.display='none'; } } }catch(e){}
   var all=SparkStore.get().guests||[];
   var me=null;
@@ -517,6 +518,12 @@ body{padding-bottom:100px}
     if(ip0) o0=Object.assign({}, o0||{}, JSON.parse(ip0));
     var pl0={};
     ['groom','bride','tagline','date','time','venue','addr','note','rsvpd'].forEach(function(k){ if(o0&&o0[k]) pl0[k]=o0[k]; });
+    if(!pl0.groom||!pl0.bride){
+      pl0.groom=pl0.groom||'وليد'; pl0.bride=pl0.bride||'مريم';
+      pl0.tagline=pl0.tagline||'بنتشرف بدعوتكم';
+      pl0.date=pl0.date||'2027-04-12'; pl0.time=pl0.time||'20:00';
+      pl0.venue=pl0.venue||'قاعة البرج';
+    }
     if(pl0.groom&&pl0.bride){
       var cl=document.getElementById('cardLink');
       if(cl) cl.href='card.html?i='+encodeURIComponent(JSON.stringify(pl0));

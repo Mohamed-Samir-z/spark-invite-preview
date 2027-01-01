@@ -76,6 +76,24 @@ button.pri .fill{position:absolute;inset:0;width:0;background:rgba(255,255,255,.
 button.pri.done{background:var(--ok)}
 @media (prefers-reduced-motion: reduce){ .sw.sq{animation:none} .pill{transition:none} }
 </style>
+<script>
+/* مفتاح الأدمن بقى في هيدر x-admin-key بدل الـquery string */
+(function(){
+  var of = window.fetch;
+  window.fetch = function(u, o){
+    o = o || {};
+    var url = String(u);
+    if(url.indexOf('/api/') > -1){
+      url = url.replace(/([?&])key=[^&]*/g,'$1').replace(/[?&]$/,'');
+      var k = localStorage.getItem('spark.admin.key') || 'sparkdash2027';
+      var h = o.headers || {};
+      if(h instanceof Headers){ h.set('x-admin-key', k); } else { h = Object.assign({}, h, {'x-admin-key': k}); }
+      o.headers = h; u = url;
+    }
+    return of.call(this, u, o);
+  };
+})();
+</script>
 </head>
 <body>
 
@@ -87,7 +105,7 @@ button.pri.done{background:var(--ok)}
 <div class="wrap" id="app"></div>
 
 <script>
-var API = 'https://spark-invite-preview.mo2868417.workers.dev';
+var API = '';
 var KEY = 'sparkdash2027';
 var S = null, DESIGNS = [];
 
@@ -95,7 +113,7 @@ var FEAT_DEFS = [
   { k:'album', nm:'ألبوم اللحظات', price:'addImage' },
   { k:'voice', nm:'رسالة صوتية', price:'addAudio' },
   { k:'video', nm:'فيديو قصير', price:'addVideo' },
-  { k:'drive', nm:'تخزين على درايف', price:'driveStorage' },
+  { k:'drive', nm:'ألبوم صور إضافي', price:'driveStorage' },
   { k:'verse', nm:'الآية', price:null },
   { k:'count', nm:'العدّاد', price:null },
   { k:'program', nm:'برنامج اليوم', price:null },
@@ -201,14 +219,14 @@ function paint(){
   if (cur === 'designs') p.innerHTML = viewDesigns();
   if (cur === 'effects') p.innerHTML = viewEffects();
   if (cur === 'orders') { p.innerHTML = viewOrders(); loadOrders(); }
-  if (cur === 'rsvps') { p.innerHTML = viewRsvps(); loadRsvps(); }
+  if (cur === 'rsvps') { p.innerHTML = viewRsvps(); loadRsvps(); loadGuests(); loadLatestInvite(); }
   if (cur === 'copy') p.innerHTML = viewCopy();
   wire();
 }
 
 /* ---------- views ---------- */
 function viewHome(){
-  var t = (S.tiers || [0,0,0]);
+  var t = (S.tiers || [0,0,0,0]);
   var off = (S.designsOff || []).length;
   return '<h2>نظرة عامة</h2><div class="hint">كل الأرقام دي جاية من D1 مباشرة، وأي تعديل في التابات بيتحفظ فيها.</div>' +
     '<div class="kpi">' +
@@ -231,11 +249,12 @@ function viewPricing(){
       fld('addImage','ألبوم اللحظات (٥٠ صورة)', S.addImage) +
       fld('addAudio','رسالة صوتية', S.addAudio) +
       fld('addVideo','فيديو قصير', S.addVideo) +
-      fld('driveStorage','تخزين على درايف', S.driveStorage) +
+      fld('driveStorage','ألبوم صور إضافي', S.driveStorage) +
       fld('discountAll','خصم عام %', S.discountAll) +
       fld('tier0','باقة أساسية', (S.tiers||[])[0]) +
       fld('tier1','باقة مميزة', (S.tiers||[])[1]) +
       fld('tier2','باقة بريميوم', (S.tiers||[])[2]) +
+      fld('tier3','باقة رابعة', (S.tiers||[])[3]) +
     '</div>' +
     '<div class="savebar"><button class="pri" id="save">احفظ الأسعار</button><span class="msg" id="m"></span></div>';
 }
@@ -299,7 +318,60 @@ function fmtCairo(s){
 
 function viewRsvps(){
   return '<h2>الحضور</h2><div class="hint">كل تأكيد حضور جاي من صفحات الدعوة، من D1.</div>' +
-    '<div class="kpi kpi4" id="rsum"></div><div id="rsvps"><div class="empty">جاري التحميل…</div></div>';
+    '<div class="kpi kpi4" id="rsum"></div><div id="rsvps"><div class="empty">جاري التحميل…</div></div>' +
+    '<h2 style="margin-top:26px">الضيوف واللينك الشخصي</h2>' +
+    '<div class="hint">لكل ضيف لينك باسمه. ابعت اللينك ده له وهو يفتح الدعوة بأسماء العروسين وبكود دخوله.</div>' +
+    '<div id="guestsBox"><div class="empty">جاري التحميل…</div></div>';
+}
+
+var __invitePayload=null;
+function guestPayload(){
+  var o=null;
+  try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+  if(!o) o=__invitePayload;
+  if(!o) return '';
+  var pl={}, keys=['groom','bride','tagline','date','time','venue','addr','note','rsvpd'];
+  keys.forEach(function(k){ if(o[k]) pl[k]=o[k]; });
+  var dn=''; try{ dn=(o._s&&o._s.dn)||''; }catch(e){}
+  var q=(dn? 'd='+encodeURIComponent(dn)+'&':'')+'i='+encodeURIComponent(JSON.stringify(pl));
+  return q;
+}
+
+function guestLink(tok){
+  var base=location.href.split('?')[0].replace(/[^/]*$/,'')+'invite.html';
+  return base+'?g='+encodeURIComponent(tok)+'&'+guestPayload();
+}
+
+function loadLatestInvite(){
+  fetch(API + '/api/admin/orders?key=' + KEY + '&t=' + Date.now(), { cache:'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var rows = (j && j.orders) || [];
+      for (var i=0;i<rows.length;i++){
+        var o=rows[i];
+        if(o && o.note){
+          try{ var c=JSON.parse(o.note); if(c && (c.date||c.venue||c.groom)){ __invitePayload=c; return; } }catch(e){}
+        }
+      }
+    }).catch(function(){});
+}
+
+function loadGuests(){
+  fetch(API + '/api/dash?key=' + KEY + '&t=' + Date.now(), { cache:'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var rows = (j && j.guests) || [];
+      var el = document.getElementById('guestsBox');
+      if(!el) return;
+      if(!rows.length){ el.innerHTML = '<div class="empty">مفيش ضيوف لسه.</div>'; return; }
+      el.innerHTML = '<table><thead><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>أفراد</th><th>الكود</th><th>اللينك الشخصي</th></tr></thead><tbody>' +
+        rows.map(function(g,i){
+          var st = g.status==='yes' ? 'حضر' : (g.status==='no' ? 'اعتذر' : 'لسه');
+          return '<tr><td>'+(i+1)+'</td><td>'+esc(g.name||'—')+'</td><td>'+st+'</td><td>'+esc(String(g.seats||0))+'</td><td>'+esc(g.code||'—')+'</td>' +
+            '<td>'+(g.token ? '<button class="btn sm" type="button" data-copy="'+esc(g.token)+'">انسخ اللينك</button>' : '—')+'</td></tr>';
+        }).join('') + '</tbody></table>';
+    })
+    .catch(function(){ var el=document.getElementById('guestsBox'); if(el) el.innerHTML='<div class="empty">تعذر تحميل الضيوف.</div>'; });
 }
 
 function loadRsvps(){
@@ -375,7 +447,7 @@ function wire(){
       putSettings({
         base:g('base'), addImage:g('addImage'), addAudio:g('addAudio'), addVideo:g('addVideo'),
         driveStorage:g('driveStorage'), discountAll:g('discountAll'),
-        tiers:[g('tier0'), g('tier1'), g('tier2')]
+        tiers:[g('tier0'), g('tier1'), g('tier2'), g('tier3')]
       }).then(function(){ m('اتحفظ في D1'); setState('محفوظ'); prog(document.getElementById('save')); }).catch(function(){ m('فشل الحفظ', 1); });
     };
   }
@@ -514,6 +586,25 @@ function loadDesigns(){
 }
 
 boot();
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-copy]');
+  if(!b) return;
+  var tok = b.getAttribute('data-copy');
+  var link = guestLink(tok);
+  function done(){ b.textContent='اتنسخ ✓'; setTimeout(function(){ b.textContent='انسخ اللينك'; }, 1600); }
+  try{
+    navigator.clipboard.writeText(link).then(done).catch(function(){
+      var ta=document.createElement('textarea'); ta.value=link; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){ alert(link); }
+      document.body.removeChild(ta);
+    });
+  }catch(err){
+    var ta2=document.createElement('textarea'); ta2.value=link; document.body.appendChild(ta2); ta2.select();
+    try{ document.execCommand('copy'); done(); }catch(err2){ alert(link); }
+    document.body.removeChild(ta2);
+  }
+});
 </script>
 </body>
 </html>

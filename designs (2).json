@@ -1,0 +1,626 @@
+{
+ "count": 69,
+ "designs": [
+  {
+   "id": "kalamat",
+   "name": "كلمة شرف",
+   "category": "اجمد اشكال",
+   "price": 749,
+   "layout": "frame",
+   "cover": "seal",
+   "body": "cards"
+  },
+  {
+   "id": "wisteria",
+   "name": "تحت الوستارية",
+   "category": "اجمد اشكال",
+   "price": 899,
+   "layout": "arch",
+   "cover": "door",
+   "body": "cards"
+  },
+  {
+   "id": "khettat",
+   "name": "خطة العمر",
+   "category": "اجمد اشكال",
+   "price": 899,
+   "layout": "ticket",
+   "cover": "envelope",
+   "body": "stubs"
+  },
+  {
+   "id": "ward",
+   "name": "ورد مجفّف",
+   "category": "اجمد اشكال",
+   "price": 499,
+   "layout": "paper",
+   "cover": "petals",
+   "body": "letters"
+  },
+  {
+   "id": "mashrabiya",
+   "name": "مشربية",
+   "category": "اجمد اشكال",
+   "price": 499,
+   "layout": "window",
+   "cover": "shutter",
+   "body": "cards"
+  },
+  {
+   "id": "nour",
+   "name": "ليلة الفرح والنور",
+   "category": "اجمد اشكال",
+   "price": 749,
+   "layout": "mosaic",
+   "cover": "lantern",
+   "body": "cards"
+  },
+  {
+   "id": "bahr",
+   "name": "فرح تحت البحر",
+   "category": "اجمد اشكال",
+   "price": 749,
+   "layout": "sea",
+   "cover": "bubbles",
+   "body": "cards"
+  },
+  {
+   "id": "retro",
+   "name": "تفاعل خاص جداً",
+   "category": "اجمد اشكال",
+   "price": 749,
+   "layout": "poster",
+   "cover": "iris",
+   "body": "cards"
+  },
+  {
+   "id": "saher",
+   "name": "ليلة سحرية",
+   "category": "اجمد اشكال",
+   "price": 899,
+   "layout": "gilt",
+   "cover": "veil",
+   "body": "cards"
+  },
+  {
+   "id": "moghamra",
+   "name": "كتاب مغامراتنا",
+   "category": "اجمد اشكال",
+   "price": 899,
+   "layout": "book",
+   "cover": "page",
+   "body": "chapters"
+  },
+  {
+   "id": "ivory",
+   "name": "قصر عاجي",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "palace",
+   "cover": "curtain",
+   "body": "chapters"
+  },
+  {
+   "id": "nile",
+   "name": "ليل النيل",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "nile",
+   "cover": "fan",
+   "body": "bands"
+  },
+  {
+   "id": "oud",
+   "name": "عود ومسك",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "split",
+   "cover": "silk",
+   "body": "letters"
+  },
+  {
+   "id": "lily",
+   "name": "زنبق",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "circle",
+   "cover": "bloom",
+   "body": "frames"
+  },
+  {
+   "id": "marmar",
+   "name": "مرمر",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "marble",
+   "cover": "gates",
+   "body": "minimal"
+  },
+  {
+   "id": "taj",
+   "name": "تاج",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "crown",
+   "cover": "sparks",
+   "body": "stubs"
+  },
+  {
+   "id": "bahja",
+   "name": "بهجة",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "banner",
+   "cover": "ribbon",
+   "body": "mosaic"
+  },
+  {
+   "id": "sadaf",
+   "name": "صدف",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "shell",
+   "cover": "mirror",
+   "body": "mosaic"
+  },
+  {
+   "id": "nujum",
+   "name": "نجوم",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "constellation",
+   "cover": "starwish",
+   "body": "bands"
+  },
+  {
+   "id": "aqd",
+   "name": "عقد",
+   "category": "كلاسيك",
+   "price": 499,
+   "layout": "necklace",
+   "cover": "beads",
+   "body": "letters"
+  },
+  {
+   "id": "mihrab",
+   "name": "محراب",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "niche",
+   "cover": "niche",
+   "body": "bands"
+  },
+  {
+   "id": "khatm",
+   "name": "خاتم",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "medallion",
+   "cover": "star8",
+   "body": "frames"
+  },
+  {
+   "id": "sundus",
+   "name": "سندس",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "column",
+   "cover": "pillars",
+   "body": "letters"
+  },
+  {
+   "id": "mawj",
+   "name": "موج",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "wave",
+   "cover": "wave",
+   "body": "minimal"
+  },
+  {
+   "id": "qamar",
+   "name": "قمر",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "moon",
+   "cover": "crescent",
+   "body": "bands"
+  },
+  {
+   "id": "zahra",
+   "name": "زهرة",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "petal",
+   "cover": "spin",
+   "body": "frames"
+  },
+  {
+   "id": "nada",
+   "name": "ندى",
+   "category": "كلاسيك",
+   "price": 499,
+   "layout": "droplet",
+   "cover": "rain",
+   "body": "minimal"
+  },
+  {
+   "id": "sultani",
+   "name": "سلطاني",
+   "category": "كلاسيك",
+   "price": 749,
+   "layout": "crest",
+   "cover": "crest",
+   "body": "stubs"
+  },
+  {
+   "id": "khayamiya",
+   "name": "خيامية",
+   "category": "مصري",
+   "price": 749,
+   "layout": "khayamiya",
+   "cover": "panel",
+   "body": "bands"
+  },
+  {
+   "id": "papyrus",
+   "name": "فرعوني",
+   "category": "مصري",
+   "price": 749,
+   "layout": "papyrus",
+   "cover": "scroll",
+   "body": "frames"
+  },
+  {
+   "id": "balloons",
+   "name": "بالونات",
+   "category": "رسوم متحركة",
+   "price": 749,
+   "layout": "balloons",
+   "cover": "bubbles",
+   "body": "cards"
+  },
+  {
+   "id": "twinkle",
+   "name": "نجوم بتلمع",
+   "category": "رسوم متحركة",
+   "price": 749,
+   "layout": "twinkle",
+   "cover": "starwish",
+   "body": "minimal"
+  },
+  {
+   "id": "bloom",
+   "name": "زهور بتتفتح",
+   "category": "رسوم متحركة",
+   "price": 749,
+   "layout": "bloom",
+   "cover": "bloom",
+   "body": "frames"
+  },
+  {
+   "id": "hearts",
+   "name": "قلوب",
+   "category": "رسوم متحركة",
+   "price": 749,
+   "layout": "hearts",
+   "cover": "petals",
+   "body": "letters"
+  },
+  {
+   "id": "ripple",
+   "name": "دايرة ماء",
+   "category": "رسوم متحركة",
+   "price": 499,
+   "layout": "ripple",
+   "cover": "wave",
+   "body": "bands"
+  },
+  {
+   "id": "ribbons",
+   "name": "شرايط",
+   "category": "رسوم متحركة",
+   "price": 749,
+   "layout": "ribbons",
+   "cover": "ribbon",
+   "body": "stubs"
+  },
+  {
+   "id": "sparkle",
+   "name": "شرارة",
+   "category": "رسوم متحركة",
+   "price": 899,
+   "layout": "sparkle",
+   "cover": "sparks",
+   "body": "mosaic"
+  },
+  {
+   "id": "butterflies",
+   "name": "فراشات",
+   "category": "رسوم متحركة",
+   "price": 749,
+   "layout": "butterflies",
+   "cover": "silk",
+   "body": "chapters"
+  },
+  {
+   "id": "filmstrip",
+   "name": "شريط سينما",
+   "category": "سينما",
+   "price": 749,
+   "layout": "filmstrip",
+   "cover": "shutter",
+   "body": "frames"
+  },
+  {
+   "id": "spotlight",
+   "name": "كشاف",
+   "category": "سينما",
+   "price": 899,
+   "layout": "spotlight",
+   "cover": "iris",
+   "body": "minimal"
+  },
+  {
+   "id": "premiere",
+   "name": "ليلة العرض",
+   "category": "سينما",
+   "price": 899,
+   "layout": "premiere",
+   "cover": "curtain",
+   "body": "chapters"
+  },
+  {
+   "id": "ticketcine",
+   "name": "تذكرة سينما",
+   "category": "سينما",
+   "price": 749,
+   "layout": "ticketcine",
+   "cover": "envelope",
+   "body": "stubs"
+  },
+  {
+   "id": "projector",
+   "name": "بروجيكتور",
+   "category": "سينما",
+   "price": 749,
+   "layout": "projector",
+   "cover": "page",
+   "body": "bands"
+  },
+  {
+   "id": "noir",
+   "name": "نوار",
+   "category": "سينما",
+   "price": 499,
+   "layout": "noir",
+   "cover": "gates",
+   "body": "letters"
+  },
+  {
+   "id": "widescreen",
+   "name": "شاشة عريضة",
+   "category": "سينما",
+   "price": 749,
+   "layout": "widescreen",
+   "cover": "silk",
+   "body": "minimal"
+  },
+  {
+   "id": "reels",
+   "name": "بكرات",
+   "category": "سينما",
+   "price": 749,
+   "layout": "reels",
+   "cover": "spin",
+   "body": "cards"
+  },
+  {
+   "id": "clapper",
+   "name": "كلاب",
+   "category": "سينما",
+   "price": 749,
+   "layout": "clapper",
+   "cover": "gates",
+   "body": "stubs"
+  },
+  {
+   "id": "neon",
+   "name": "نيون",
+   "category": "سينما",
+   "price": 899,
+   "layout": "neon",
+   "cover": "sparks",
+   "body": "bands"
+  },
+  {
+   "id": "oscar",
+   "name": "أوسكار",
+   "category": "سينما",
+   "price": 899,
+   "layout": "oscar",
+   "cover": "starwish",
+   "body": "chapters"
+  },
+  {
+   "id": "classicar",
+   "name": "سينما مصرية",
+   "category": "سينما",
+   "price": 749,
+   "layout": "classicar",
+   "cover": "panel",
+   "body": "frames"
+  },
+  {
+   "id": "threed",
+   "name": "ثلاثي الأبعاد",
+   "category": "سينما",
+   "price": 749,
+   "layout": "threed",
+   "cover": "mirror",
+   "body": "minimal"
+  },
+  {
+   "id": "credits",
+   "name": "كريدت",
+   "category": "سينما",
+   "price": 499,
+   "layout": "credits",
+   "cover": "page",
+   "body": "cards"
+  },
+  {
+   "id": "photowall",
+   "name": "حيطة صور",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "photowall",
+   "cover": "panel",
+   "body": "cards"
+  },
+  {
+   "id": "neonbd",
+   "name": "نيون عيد",
+   "category": "عيد ميلاد",
+   "price": 899,
+   "layout": "neonbd",
+   "cover": "sparks",
+   "body": "bands"
+  },
+  {
+   "id": "ticketbd",
+   "name": "تذكرة عيد",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "ticketbd",
+   "cover": "panel",
+   "body": "stubs"
+  },
+  {
+   "id": "typebd",
+   "name": "تايبوغرافي",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "typebd",
+   "cover": "panel",
+   "body": "minimal"
+  },
+  {
+   "id": "cakecut",
+   "name": "قطعة تورتة",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "cakecut",
+   "cover": "bloom",
+   "body": "cards"
+  },
+  {
+   "id": "balloonb",
+   "name": "بالونات عيد",
+   "category": "عيد ميلاد",
+   "price": 749,
+   "layout": "balloonb",
+   "cover": "balloons",
+   "body": "cards"
+  },
+  {
+   "id": "starburst",
+   "name": "نجمة",
+   "category": "عيد ميلاد",
+   "price": 749,
+   "layout": "starburst",
+   "cover": "star8",
+   "body": "minimal"
+  },
+  {
+   "id": "ribbonbd",
+   "name": "شريط",
+   "category": "عيد ميلاد",
+   "price": 749,
+   "layout": "ribbonbd",
+   "cover": "ribbon",
+   "body": "letters"
+  },
+  {
+   "id": "bunting",
+   "name": "زينة",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "bunting",
+   "cover": "ribbon",
+   "body": "cards"
+  },
+  {
+   "id": "number",
+   "name": "رقم العمر",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "number",
+   "cover": "star8",
+   "body": "minimal"
+  },
+  {
+   "id": "polaroid",
+   "name": "بولارويد",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "polaroid",
+   "cover": "panel",
+   "body": "cards"
+  },
+  {
+   "id": "sparkler",
+   "name": "شمعة نجوم",
+   "category": "عيد ميلاد",
+   "price": 749,
+   "layout": "sparkler",
+   "cover": "sparks",
+   "body": "letters"
+  },
+  {
+   "id": "cake",
+   "name": "تورتة",
+   "category": "عيد ميلاد",
+   "price": 749,
+   "layout": "cake",
+   "cover": "bloom",
+   "body": "cards"
+  },
+  {
+   "id": "gift",
+   "name": "هدية",
+   "category": "عيد ميلاد",
+   "price": 749,
+   "layout": "gift",
+   "cover": "ribbon",
+   "body": "cards"
+  },
+  {
+   "id": "candle",
+   "name": "شموع",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "candle",
+   "cover": "sparks",
+   "body": "letters"
+  },
+  {
+   "id": "confetti",
+   "name": "كونفيتي",
+   "category": "عيد ميلاد",
+   "price": 499,
+   "layout": "confetti",
+   "cover": "rain",
+   "body": "minimal"
+  },
+  {
+   "id": "smoke",
+   "name": "دخان",
+   "category": "سينما",
+   "price": 749,
+   "layout": "smoke",
+   "cover": "veil",
+   "body": "letters"
+  }
+ ]
+}

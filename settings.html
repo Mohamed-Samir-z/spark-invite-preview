@@ -38,6 +38,24 @@
   .msg.ok{color:#1a7f4b}
   .msg.bad{color:#b3261e}
 </style>
+<script>
+/* مفتاح الأدمن بقى في هيدر x-admin-key بدل الـquery string */
+(function(){
+  var of = window.fetch;
+  window.fetch = function(u, o){
+    o = o || {};
+    var url = String(u);
+    if(url.indexOf('/api/') > -1){
+      url = url.replace(/([?&])key=[^&]*/g,'$1').replace(/[?&]$/,'');
+      var k = localStorage.getItem('spark.admin.key') || 'sparkdash2027';
+      var h = o.headers || {};
+      if(h instanceof Headers){ h.set('x-admin-key', k); } else { h = Object.assign({}, h, {'x-admin-key': k}); }
+      o.headers = h; u = url;
+    }
+    return of.call(this, u, o);
+  };
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -67,7 +85,7 @@
       <div class="f"><label>إضافة صورة</label><input type="number" id="addImage" min="0"></div>
       <div class="f"><label>إضافة صوت</label><input type="number" id="addAudio" min="0"></div>
       <div class="f"><label>إضافة فيديو</label><input type="number" id="addVideo" min="0"></div>
-      <div class="f"><label>تخزين صور الضيوف</label><input type="number" id="driveStorage" min="0"></div>
+      <div class="f"><label>ألبوم صور إضافي</label><input type="number" id="driveStorage" min="0"></div>
     </div>
   </div>
 
@@ -103,7 +121,7 @@
 
 <script>
 (function(){
-  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var API='';
   var KEY='sparkdash2027';
   var S={};
   var $=function(i){return document.getElementById(i)};
@@ -121,7 +139,7 @@
     var g=b+bi+ba;
     $('pv').innerHTML='<div>الباقة الأساسية: <b>'+money(b)+'</b>'+(sum3>g?'<span class="strike">'+money(sum3)+'</span>':'')+'</div>'+
       '<div>+ صورة: '+money(bi)+' · + صوت: '+money(ba)+' · + فيديو: '+money(bv)+'</div>'+
-      '<div>تخزين صور الضيوف: '+money(bd)+'</div>'+
+      '<div>ألبوم صور إضافي: '+money(bd)+'</div>'+
       '<div>مثال (أساسي + صورة + صوت): <b>'+money(g)+'</b></div>';
   }
   function fill(){

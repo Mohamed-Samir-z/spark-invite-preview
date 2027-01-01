@@ -213,15 +213,15 @@
 
     <details class="sec" id="s-when"><summary>الميعاد والمكان<span class="req" id="r-when">مطلوب</span><span class="pl">▾</span></summary><div class="body">
       <div class="row2">
-        <label class="fld"><span>التاريخ</span><input id="date" type="date" value="2027-03-19"></label>
+        <label class="fld"><span>التاريخ</span><input id="date" type="date" value="2027-04-12"></label>
         <label class="fld"><span>الوقت</span><input id="time" type="time" value="19:00"></label>
       </div>
       <label class="fld"><span>اسم المكان</span><input id="venue" value="قصر المِنى، المعادي"></label>
       <label class="fld"><span>العنوان بالتفصيل</span><input id="addr" value="شارع ٩، المعادي، القاهرة"></label>
     </div></details>
 
-    <details class="sec"><summary>الصور<span class="req">٠ من ٨</span><span class="pl">▾</span></summary><div class="body">
-      <p class="hint">ارفعوا لحد ٨ صور، أول صورة هي الغلاف. (الرفع هيتفعّل بعد ربط التخزين.)</p>
+    <details class="sec"><summary>الصور<span class="pl">▾</span></summary><div class="body">
+      <p class="hint">ابعتلنا لحد ٨ صور على واتساب (أول صورة هي الغلاف)، وإحنا بنحطها في المعاينة قبل النشر.</p>
     </div></details>
 
     <details class="sec"><summary>حكايتكم<span class="pl">▾</span></summary><div class="body">
@@ -257,7 +257,7 @@
 
     <details class="sec"><summary>تأكيد الحضور<span class="req">مطلوب</span><span class="pl">▾</span></summary><div class="body">
       <label class="fld"><span>مفتوح للتأكيد؟</span><select id="rsvp"><option value="1" selected>أيوه، الضيوف يأكدوا</option><option value="0">لأ، اقفل التأكيد</option></select></label>
-      <label class="fld"><span>آخر ميعاد للتأكيد</span><input id="rsvpd" type="date" value="2027-03-12"></label>
+      <label class="fld"><span>آخر ميعاد للتأكيد</span><input id="rsvpd" type="date" value="2027-04-01"></label>
     </div></details>
 
     <details class="sec"><summary>ترتيب الصفحة<span class="pl">▾</span></summary><div class="body">
@@ -266,7 +266,7 @@
     </div></details>
 
     <details class="sec" id="s-slug"><summary>لينك الموقع<span class="req" id="r-slug">مطلوب</span><span class="pl">▾</span></summary><div class="body">
-      <label class="fld"><span>sparkinvite.com/</span><input id="slug" value="walid-mariam" dir="ltr"></label>
+      <label class="fld"><span>رابط الدعوة /</span><input id="slug" value="walid-mariam" dir="ltr"></label>
     </div></details>
 
     <p class="hint" style="text-align:center;margin:18px 0 0">محتاج مساعدة؟ كلّمنا على واتساب في أي وقت.</p>
@@ -392,7 +392,7 @@
     }
     return h+'</div>';
   }
-  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var API='';
   var PRICE={base:null,currency:'ج.م'};
   function loadPrice(){
     return fetch(API+'/api/settings?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
@@ -402,6 +402,7 @@
     }).catch(function(){});
   }
   function designs(){
+    if(!S.occ) S.occ='all';   /* مسودة قديمة من غير فلتر = مفلترش حاجة */
     var g=f('designs');
     g.innerHTML=DES.filter(function(d){return S.occ==='all'||d[1]===S.occ}).map(function(d){
       return '<button type="button" data-d="'+d[0]+'" class="'+(S.dn===d[0]?'on':'')+'">'+card(d)
@@ -557,7 +558,7 @@
       var extras=['الموقع: '+v('slug'),'التاريخ: '+v('date')+' · '+v('time'),'المكان: '+v('venue'),'الدعوة: '+(v('tagline')||'')];
       fetch(API+'/api/order',{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({customer:nm,phone:ph,designId:d[0],designName:d[0],extras:extras,
-          total:(window.__designPrice||PRICE.base||0),custom:{editor:true,slug:v('slug'),date:v('date'),time:v('time'),venue:v('venue')}})
+          total:(window.__designPrice||PRICE.base||0),custom:{editor:true,slug:v('slug'),date:v('date'),time:v('time'),venue:v('venue'),groom:v('groom'),bride:v('bride'),addr:v('addr'),tagline:v('tagline')}})
       }).then(function(r){return r.json()}).then(function(j){
         if(j&&j.ok){
           var bx=w.querySelector('.bx');
@@ -576,6 +577,19 @@
 
   var os=document.getElementById('openSite');
   if(os){ os.addEventListener('click',function(){ try{ os.href=inviteUrl(); }catch(e){} }); }
+  /* التاريخ الافتراضي ما يبقاش في الماضي لو حد فتح المحرر أول مرة */
+  try{
+    var savedDraft=null; try{ savedDraft=JSON.parse(localStorage.getItem(EDK)||'null'); }catch(e){}
+    if(!savedDraft){
+      [['date',90],['rsvpd',60]].forEach(function(pair){
+        var el=f(pair[0]); if(!el) return;
+        var t=el.value?Date.parse(el.value):NaN;
+        if(!t||isNaN(t)||t<Date.now()+86400000*14){
+          el.value=new Date(Date.now()+86400000*pair[1]).toISOString().slice(0,10);
+        }
+      });
+    }
+  }catch(e){}
   var restored=edLoad();
   try{
     var dp=new URLSearchParams(location.search).get('d');

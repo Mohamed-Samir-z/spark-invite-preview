@@ -6,6 +6,7 @@
 <title>كارت وليد · Spark Invite</title>
 <link rel="stylesheet" href="ui-fonts.css">
 <link rel="stylesheet" href="site.css">
+<script src="store.js"></script>
 </head>
 <body>
 <div class="pcard">
@@ -15,8 +16,8 @@
     <div class="role">العريس · 19 مارس 2027</div>
   </div>
 
-  <div class="line" id="lnPlace"><div class="ic">⌖</div><div><b id="placeTxt">مكان الفرح</b><small>مكان الفرح</small></div></div>
-  <div class="line" id="lnLink"><div class="ic">◈</div><div><b dir="ltr" style="display:block;text-align:end" id="linkTxt">sparkinvite.com</b><small>موقع الفرح</small></div></div>
+  <div class="line" id="lnPlace"><div class="ic">⌖</div><div><b id="placeTxt"></b><small>مكان الفرح</small></div></div>
+  <div class="line" id="lnLink"><div class="ic">◈</div><div><b dir="ltr" style="display:block;text-align:end" id="linkTxt"></b></div></div>
 
   <div class="acts">
     <button class="btn sm" id="save" type="button" style="flex:1">احفظ الكارت</button>
@@ -79,7 +80,7 @@
   var pt=document.getElementById('placeTxt');
   if(pt){ if(venue||addr) pt.textContent=[venue,addr].filter(function(x){return x}).join('، '); else document.getElementById('lnPlace').hidden=true; }
   var lt=document.getElementById('linkTxt');
-  if(lt){ lt.textContent=shortUrl; lt.style.fontSize='11.5px'; lt.style.wordBreak='break-all'; lt.style.maxWidth='190px'; }
+  if(lt){ lt.textContent='الدعوة على الموقع'; lt.title=shortUrl; lt.style.fontSize='12px'; lt.style.whiteSpace='nowrap'; lt.style.overflow='hidden'; lt.style.textOverflow='ellipsis'; lt.style.maxWidth='190px'; }
   var sh=document.getElementById('share');
   if(sh) sh.href='https://wa.me/?text='+encodeURIComponent(names+' · موقع الفرح\n'+url);
   document.getElementById('save').addEventListener('click',function(){

@@ -26,6 +26,25 @@
 .fld input,.fld textarea{font-size:13px}
 @media(min-width:900px){ .col-side .card{margin-top:0} }
 </style>
+<script src="store.js"></script>
+<script>
+/* مفتاح الأدمن بقى في هيدر x-admin-key بدل الـquery string */
+(function(){
+  var of = window.fetch;
+  window.fetch = function(u, o){
+    o = o || {};
+    var url = String(u);
+    if(url.indexOf('/api/') > -1){
+      url = url.replace(/([?&])key=[^&]*/g,'$1').replace(/[?&]$/,'');
+      var k = localStorage.getItem('spark.admin.key') || 'sparkdash2027';
+      var h = o.headers || {};
+      if(h instanceof Headers){ h.set('x-admin-key', k); } else { h = Object.assign({}, h, {'x-admin-key': k}); }
+      o.headers = h; u = url;
+    }
+    return of.call(this, u, o);
+  };
+})();
+</script>
 </head>
 <body>
 <header class="hd">
@@ -114,7 +133,7 @@
     }).join('');
     document.getElementById('empty').hidden=list.length>0;
   }
-  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var API='';
   fetch(API+'/api/dash?key=sparkdash2027').then(function(r){return r.json()}).then(function(j){
     if(j&&j.guests&&j.guests.length){
       var st=SparkStore.get();
@@ -152,8 +171,16 @@
       SparkToast('تم تنزيل الملف');
     }catch(e){ SparkToast('التنزيل مش متاح في المعاينة'); }
   });
+  function daysLeft(){
+    var d=new Date('2027-04-12T20:00:00+02:00').getTime()-Date.now();
+    return Math.max(0, Math.ceil(d/86400000));
+  }
+  function inviteLink(g){
+    var base=location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html';
+    return (g&&g.token)? base+'?g='+encodeURIComponent(g.token) : base;
+  }
   function buildMsg(g){
-    return 'أهلًا '+g.name+'، فاضل 78 يوم على فرح وليد ومريم.\nبنشكرك تأكد حضورك على اللينك: sparkinvite.com/walid-mariam\nوجودك بيفرق معانا.';
+    return 'أهلًا '+g.name+'، فاضل '+daysLeft()+' يوم على فرح وليد ومريم.\nبنشكرك تأكد حضورك على اللينك: '+inviteLink(g)+'\nوجودك بيفرق معانا.';
   }
   document.getElementById('remind').addEventListener('click',function(){
     var p=guests().filter(function(g){return g.status==='pending'});
