@@ -277,7 +277,7 @@
     if(g){ g.status=v; g.seats=(v==='yes'?seats:0); g.at=new Date().toISOString().slice(0,10); SparkStore.set(s); }
     var apiTok=(me&&me.token)||gtok;
     var doneMsg=document.getElementById('doneMsg'), doneCard=document.getElementById('doneCard');
-    if(doneCard) doneCard.hidden=true;
+    if(doneCard){ doneCard.hidden=true; doneCard.style.display='none'; }
     if(doneMsg) doneMsg.textContent='تم التأكيد.';
     if(apiTok){
       fetch(API+'/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},
@@ -286,7 +286,7 @@
       .then(function(j){
         if(j&&j.ok&&j.code){
           document.getElementById('code').textContent=j.code; drawQR(j.code);
-          if(doneCard) doneCard.hidden=false;
+          if(doneCard){ doneCard.hidden=false; doneCard.style.display='flex'; }
           if(doneMsg) doneMsg.textContent='تم التأكيد. كارت الدخول بتاعك جاهز:';
           SparkToast('تم التأكيد على السيرفر ✓');
         } else {
