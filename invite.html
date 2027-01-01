@@ -385,7 +385,7 @@ body{padding-bottom:100px}
       if(/(\u0645|PM|pm)/.test(time) && ch<12) ch+=12;
       if(/(\u0635|AM|am)/.test(time) && ch===12) ch=0;
       var pz=function(n){return (n<10?'0':'')+n};
-      var sD=new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), ch-2, cm));
+      var sD=new Date(Date.UTC(+dd[0], +dd[1]-1, +dd[2], ch-2, cm));
       var eD=new Date(sD.getTime()+4*3600*1000);
       var fICS=function(x){return pz(x.getUTCFullYear())+pz(x.getUTCMonth()+1)+pz(x.getUTCDate())+'T'+pz(x.getUTCHours())+pz(x.getUTCMinutes())+'00Z'};
       calEl.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زفاف '+n1+' و'+n2)+'&dates='+fICS(sD)+'/'+fICS(eD)+'&location='+encodeURIComponent(venue||'')+'&details='+encodeURIComponent(tag||'');
