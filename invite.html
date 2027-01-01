@@ -58,7 +58,7 @@
     var hx='#'+cur.map(function(v){v=Math.max(0,Math.min(255,v));return ('0'+v.toString(16)).slice(-2)}).join('');
     R.setProperty('--ac-text', hx);
   })();
-  R.setProperty('--ac-ink',dark?'#0d0d0d':'#ffffff');
+  R.setProperty('--ac-ink', lum(ac)>0.42 ? '#1b1512' : '#ffffff');
   R.setProperty('--sf',dark?mixTo(bg,'#ffffff',0.09):'#ffffff');
   R.setProperty('--sf2',dark?mixTo(bg,'#ffffff',0.15):mixTo(bg,'#000000',0.05));
   R.setProperty('--line',dark?mixTo(bg,'#ffffff',0.22):mixTo(bg,'#000000',0.14));
