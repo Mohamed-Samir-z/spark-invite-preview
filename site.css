@@ -35,7 +35,7 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:400;line-height:1.45}
 .num{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;letter-spacing:0}
 [data-theme="c"] h1,[data-theme="c"] h2,[data-theme="c"] h3,[data-theme="c"] h4{font-weight:600}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
-.eyebrow{font-family:'Manrope',sans-serif;font-size:10px;letter-spacing:.22em;color:var(--ac);
+.eyebrow{font-family:'Manrope',sans-serif;font-size:10px;letter-spacing:.22em;color:var(--ac-text,var(--ac));
          text-transform:uppercase;margin-bottom:8px}
 .lead{color:var(--mu);font-size:14px;line-height:1.95;max-width:52ch}
 .muted{color:var(--mu)}
