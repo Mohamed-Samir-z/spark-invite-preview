@@ -286,6 +286,17 @@ function waLink(o, ex, LBL){
   return 'https://wa.me/201007569287?text=' + encodeURIComponent(L.join('\n'));
 }
 
+function fmtCairo(s){
+  if (!s) return '—';
+  var d = new Date(String(s).replace(' ', 'T') + 'Z');
+  if (isNaN(d.getTime())) return String(s);
+  try {
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Africa/Cairo', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(d);
+    var o = {}; parts.forEach(function(p){ o[p.type] = p.value; });
+    return o.day + '/' + o.month + '/' + o.year + ' · ' + o.hour + ':' + o.minute;
+  } catch (e) { return String(s); }
+}
+
 function viewRsvps(){
   return '<h2>الحضور</h2><div class="hint">كل تأكيد حضور جاي من صفحات الدعوة، من D1.</div>' +
     '<div class="kpi kpi4" id="rsum"></div><div id="rsvps"><div class="empty">جاري التحميل…</div></div>';
@@ -306,8 +317,10 @@ function loadRsvps(){
       if (!rows.length){ el.innerHTML = '<div class="empty">مفيش ردود لسه.</div>'; return; }
       el.innerHTML = '<table><thead><tr><th>#</th><th>الاسم</th><th>التصميم</th><th>الرد</th><th>العدد</th><th>الوقت</th></tr></thead><tbody>' +
         rows.map(function(o, i){
-          return '<tr><td>' + (i + 1) + '</td><td>' + esc(o.name || '—') + '</td><td>' + esc(o.design_id || '—') + '</td><td>' +
-            (o.status === 'yes' ? 'حضر' : 'اعتذر') + '</td><td>' + esc(String(o.guests || 0)) + '</td><td>' + esc(o.created_at || '—') + '</td></tr>';
+          var did = o.design_id || '';
+          var dcell = did ? '<a href="library.html?d=' + encodeURIComponent(did) + '" target="_blank" rel="noopener">افتح التصميم</a>' : '—';
+          return '<tr><td>' + (i + 1) + '</td><td>' + esc(o.name || '—') + '</td><td>' + dcell + '</td><td>' +
+            (o.status === 'yes' ? 'حضر' : 'اعتذر') + '</td><td>' + esc(String(o.guests || 0)) + '</td><td>' + esc(fmtCairo(o.created_at)) + '</td></tr>';
         }).join('') + '</tbody></table>';
     })
     .catch(function(){ document.getElementById('rsvps').innerHTML = '<div class="empty">تعذر تحميل الردود.</div>'; });
