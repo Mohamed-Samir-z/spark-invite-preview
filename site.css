@@ -17,7 +17,7 @@
 }
 [data-theme="c"]{
   --bg:#FAF6F0; --sf:#FFFFFF; --sf2:#F5EFE6; --line:#E8DFD1;
-  --tx:#1B1512; --mu:#7C7065; --ac:#E2542C; --ac-ink:#FFFFFF;
+  --tx:#1B1512; --mu:#7C7065; --ac:#C9451F; --ac-ink:#FFFFFF;
   --f-display:'IBM Plex Sans Arabic',sans-serif; --r:22px; --r-sm:14px;
 }
 [data-theme="c"] .hd{background:rgba(250,246,240,.94)}
