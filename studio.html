@@ -431,6 +431,11 @@ saveBtn.onclick = function(){
   var cnEl = document.getElementById('cname'), cpEl = document.getElementById('cphone');
   var cn = (cnEl && cnEl.value || '').trim();
   if (!cn){ lbl.textContent = 'اكتب اسمك الأول'; if (cnEl) cnEl.focus(); return; }
+  if (!P.base || !isFinite(total()) || total() <= 0){
+    lbl.textContent = 'السعر لسه بيوصل، جرّب بعد لحظة';
+    setTimeout(function(){ paintPrice(); lbl.textContent = 'احفظ التصميم'; }, 1600);
+    return;
+  }
   fill.style.width = '100%';
   lbl.textContent = 'بيتبعت…';
   save(true);
@@ -452,18 +457,24 @@ saveBtn.onclick = function(){
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ customer: cn, phone: (cpEl && cpEl.value || '').trim(), designId: S.design, designName: dsel.nm || S.design, extras: ex, total: total(), custom: { fontName: S.fn || '', fontBody: S.fb || '', sizeName: Number(S.sn) || 1, sizeBody: Number(S.sb) || 1, guest: (document.getElementById('guest') || {}).value || '', note: (document.getElementById('note') || {}).value || '', colors: S.colors || null } })
   }).then(function(r){ return r.json(); }).then(function(j){
-    if (j && j.ok){ lbl.textContent = 'طلبك وصل ✓'; }
-    else { lbl.textContent = 'حصلت مشكلة، جرب تاني'; }
-  }).catch(function(){ lbl.textContent = 'حصلت مشكلة، جرب تاني'; });
-  setTimeout(function(){
-    saveBtn.classList.add('done');
-    lbl.textContent = 'اتحفظ ✓';
-    setTimeout(function(){
+    if (j && j.ok){
+      saveBtn.classList.add('done');
+      lbl.textContent = 'طلبك وصل ✓';
+      setTimeout(function(){
+        fill.style.width = '0';
+        saveBtn.classList.remove('done');
+        lbl.textContent = 'احفظ التصميم';
+      }, 1600);
+    } else {
       fill.style.width = '0';
-      saveBtn.classList.remove('done');
-      lbl.textContent = 'احفظ التصميم';
-    }, 1100);
-  }, 620);
+      lbl.textContent = 'حصلت مشكلة، جرب تاني';
+      setTimeout(function(){ lbl.textContent = 'احفظ التصميم'; }, 1800);
+    }
+  }).catch(function(){
+    fill.style.width = '0';
+    lbl.textContent = 'حصلت مشكلة، جرب تاني';
+    setTimeout(function(){ lbl.textContent = 'احفظ التصميم'; }, 1800);
+  });
 };
 
 var resetBtn = document.getElementById('reset'), holdFill = resetBtn.querySelector('.hold'), holdT = null;
