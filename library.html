@@ -2684,5 +2684,13 @@ window.__aa = autoAnimate;
 try { document.querySelectorAll('#grid').forEach(function(g){ autoAnimate(g, {duration: 260, easing: 'ease-out'}); }); } catch (e) {}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" onload="if(window.lucide){try{lucide.createIcons();document.documentElement.classList.add('has-icons');}catch(e){}}"></script>
+
+<script>
+(function(){
+  function fix(){ document.querySelectorAll('img:not([alt])').forEach(function(i){ i.setAttribute('alt',''); }); }
+  fix();
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
 </body>
 </html>
