@@ -2718,6 +2718,7 @@ try { document.querySelectorAll('#grid').forEach(function(g){ autoAnimate(g, {du
 
 <script>
 (function(){
+  try{ if(new URLSearchParams(location.search).get('studio')==='1'){ var h=document.querySelector('.spk-hd'); if(h) h.remove(); } }catch(e){}
   function fix(){ document.querySelectorAll('img:not([alt])').forEach(function(i){ i.setAttribute('alt',''); }); }
   fix();
   try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
