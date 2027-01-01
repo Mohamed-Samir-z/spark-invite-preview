@@ -239,3 +239,11 @@ body{padding-bottom:52px}
 
 /* one identity: hide the theme demo switcher on every page */
 .tsw{display:none!important}
+
+/* library empty state */
+.lib-empty{text-align:center;padding:48px 20px 56px;color:#5b5347}
+.lib-empty .le-ic{font-size:34px;line-height:1;opacity:.35;margin-bottom:14px}
+.lib-empty h3{font-family:var(--serif,Georgia,serif);font-size:22px;margin:0 0 8px;color:#2b2418}
+.lib-empty p{margin:0 0 20px;font-size:14px;opacity:.8}
+.lib-empty .le-btn{border:1px solid #b08d4f;background:#b08d4f;color:#fff;border-radius:999px;padding:11px 22px;font:inherit;font-size:14px;cursor:pointer}
+.lib-empty .le-btn:hover{filter:brightness(.94)}
