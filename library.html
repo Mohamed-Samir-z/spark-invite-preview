@@ -1866,6 +1866,35 @@ var DATA = {
   thanks: [['أحمد سامي','مبروك يا محمد، ربنا يسعدكم'],['سارة فؤاد','ألف مبروك يا نور ❤'],['خالد ومريم','فرح سعيد يا رب']]
 };
 
+var COUPLES=[['محمد','نور'],['أحمد','سلمى'],['كريم','هبة'],['مصطفى','دعاء'],['يوسف','مريم'],['طارق','ياسمين']];
+var VENUES=[
+  ['قاعة الأندلس — مدينة نصر، القاهرة','https://maps.google.com/?q=Al-Andalus+Hall+Nasr+City+Cairo'],
+  ['فندق سميراميس — الجيزة','https://maps.google.com/?q=Semirramis+Hotel+Giza'],
+  ['قصر النيل — وسط البلد، القاهرة','https://maps.google.com/?q=Kasr+El+Nil+Cairo'],
+  ['منتجع ماراسي — الساحل الشمالي','https://maps.google.com/?q=Marassi+North+Coast'],
+  ['فندق سان ستيفانو — الإسكندرية','https://maps.google.com/?q=San+Stefano+Alexandria'],
+  ['قاعة الماسة — الشيخ زايد، الجيزة','https://maps.google.com/?q=Sheikh+Zayed+Giza']
+];
+var DATES=[
+  ['2027-06-12T19:00:00','١٢ يونيو ٢٠٢٧','السبت'],
+  ['2027-05-21T20:00:00','٢١ مايو ٢٠٢٧','الجمعة'],
+  ['2027-07-03T19:30:00','٣ يوليو ٢٠٢٧','السبت'],
+  ['2027-04-30T20:30:00','٣٠ أبريل ٢٠٢٧','الجمعة']
+];
+function variantFor(d){
+  var i=0;
+  for(var k=0;k<DES.length;k++){ if(DES[k].id===d.id){ i=k; break; } }
+  var c=COUPLES[i%COUPLES.length], v=VENUES[i%VENUES.length], dt=DATES[i%DATES.length];
+  var o={}; for(var kk in DATA){ o[kk]=DATA[kk]; }
+  o.g=c[0]; o.b=c[1]; o.venue=v[0]; o.mapUrl=v[1]; o.date=dt[0]; o.arDate=dt[1]; o.day=dt[2];
+  return o;
+}
+function withVariant(d, fn){
+  if(isBday(d)) return withBday(d, fn);
+  var sv=DATA; DATA=variantFor(d);
+  try{ return fn(); } finally { DATA=sv; }
+}
+
 function pad(n){ return n < 10 ? '0' + n : '' + n; }
 
 /* ===== تباين محسوب: أي نص لازم يبقى 4.5:1 على الأقل مع خلفيته ===== */
@@ -1919,7 +1948,7 @@ function renderCoverCore(d){
       '<div class="brz"><img src="' + img + '" alt=""></div>' +
       '<div class="cap"><span class="tag">' + d.tag + '</span>' + nm + dt +
       '<div class="orn2">✦ ✦ ✦</div><div class="vnu">' + DATA.venue + '</div></div>' +
-      '<div class="strip"><div><b>التاريخ</b>' + DATA.arDate + '</div><div><b>المكان</b>قاعة الأندلس</div><div><b>الدعوة</b>دعوة فرح</div></div>' +
+      '<div class="strip"><div><b>التاريخ</b>' + DATA.arDate + '</div><div><b>المكان</b>' + DATA.venue.split(' — ')[0] + '</div><div><b>الدعوة</b>دعوة فرح</div></div>' +
       '</div>';
     case 'arch': return '<div class="cv cv-arch">' +
       '<div class="archwrap"><div class="wist l">' + wistDots(9) + '</div><div class="wist r">' + wistDots(9) + '</div>' +
@@ -1952,7 +1981,7 @@ function renderCoverCore(d){
     case 'sea': return '<div class="cv cv-sea"><div class="rays"></div><div class="floor"></div>' + bubbles() +
       '<div class="med"><img src="' + img + '" alt=""></div>' +
       '<div class="cap"><div class="ey">دعوة فرح</div>' + nm + dt + '</div>' +
-      '<div class="plq">فرح تحت البحر · قاعة الأندلس</div><div class="coral"></div></div>';
+      '<div class="plq">فرح تحت البحر · ' + DATA.venue.split(' — ')[0] + '</div><div class="coral"></div></div>';
     case 'poster': return '<div class="cv cv-post"><div class="burst"></div><div class="sun"></div><div class="mts"></div><div class="horizon"></div><div class="halo"></div>' +
       '<span class="stamp">فرح ٢٠٢٧</span>' +
       '<div class="band"><img src="' + img + '" alt=""></div>' +
@@ -2552,7 +2581,7 @@ function renderCat(){
   var list = sortList();
   var cards = list.map(function(d){
     return '<div class="card" data-id="' + d.id + '" data-h="?d=' + d.id + '"><div class="thumb">' +
-      '<div class="stage">' + renderInvite(d) + '</div></div>' +
+      '<div class="stage">' + withVariant(d, function(){ return renderInvite(d); }) + '</div></div>' +
       '<div class="meta"><b>' + d.nm + '</b><span>' + d.note + '</span><div class="pr" data-pr="' + (d.price >= PRICE.top ? 'top' : (d.price > PRICE.basic ? 'premium' : 'basic')) + '">… ج.م</div></div></div>';
   }).join('');
   document.getElementById('app').innerHTML =
