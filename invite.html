@@ -276,6 +276,10 @@
 <script>
 (function(){
   var o=null; try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+  try{
+    var ip=new URLSearchParams(location.search).get('i');
+    if(ip){ var u=JSON.parse(ip); if(u&&u.groom&&u.bride) o=Object.assign({}, o||{}, u); }
+  }catch(e){}
   if(!o) return;
   var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var DY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -398,6 +402,13 @@
     var o=null; try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
     var n1=(o&&o.groom)||'وليد', n2=(o&&o.bride)||'مريم';
     var url=location.href.split('?')[0];
+    var payload={};
+    ['groom','bride','tagline','date','time','venue','addr','note','rsvpd'].forEach(function(k){ if(o&&o[k]) payload[k]=o[k]; });
+    var dn=(o&&o._s&&o._s.dn)||'';
+    var qs=[];
+    if(dn) qs.push('d='+encodeURIComponent(dn));
+    if(payload.groom&&payload.bride) qs.push('i='+encodeURIComponent(JSON.stringify(payload)));
+    if(qs.length) url+='?'+qs.join('&');
     var text='موقع فرح '+n1+' و'+n2;
     if(navigator.share){
       navigator.share({title:text,text:text,url:url}).catch(function(){});
