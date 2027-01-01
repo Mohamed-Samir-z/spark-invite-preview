@@ -276,7 +276,7 @@
 <div class="done">
   <div class="st" id="st">جاهز للنشر</div>
   <button class="btn ghost pvbtn" id="pvbtn" type="button">معاينة</button>
-  <a class="btn ghost" href="invite.html" target="_blank" rel="noopener">افتح الموقع</a>
+  <a class="btn ghost" id="openSite" href="invite.html" target="_blank" rel="noopener">افتح الموقع</a>
   <button class="btn" id="fin2" type="button">خلصنا</button>
 </div>
 
@@ -505,6 +505,13 @@
     if(PRICE.base) L.push('السعر الأساسي: '+PRICE.base+' '+PRICE.currency);
     return encodeURIComponent(L.join('\n'));
   }
+  function inviteUrl(){
+    var pl={};
+    ['groom','bride','tagline','date','time','venue','addr','note','rsvpd'].forEach(function(k){ var x=v(k); if(x) pl[k]=x; });
+    var q='';
+    try{ if(S.dn) q='d='+encodeURIComponent(S.dn)+'&'; }catch(e){}
+    return 'invite.html?'+q+'i='+encodeURIComponent(JSON.stringify(pl));
+  }
   function orderStep(){
     var d=design();
     var priceLine = PRICE.base ? ('<div class="oprice"><b>'+PRICE.base+'</b><small>'+PRICE.currency+' · سعر الباقة الأساسية، والإضافات بتتحسب قبل الدفع</small></div>')
@@ -517,7 +524,7 @@
       +'<label>رقم الواتساب<input id="oph" inputmode="tel" autocomplete="tel" dir="ltr"></label></div>'
       +'<div class="omsg" id="omsg"></div>'
       +'<button type="button" id="osend">اطلب دلوقتي<span>بيوصلنا الطلب في نفس اللحظة</span></button>'
-      +'<a class="obtn" id="osite" href="invite.html">شوف الموقع</a>'
+      +'<a class="obtn" id="osite" href="'+inviteUrl()+'">شوف الموقع</a>'
       +'<button type="button" class="x" data-close="1">لسه هرجع أعدّل</button></div>';
     document.body.appendChild(w);
     w.addEventListener('click',function(e){ if(e.target===w||e.target.dataset.close) w.remove(); });
@@ -547,7 +554,7 @@
           var bx=w.querySelector('.bx');
           bx.innerHTML='<h3>طلبك وصل</h3><p>سجلناه باسم '+esc(nm)+'. كمّل على واتساب عشان نأكد التفاصيل والدفع.</p>'
             +'<a class="obtn pri" href="https://wa.me/201007569287?text='+waText()+'">افتح واتساب وابعت التفاصيل</a>'
-            +'<a class="obtn" href="invite.html">شوف الموقع</a>';
+            +'<a class="obtn" href="'+inviteUrl()+'">شوف الموقع</a>';
         } else { msg.textContent='حصلت مشكلة، جرب تاني'; }
       }).catch(function(){ msg.textContent='حصلت مشكلة، جرب تاني'; });
     });
@@ -558,6 +565,8 @@
   f('pvbtn').addEventListener('click',function(){f('ed').classList.add('pvo')});
   f('pvx').addEventListener('click',function(){f('ed').classList.remove('pvo')});
 
+  var os=document.getElementById('openSite');
+  if(os){ os.addEventListener('click',function(){ try{ os.href=inviteUrl(); }catch(e){} }); }
   var restored=edLoad();
   document.querySelectorAll('#occ button').forEach(function(x){x.classList.toggle('on',x.dataset.o===S.occ)});
   loadPrice();designs();pals();ord();preview();reqs();
