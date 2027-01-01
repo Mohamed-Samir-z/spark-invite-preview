@@ -352,11 +352,28 @@
       fs.hidden=false;
     }
   }
-  var note=t(o.note);
-  if(note){
-    var rs=secByEyebrow('RSVP');
-    var rl=rs?rs.querySelector('.lead'):null;
-    if(rl) rl.textContent=note;
+  var note=t(o.note), rsvpd=t(o.rsvpd);
+  var rs=secByEyebrow('RSVP');
+  if(rs){
+    var rp=rs.querySelector('.rsvp p');
+    var dl2='';
+    if(rsvpd){
+      var rd=rsvpd.split('-');
+      if(rd.length===3) dl2='آخر ميعاد للتأكيد '+Number(rd[2])+' '+M[Number(rd[1])-1];
+    }
+    if(rp){
+      var parts=[];
+      if(note) parts.push(note);
+      if(dl2) parts.push(dl2+'.');
+      if(!parts.length) parts.push('أكد حضورك عشان نحجز مكانك على السفرة.');
+      rp.textContent=parts.join(' ');
+    }
+    if(String(o.rsvp)==='0'){
+      var yn=rs.querySelector('.yn'), sb=rs.querySelector('#send');
+      if(yn) yn.hidden=true;
+      if(sb) sb.hidden=true;
+      if(rp) rp.textContent='التأكيد على الحضور مقفول. لو عندك سؤال كلّم العروسين.';
+    }
   }
 })();
 </script>
