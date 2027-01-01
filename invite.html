@@ -115,6 +115,19 @@
     </div>
   </section>
 
+  <section class="sec" id="dressSec" hidden>
+    <div class="eyebrow">DRESS CODE</div>
+    <h2>اللبس</h2>
+    <p class="lead" id="dressTxt"></p>
+    <p class="muted" id="dressX" style="margin-top:6px"></p>
+  </section>
+
+  <section class="sec" id="faqSec" hidden>
+    <div class="eyebrow">FAQ</div>
+    <h2>أسئلة شائعة</h2>
+    <div id="faqList" style="margin-top:10px"></div>
+  </section>
+
   <section class="sec">
     <div class="eyebrow">RSVP</div>
     <h2>هتيجي معانا؟</h2>
@@ -296,6 +309,54 @@
     document.querySelectorAll('a[href*="calendar.google.com"]').forEach(function(a){
       a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زفاف '+(n1||'')+' و'+(n2||''))+'&dates='+g1+'T170000Z/'+g1+'T210000Z&location='+q;
     });
+  }
+  function secByEyebrow(name){
+    var es=document.querySelectorAll('.eyebrow');
+    for(var i=0;i<es.length;i++){ if(es[i].textContent.trim()===name) return es[i].closest('section'); }
+    return null;
+  }
+  var st=secByEyebrow('OUR STORY');
+  if(st){
+    var ps=[t(o.s1),t(o.s2),t(o.s3)].filter(function(x){return x});
+    if(ps.length){
+      var lead=st.querySelector('.lead');
+      if(lead) lead.innerHTML=ps.map(esc).join('<br><br>');
+      var h=st.querySelector('h2');
+      if(h) h.innerHTML='حكايتنا في <span class="num">'+ps.length+'</span> سطور';
+    }
+  }
+  var pr=secByEyebrow('PROGRAM');
+  if(pr){
+    var rows=pr.querySelectorAll('.prog-row');
+    var times=['٧:٠٠ م','٧:٣٠ م','٨:٣٠ م','٩:٣٠ م'];
+    var names=[t(o.p1),t(o.p2),t(o.p3),t(o.p4)];
+    for(var i=0;i<rows.length&&i<4;i++){
+      if(names[i]) rows[i].innerHTML='<div class="t">'+times[i]+'</div><div><div class="n">'+esc(names[i])+'</div></div>';
+    }
+  }
+  var dress=t(o.dress), dressx=t(o.dressx);
+  if(dress||dressx){
+    var ds=document.getElementById('dressSec');
+    if(ds){
+      var dt1=document.getElementById('dressTxt'), dx=document.getElementById('dressX');
+      if(dt1) dt1.textContent=dress;
+      if(dx){ dx.textContent=dressx; dx.hidden=!dressx; }
+      ds.hidden=false;
+    }
+  }
+  var qa=[[t(o.q1),t(o.a1)],[t(o.q2),t(o.a2)],[t(o.q3),t(o.a3)]].filter(function(x){return x[0]&&x[1]});
+  if(qa.length){
+    var fs=document.getElementById('faqSec'), fl=document.getElementById('faqList');
+    if(fs&&fl){
+      fl.innerHTML=qa.map(function(x){ return '<details style="border-bottom:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;font-size:14px;font-weight:600">'+esc(x[0])+'</summary><p style="font-size:13px;line-height:1.9;color:var(--mu);margin-top:8px">'+esc(x[1])+'</p></details>'; }).join('');
+      fs.hidden=false;
+    }
+  }
+  var note=t(o.note);
+  if(note){
+    var rs=secByEyebrow('RSVP');
+    var rl=rs?rs.querySelector('.lead'):null;
+    if(rl) rl.textContent=note;
   }
 })();
 </script>
