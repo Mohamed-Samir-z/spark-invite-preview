@@ -27,13 +27,17 @@
     <span id="cardqr" style="display:inline-block;width:96px;height:96px;background:#fff;padding:4px;border-radius:6px"></span>
     <div><h3 style="font-size:13px">باركود الكارت</h3><p class="muted" style="font-size:11px;margin-top:3px">الضيف يمسحه فيلاقي كارت الفرح وموقع الفرح.</p></div>
   </div>
-  <div style="text-align:center;margin-top:20px"><a class="btn ghost sm" href="invite.html">ارجع لموقع الفرح</a></div>
+  <div style="text-align:center;margin-top:20px"><a class="btn ghost sm" id="backInv" href="invite.html">ارجع لموقع الفرح</a></div>
 </div>
 <script src="qrlib.js"></script>
 <script src="app.js"></script>
 <script>
 (function(){
   var o=null; try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+  try{
+    var ip=new URLSearchParams(location.search).get('i');
+    if(ip){ var u=JSON.parse(ip); if(u&&u.groom&&u.bride) o=Object.assign({}, o||{}, u); }
+  }catch(e){}
   var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var DY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   function t(x){return String(x==null?'':x).trim()}
@@ -74,6 +78,16 @@
       var img=box.querySelector('img'); if(img){ img.style.width='96px'; img.style.height='96px'; img.alt='باركود '+names; }
     }catch(e){}
   }
+})();
+</script>
+<script>
+(function(){
+  try{
+    var ip=new URLSearchParams(location.search).get('i');
+    if(!ip) return;
+    var a=document.getElementById('backInv');
+    if(a) a.href='invite.html?i='+encodeURIComponent(ip);
+  }catch(e){}
 })();
 </script>
 </body>
