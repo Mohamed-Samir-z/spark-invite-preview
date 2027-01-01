@@ -568,6 +568,10 @@
   var os=document.getElementById('openSite');
   if(os){ os.addEventListener('click',function(){ try{ os.href=inviteUrl(); }catch(e){} }); }
   var restored=edLoad();
+  try{
+    var dp=new URLSearchParams(location.search).get('d');
+    if(dp && DES.filter(function(x){return x[0]===dp}).length) S.dn=dp;
+  }catch(e){}
   document.querySelectorAll('#occ button').forEach(function(x){x.classList.toggle('on',x.dataset.o===S.occ)});
   loadPrice();designs();pals();ord();preview();reqs();
   if(restored){
