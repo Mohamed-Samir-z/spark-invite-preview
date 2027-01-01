@@ -247,6 +247,14 @@ function renderCats(){
 
 function renderDesigns(){
   var el = document.getElementById('dgrid');
+  if (!DES.length){
+    el.innerHTML = '<div style="padding:18px 12px;text-align:center;font-size:13px;line-height:1.9;color:#8a7a66">'
+      + 'التصميمات مش راضية تحمّل دلوقتي. اضغط <b>جرّب تاني</b> تحت، ولو المشكلة كملت كلّمنا على واتساب.</div>'
+      + '<div style="text-align:center;margin-top:8px"><button id="retryDes" style="border:1px solid #b08d4f;background:#fff;color:#8a6a2f;border-radius:999px;padding:8px 18px;font-family:inherit;font-size:13px;cursor:pointer">جرّب تاني</button></div>';
+    var rb = document.getElementById('retryDes');
+    if (rb) rb.onclick = function(){ try{ document.getElementById('pv').src = 'library.html?studio=1&v=' + Date.now(); }catch(e){} };
+    return;
+  }
   var list = DES.filter(function(d){ return S.cat === 'الكل' || d.cat === S.cat; });
   el.innerHTML = list.map(function(d){
     return '<button data-d="' + d.id + '" class="' + (d.id === S.design ? 'on' : '') + '">' + d.nm +
@@ -414,6 +422,8 @@ document.getElementById('pv').addEventListener('load', function(){
   }
   applyColors();
 });
+
+setTimeout(function(){ if(!DES.length){ try{ renderDesigns(); }catch(e){} } }, 6000);
 
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var saveBtn = document.getElementById('save');
