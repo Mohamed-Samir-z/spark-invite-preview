@@ -414,7 +414,10 @@ document.getElementById('pv').addEventListener('load', function(){
     DES = w.DES;
     try{
       var want=new URLSearchParams(location.search).get('d');
-      if(want && DES.filter(function(x){return x.id===want}).length) S.design=want;
+      if(want && DES.filter(function(x){return x.id===want}).length){
+        S.design=want;
+        try{ document.getElementById('pv').src='library.html?d='+encodeURIComponent(want)+'&studio=1&v='+Date.now(); }catch(e){}
+      }
     }catch(e){}
     var seen = {}, cats = [];
     DES.forEach(function(d){ if (!seen[d.cat]){ seen[d.cat] = 1; cats.push(d.cat); } });
