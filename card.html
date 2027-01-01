@@ -15,34 +15,66 @@
     <div class="role">العريس · 19 مارس 2027</div>
   </div>
 
-  <div class="line"><div class="ic">✆</div><div><b dir="ltr" style="display:block;text-align:end">010 0000 0000</b><small>موبايل</small></div></div>
-  <div class="line"><div class="ic">✉</div><div><b dir="ltr" style="display:block;text-align:end">walid@example.com</b><small>إيميل</small></div></div>
-  <div class="line"><div class="ic">⌖</div><div><b>قصر المنى، المعادي</b><small>مكان الفرح</small></div></div>
-  <div class="line"><div class="ic">◈</div><div><b dir="ltr" style="display:block;text-align:end">sparkinvite.com/walid-mariam</b><small>موقع الفرح</small></div></div>
+  <div class="line" id="lnPlace"><div class="ic">⌖</div><div><b id="placeTxt">مكان الفرح</b><small>مكان الفرح</small></div></div>
+  <div class="line" id="lnLink"><div class="ic">◈</div><div><b dir="ltr" style="display:block;text-align:end" id="linkTxt">sparkinvite.com</b><small>موقع الفرح</small></div></div>
 
   <div class="acts">
     <button class="btn sm" id="save" type="button" style="flex:1">احفظ الكارت</button>
-    <a class="btn ghost sm" href="https://wa.me/201000000000" target="_blank" rel="noopener" style="flex:1">واتساب</a>
+    <a class="btn ghost sm" id="share" href="#" target="_blank" rel="noopener" style="flex:1">ابعته لضيف</a>
   </div>
 
   <div class="qrbox" style="margin-top:16px">
-    <img src="qr.png" alt="باركود الكارت">
-    <div><h3 style="font-size:13px">باركود الكارت</h3><p class="muted" style="font-size:11px;margin-top:3px">الضيف يمسحه فيلاقي الكارت وموقع الفرح.</p></div>
+    <span id="cardqr" style="display:inline-block;width:96px;height:96px;background:#fff;padding:4px;border-radius:6px"></span>
+    <div><h3 style="font-size:13px">باركود الكارت</h3><p class="muted" style="font-size:11px;margin-top:3px">الضيف يمسحه فيلاقي كارت الفرح وموقع الفرح.</p></div>
   </div>
   <div style="text-align:center;margin-top:20px"><a class="btn ghost sm" href="invite.html">ارجع لموقع الفرح</a></div>
 </div>
+<script src="qrlib.js"></script>
 <script src="app.js"></script>
 <script>
-document.getElementById('save').addEventListener('click',function(){
-  var v=['BEGIN:VCARD','VERSION:3.0','FN:وليد عبد الرحمن','TEL;TYPE=CELL:+201000000000',
-         'EMAIL:walid@example.com','URL:https://sparkinvite.com/walid-mariam','END:VCARD'].join('\n');
-  try{
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));
-    a.download='walid.vcf'; a.click();
-    SparkToast('الكارت اتحفظ');
-  }catch(e){ SparkToast('الحفظ مش متاح في المعاينة'); }
-});
+(function(){
+  var o=null; try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+  var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var DY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  function t(x){return String(x==null?'':x).trim()}
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var n1=t(o&&o.groom), n2=t(o&&o.bride);
+  var names=(n1&&n2)? (n1+' و '+n2) : 'وليد و مريم';
+  var dd=t(o&&o.date).split('-'), dt=null;
+  if(dd.length===3) dt=new Date(Number(dd[0]),Number(dd[1])-1,Number(dd[2]));
+  var human=dt? (DY[dt.getDay()]+' '+dt.getDate()+' '+M[dt.getMonth()]+' '+dt.getFullYear()) : '';
+  var venue=t(o&&o.venue), addr=t(o&&o.addr), slug=t(o&&o.slug)||'walid-mariam';
+  var url='https://sparkinvite.com/'+slug;
+  document.title='كارت '+names+' · Spark Invite';
+  var h=document.querySelector('.pcard h1'); if(h) h.textContent=names;
+  var role=document.querySelector('.pcard .role');
+  if(role) role.textContent='موقع الفرح'+(human?' · '+human:'');
+  var av=document.querySelector('.pcard .av img'); if(av) av.alt=names;
+  var pt=document.getElementById('placeTxt');
+  if(pt){ if(venue||addr) pt.textContent=[venue,addr].filter(function(x){return x}).join('، '); else document.getElementById('lnPlace').hidden=true; }
+  var lt=document.getElementById('linkTxt'); if(lt) lt.textContent='sparkinvite.com/'+slug;
+  var sh=document.getElementById('share');
+  if(sh) sh.href='https://wa.me/?text='+encodeURIComponent(names+' · موقع الفرح\n'+url);
+  document.getElementById('save').addEventListener('click',function(){
+    var v=['BEGIN:VCARD','VERSION:3.0','FN:'+names,'N:'+names+';;;;','URL:'+url,
+           (venue?('ADR;TYPE=WORK:;;'+venue+(addr?'، '+addr:'')+';;;;'):''),'NOTE:موقع الفرح','END:VCARD']
+      .filter(function(x){return x}).join('\n');
+    try{
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));
+      a.download=slug+'.vcf'; a.click();
+      SparkToast('الكارت اتحفظ');
+    }catch(e){ SparkToast('الحفظ مش متاح في المعاينة'); }
+  });
+  var box=document.getElementById('cardqr');
+  if(box&&window.qrcode){
+    try{
+      var q=qrcode(0,'M'); q.addData(url); q.make();
+      box.innerHTML=q.createImgTag(4,0);
+      var img=box.querySelector('img'); if(img){ img.style.width='96px'; img.style.height='96px'; img.alt='باركود '+names; }
+    }catch(e){}
+  }
+})();
 </script>
 </body>
 </html>
