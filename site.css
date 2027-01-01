@@ -149,7 +149,7 @@ body{padding-bottom:52px}
 .cd span{font-size:9.5px;color:var(--mu)}
 .prog-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .prog-row:last-child{border-bottom:0}
-.prog-row .t{font-family:'Manrope',sans-serif;font-size:11px;color:var(--ac);min-width:56px}
+.prog-row .t{font-family:'Manrope',sans-serif;font-size:11px;color:var(--ac-text,var(--ac));min-width:56px}
 .prog-row .n{font-size:14px}
 .prog-row .s{font-size:11px;color:var(--mu);margin-top:2px}
 .rsvp{background:var(--sf2);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:18px}
