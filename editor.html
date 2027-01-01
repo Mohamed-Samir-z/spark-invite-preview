@@ -429,7 +429,7 @@
   function preview(){
     var d=design(), p=S.pal<0?[d[4],d[2],d[3]]:PAL[S.pal], bg=p[1], fg=p[2], acc=p[0];
     var dt=v('date')?v('date').split('-'):['2027','03','19'];
-    var dateTxt=dt.length===3?(months()[Number(dt[1])-1]+' '+dt[0]):'';
+    var dateTxt=dt.length===3?(Number(dt[2])+' '+months()[Number(dt[1])-1]+' '+dt[0]):'';
     var h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
       +'<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">'
       +'<style>*{box-sizing:border-box;margin:0;padding:0}'
