@@ -176,7 +176,7 @@
 <script src="app.js"></script>
 <script>
 (function(){
-  var target=new Date('2027-03-19T20:00:00+02:00').getTime();
+  var target=new Date((function(){try{var o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null');if(o&&o.date) return o.date+'T'+((o.time||'19:00')+':00')+'+02:00';}catch(e){}return '2027-03-19T20:00:00+02:00';})()).getTime();
   function tick(){
     var diff=target-Date.now(); if(diff<0) diff=0;
     var d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1000);
@@ -254,6 +254,49 @@
     document.getElementById('send').style.display='none';
     row.hidden=true;
   });
+})();
+</script>
+<script>
+(function(){
+  var o=null; try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+  if(!o) return;
+  var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var DY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  function t(x){return String(x==null?'':x).trim()}
+  function esc(x){return String(x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  var n1=t(o.groom), n2=t(o.bride), venue=t(o.venue), addr=t(o.addr), tag=t(o.tagline), time=t(o.time);
+  var dd=(t(o.date)||'').split('-'), dt=null;
+  if(dd.length===3) dt=new Date(Number(dd[0]),Number(dd[1])-1,Number(dd[2]));
+  var human=dt? (DY[dt.getDay()]+' '+dt.getDate()+' '+M[dt.getMonth()]+' '+dt.getFullYear()) : '';
+  if(n1&&n2){
+    document.title=n1+' & '+n2+(human?' · '+human:'');
+    var nm=document.querySelector('.inv-cover .names');
+    if(nm) nm.innerHTML=esc(n1)+' <span style="color:var(--ac)">&amp;</span> '+esc(n2);
+    var img=document.querySelector('.inv-cover img'); if(img) img.alt=n1+' و '+n2;
+    var md=document.querySelector('meta[name=description]');
+    if(md) md.setAttribute('content','بنتشرف بحضوركم حفل زفاف '+n1+' و'+n2+(human?'، '+human:'')+(venue?'، '+venue:'')+'.');
+  }
+  var eb=document.querySelector('.inv-cover .eyebrow');
+  if(eb&&human) eb.textContent='WALIMA · '+human;
+  var dl=document.querySelector('.inv-cover .date');
+  if(dl){
+    var l1=tag||'بنتشرف بحضوركم حفل زفافنا';
+    var l2=[human, time? ('· '+time):'', venue? ('· '+venue):''].join(' ').trim();
+    dl.innerHTML=esc(l1)+'<br>'+esc(l2);
+  }
+  var vh=document.querySelector('#venue h3, .venue h3');
+  if(!vh){ var hs=document.querySelectorAll('h3'); for(var i=0;i<hs.length;i++){ if(hs[i].closest('section')&&/المكان|قصر/.test(hs[i].closest('section').textContent.slice(0,40))) {vh=hs[i];break;} } }
+  if(vh&&venue) vh.textContent=venue;
+  var vp=vh&&vh.nextElementSibling;
+  if(vp&&vp.tagName==='P'&&(addr||venue)) vp.innerHTML=esc(addr||venue);
+  var q=encodeURIComponent((venue||'')+(addr?' '+addr:''));
+  document.querySelectorAll('a[href*="maps.google.com"]').forEach(function(a){ if(q) a.href='https://maps.google.com/?q='+q; });
+  if(dt){
+    var g1=dt.toISOString().slice(0,10).replace(/-/g,'');
+    document.querySelectorAll('a[href*="calendar.google.com"]').forEach(function(a){
+      a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زفاف '+(n1||'')+' و'+(n2||''))+'&dates='+g1+'T170000Z/'+g1+'T210000Z&location='+q;
+    });
+  }
 })();
 </script>
 </body>
