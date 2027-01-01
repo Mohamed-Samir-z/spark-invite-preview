@@ -214,13 +214,26 @@ body{padding-bottom:100px}
 <script src="app.js"></script>
 <script>
 (function(){
+  function cdTime(t){
+    t=String(t==null?'':t).trim();
+    var h=19,m=0,mm=t.match(/(\d{1,2})\s*[:.\u066B\u066C]\s*(\d{1,2})/);
+    if(mm){ h=+mm[1]; m=+mm[2]; }
+    else { var n=t.match(/(\d{1,2})/); if(n) h=+n[1]; }
+    if(/(\u0645|PM|pm)/.test(t) && h<12) h+=12;
+    if(/(\u0635|AM|am)/.test(t) && h===12) h=0;
+    if(!(h>=0&&h<24)) h=19;
+    if(!(m>=0&&m<60)) m=0;
+    var p2=function(n){return (n<10?'0':'')+n};
+    return p2(h)+':'+p2(m);
+  }
   var target=new Date((function(){
     var o=null;
     try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
     try{ var ip=new URLSearchParams(location.search).get('i'); if(ip){ var u=JSON.parse(ip); if(u&&u.date) o=Object.assign({}, o||{}, u); } }catch(e){}
-    if(o&&o.date) return o.date+'T'+((o.time||'19:00')+':00')+'+02:00';
+    if(o&&o.date) return o.date+'T'+cdTime(o.time)+':00+02:00';
     return '2027-03-19T20:00:00+02:00';
   })()).getTime();
+  if(isNaN(target)) target=new Date('2027-03-19T20:00:00+02:00').getTime();
   function tick(){
     var diff=target-Date.now(); if(diff<0) diff=0;
     var d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1000);
