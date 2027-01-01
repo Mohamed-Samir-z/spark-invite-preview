@@ -366,7 +366,7 @@ body{padding-bottom:100px}
   }catch(e){}
   if(o&&o.date){
     var pd2=new Date(String(o.date)+'T23:59:59+02:00');
-    if(isNaN(pd2.getTime())||pd2.getTime()<Date.now()) o.date='';
+    if(isNaN(pd2.getTime())||pd2.getTime()<Date.now()) o=null;
   }
   if(!o) return;
   var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
