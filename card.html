@@ -47,8 +47,15 @@
   var dd=t(o&&o.date).split('-'), dt=null;
   if(dd.length===3) dt=new Date(Number(dd[0]),Number(dd[1])-1,Number(dd[2]));
   var human=dt? (DY[dt.getDay()]+' '+dt.getDate()+' '+M[dt.getMonth()]+' '+dt.getFullYear()) : '';
-  var venue=t(o&&o.venue), addr=t(o&&o.addr), slug=t(o&&o.slug)||'walid-mariam';
-  var url='https://sparkinvite.com/'+slug;
+  var venue=t(o&&o.venue), addr=t(o&&o.addr), slug=t(o&&o.slug)||'';
+  var url=(function(){
+    var base=location.href.split('?')[0].replace(/card\.html$/,'invite.html');
+    var pl={};
+    ['groom','bride','tagline','date','time','venue','addr','note','rsvpd'].forEach(function(k){ if(o&&o[k]) pl[k]=o[k]; });
+    if(pl.groom&&pl.bride) return base+'?i='+encodeURIComponent(JSON.stringify(pl));
+    return base;
+  })();
+  var shortUrl=url.replace(/^https?:\/\//,'').replace(/\?.*$/,'');
   document.title='كارت '+names+' · Spark Invite';
   var h=document.querySelector('.pcard h1'); if(h) h.textContent=names;
   var role=document.querySelector('.pcard .role');
@@ -56,7 +63,8 @@
   var av=document.querySelector('.pcard .av img'); if(av) av.alt=names;
   var pt=document.getElementById('placeTxt');
   if(pt){ if(venue||addr) pt.textContent=[venue,addr].filter(function(x){return x}).join('، '); else document.getElementById('lnPlace').hidden=true; }
-  var lt=document.getElementById('linkTxt'); if(lt) lt.textContent='sparkinvite.com/'+slug;
+  var lt=document.getElementById('linkTxt');
+  if(lt){ lt.textContent=shortUrl; lt.style.fontSize='11.5px'; lt.style.wordBreak='break-all'; lt.style.maxWidth='190px'; }
   var sh=document.getElementById('share');
   if(sh) sh.href='https://wa.me/?text='+encodeURIComponent(names+' · موقع الفرح\n'+url);
   document.getElementById('save').addEventListener('click',function(){
@@ -66,7 +74,7 @@
     try{
       var a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));
-      a.download=slug+'.vcf'; a.click();
+      a.download=(slug||'invitation')+'.vcf'; a.click();
       SparkToast('الكارت اتحفظ');
     }catch(e){ SparkToast('الحفظ مش متاح في المعاينة'); }
   });
