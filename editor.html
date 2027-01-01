@@ -280,6 +280,7 @@
   <button class="btn" id="fin2" type="button">خلصنا</button>
 </div>
 
+<script src="designs.js"></script>
 <script>
 (function(){
   var DES=[
@@ -299,6 +300,7 @@
     ['بالونات','bday','#FDF0F3','#33222A','#D2718F','IBM Plex Sans Arabic','rule','side'],
     ['كتب كتاب','katb','#101A14','#E8F1E9','#8FAE8C','Aref Ruqaa','arch','frame']
   ];
+  if(window.SPARK_DESIGNS && window.SPARK_DESIGNS.length) DES=window.SPARK_DESIGNS;
   var PAL=[['#E2542C','#FBF6EC','#2A2118'],['#B08A4F','#FAF4E6','#2A2118'],['#6F8A5C','#F0F4EA','#22301F'],
            ['#A85F76','#FBEDF0','#33202A'],['#5B87AB','#EDF3F8','#1D2C3A'],['#B8574A','#140D0C','#F6E9E5']];
   var S={occ:'all',pal:-1,dn:'العمر كله',order:['cover','story','program','venue','dress','faq','rsvp']};
