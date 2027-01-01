@@ -160,7 +160,10 @@
   .modal .oprice b{font-size:20px}
   .modal .oprice small{font-size:11px;color:var(--mu)}
   .modal .omsg{font-size:11.5px;color:#B23F1C;min-height:16px;margin-top:6px}
-  .modal a.obtn{display:block;text-align:center;text-decoration:none;background:var(--ac);color:var(--ac-ink);border-radius:999px;padding:11px;font-size:13.5px;margin-top:8px}
+  .modal a.obtn{display:block;text-align:center;text-decoration:none;background:none;color:var(--ac);border:1px solid var(--line2);border-radius:999px;padding:11px;font-size:13.5px;margin-top:8px}
+  .modal a.obtn.pri{background:var(--ac);color:var(--ac-ink);border-color:transparent}
+  .modal #osend{background:var(--ac);color:var(--ac-ink);justify-content:center;border-radius:999px;padding:11px;margin-top:8px}
+  .modal #osend span{color:var(--ac-ink);opacity:.72;font-size:11px;margin-inline-start:8px}
 </style>
 </head>
 <body>
@@ -510,8 +513,8 @@
         if(j&&j.ok){
           var bx=w.querySelector('.bx');
           bx.innerHTML='<h3>طلبك وصل</h3><p>سجلناه باسم '+esc(nm)+'. كمّل على واتساب عشان نأكد التفاصيل والدفع.</p>'
-            +'<a class="obtn" href="https://wa.me/201007569287?text='+waText()+'">افتح واتساب وابعت التفاصيل</a>'
-            +'<a class="obtn" style="background:none;color:var(--ac);border:1px solid var(--line2)" href="invite.html">شوف الموقع</a>';
+            +'<a class="obtn pri" href="https://wa.me/201007569287?text='+waText()+'">افتح واتساب وابعت التفاصيل</a>'
+            +'<a class="obtn" href="invite.html">شوف الموقع</a>';
         } else { msg.textContent='حصلت مشكلة، جرب تاني'; }
       }).catch(function(){ msg.textContent='حصلت مشكلة، جرب تاني'; });
     });
