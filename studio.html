@@ -445,7 +445,7 @@ if (!reduce){
   if(te) te.addEventListener('click', function(){
     try{
       var dd=DES.filter(function(x){return x.id===S.design})[0];
-      te.href='editor.html'+(dd&&dd.nm? '?d='+encodeURIComponent(dd.nm) : '');
+      te.href='editor.html'+(dd&&dd.nm? '?d='+encodeURIComponent(dd.nm)+'&p='+encodeURIComponent(dd.price||'') : '');
     }catch(e){}
   });
 })();
