@@ -515,7 +515,8 @@
   function orderStep(){
     var d=design();
     var shown = window.__designPrice || PRICE.base;
-    var priceLine = shown ? ('<div class="oprice"><b>'+shown+'</b><small>'+PRICE.currency+' · سعر الباقة الأساسية، والإضافات بتتحسب قبل الدفع</small></div>')
+    var priceLabel = window.__designPrice ? 'سعر التصميم اللي اخترته، والإضافات بتتحسب قبل الدفع' : 'سعر الباقة الأساسية، والإضافات بتتحسب قبل الدفع';
+    var priceLine = shown ? ('<div class="oprice"><b>'+shown+'</b><small>'+PRICE.currency+' · '+priceLabel+'</small></div>')
       : '<div class="oprice"><small>السعر بيظهر بعد ما نتأكد من الإعدادات</small></div>';
     var w=document.createElement('div'); w.className='modal';
     w.innerHTML='<div class="bx"><h3>موقعكم جاهز</h3>'
