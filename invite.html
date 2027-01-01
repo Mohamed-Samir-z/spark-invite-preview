@@ -377,5 +377,13 @@
   }
 })();
 </script>
+
+<script>
+(function(){
+  function fix(){ document.querySelectorAll('img:not([alt])').forEach(function(i){ i.setAttribute('alt','صورة من الفرح'); }); }
+  fix();
+  try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
 </body>
 </html>
