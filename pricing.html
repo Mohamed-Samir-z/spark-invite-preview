@@ -223,6 +223,16 @@
     var total=base+extra+adds;
     out.textContent=Math.round(total);
   }
+  window.__calcSetBase=function(t){
+    if(!t||!t.length) return;
+    var opts=pkg.options;
+    for(var i=0;i<Math.min(3,opts.length);i++){
+      if(typeof t[i]!=='number') continue;
+      opts[i].value=String(t[i]);
+      opts[i].textContent=opts[i].textContent.replace(/\d+\s*$/, String(t[i]));
+    }
+    calc();
+  };
   [pkg,guests].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
   document.querySelectorAll('[data-add]').forEach(function(c){ c.addEventListener('change',calc); });
   calc();
@@ -242,6 +252,7 @@
       if(net<v){ nums[i].innerHTML='<span style="text-decoration:line-through;color:var(--mu);font-size:13px;font-weight:400;margin-inline-end:6px">'+v+'</span>'+net; }
       else { nums[i].textContent=v; }
     }});
+    try{ if(window.__calcSetBase && S.tiers) window.__calcSetBase(S.tiers); }catch(e){}
     if(S.hidePrices){
       document.querySelectorAll('.price').forEach(function(el){ el.innerHTML='<b class="num">كلّمنا</b> <span>على واتساب</span>' });
       document.querySelectorAll('a[href*="start"],button').forEach(function(b){ if(/ابدأ|اطلب|اشتري/.test(b.textContent)) { b.textContent='كلّمنا على واتساب'; b.setAttribute('href','https://wa.me/201007569287?text='+encodeURIComponent('عايز أعرف سعر دعوة فرح')); } });
