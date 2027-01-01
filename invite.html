@@ -176,6 +176,10 @@
     <div style="margin-top:14px"><a class="btn ghost" href="card.html" style="width:100%">شوف الكارت الشخصي</a></div>
   </section>
 
+  <div style="text-align:center;padding:24px 0 6px">
+    <button id="shareInv" type="button" style="background:var(--ac);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-family:inherit;font-size:13px;cursor:pointer">شارك الدعوة</button>
+    <div id="shareMsg" style="font-size:11.5px;color:var(--mu);margin-top:8px;min-height:14px"></div>
+  </div>
   <footer class="ft"><div class="brand"><i></i>SPARK <small>INVITE</small></div><div>موقع الفرح من سبارك إنفايت</div></footer>
 </div>
 
@@ -383,6 +387,25 @@
   function fix(){ document.querySelectorAll('img:not([alt])').forEach(function(i){ i.setAttribute('alt','صورة من الفرح'); }); }
   fix();
   try{ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById('shareInv'); if(!b) return;
+  var msg=document.getElementById('shareMsg');
+  b.addEventListener('click',function(){
+    var o=null; try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+    var n1=(o&&o.groom)||'وليد', n2=(o&&o.bride)||'مريم';
+    var url=location.href.split('?')[0];
+    var text='موقع فرح '+n1+' و'+n2;
+    if(navigator.share){
+      navigator.share({title:text,text:text,url:url}).catch(function(){});
+    } else {
+      window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank');
+    }
+    if(msg) msg.textContent='بيتبعت من التطبيق اللي تختاره';
+  });
 })();
 </script>
 </body>
