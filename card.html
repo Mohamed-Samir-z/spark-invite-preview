@@ -43,7 +43,20 @@
   function t(x){return String(x==null?'':x).trim()}
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var n1=t(o&&o.groom), n2=t(o&&o.bride);
-  var names=(n1&&n2)? (n1+' و '+n2) : 'وليد و مريم';
+  if(!(n1&&n2)){
+    var pc=document.querySelector('.pcard');
+    if(pc){
+      pc.innerHTML='<div style="text-align:center;padding:34px 18px">'
+        +'<div style="font-size:30px;opacity:.35;margin-bottom:10px">⌘</div>'
+        +'<h1 style="font-size:19px;margin:0 0 8px">الكارت بيظهر من لينك الدعوة</h1>'
+        +'<p class="muted" style="font-size:13px;line-height:1.9;margin:0 0 18px">افتح لينك الدعوة اللي وصلك، ومن هناك دوس «شوف الكارت الشخصي»، والكارت هيطلع باسمين العروسين ومكان الفرح.</p>'
+        +'<a class="btn sm" href="invite.html" style="display:inline-block">افتح الدعوة</a>'
+        +'</div>';
+    }
+    document.title='كارت الفرح · Spark Invite';
+    return;
+  }
+  var names=n1+' و '+n2;
   var dd=t(o&&o.date).split('-'), dt=null;
   if(dd.length===3) dt=new Date(Number(dd[0]),Number(dd[1])-1,Number(dd[2]));
   var human=dt? (DY[dt.getDay()]+' '+dt.getDate()+' '+M[dt.getMonth()]+' '+dt.getFullYear()) : '';
