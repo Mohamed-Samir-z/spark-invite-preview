@@ -514,7 +514,8 @@
   }
   function orderStep(){
     var d=design();
-    var priceLine = PRICE.base ? ('<div class="oprice"><b>'+PRICE.base+'</b><small>'+PRICE.currency+' · سعر الباقة الأساسية، والإضافات بتتحسب قبل الدفع</small></div>')
+    var shown = window.__designPrice || PRICE.base;
+    var priceLine = shown ? ('<div class="oprice"><b>'+shown+'</b><small>'+PRICE.currency+' · سعر الباقة الأساسية، والإضافات بتتحسب قبل الدفع</small></div>')
       : '<div class="oprice"><small>السعر بيظهر بعد ما نتأكد من الإعدادات</small></div>';
     var w=document.createElement('div'); w.className='modal';
     w.innerHTML='<div class="bx"><h3>موقعكم جاهز</h3>'
@@ -534,7 +535,7 @@
       var msg=document.getElementById('omsg');
       if(!nm){ msg.textContent='اكتب اسمك الأول'; return; }
       if(ph.replace(/\D/g,'').length<8){ msg.textContent='رقم الواتساب ناقص'; return; }
-      if(!PRICE.base){
+      if(!(window.__designPrice || PRICE.base)){
         msg.textContent='بنجيب السعر…';
         document.getElementById('osend').disabled=true;
         loadPrice().then(function(){
@@ -548,7 +549,7 @@
       var extras=['الموقع: '+v('slug'),'التاريخ: '+v('date')+' · '+v('time'),'المكان: '+v('venue'),'الدعوة: '+(v('tagline')||'')];
       fetch(API+'/api/order',{method:'POST',headers:{'content-type':'application/json'},
         body:JSON.stringify({customer:nm,phone:ph,designId:d[0],designName:d[0],extras:extras,
-          total:PRICE.base||0,custom:{editor:true,slug:v('slug'),date:v('date'),time:v('time'),venue:v('venue')}})
+          total:(window.__designPrice||PRICE.base||0),custom:{editor:true,slug:v('slug'),date:v('date'),time:v('time'),venue:v('venue')}})
       }).then(function(r){return r.json()}).then(function(j){
         if(j&&j.ok){
           var bx=w.querySelector('.bx');
@@ -571,6 +572,8 @@
   try{
     var dp=new URLSearchParams(location.search).get('d');
     if(dp && DES.filter(function(x){return x[0]===dp}).length) S.dn=dp;
+    var pp=new URLSearchParams(location.search).get('p');
+    if(pp && Number(pp)>0) window.__designPrice=Number(pp);
   }catch(e){}
   document.querySelectorAll('#occ button').forEach(function(x){x.classList.toggle('on',x.dataset.o===S.occ)});
   loadPrice();designs();pals();ord();preview();reqs();
