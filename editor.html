@@ -300,6 +300,26 @@
   var PAL=[['#E2542C','#FBF6EC','#2A2118'],['#B08A4F','#FAF4E6','#2A2118'],['#6F8A5C','#F0F4EA','#22301F'],
            ['#A85F76','#FBEDF0','#33202A'],['#5B87AB','#EDF3F8','#1D2C3A'],['#B8574A','#140D0C','#F6E9E5']];
   var S={occ:'all',pal:-1,dn:'العمر كله',order:['cover','story','program','venue','dress','faq','rsvp']};
+  var EDK='spark.editor.v1';
+  function edSave(){
+    try{
+      var o={_s:{occ:S.occ,pal:S.pal,dn:S.dn,order:S.order}};
+      IDS.forEach(function(id){var el=f(id); if(el) o[id]=el.value;});
+      localStorage.setItem(EDK,JSON.stringify(o));
+    }catch(e){}
+  }
+  function edLoad(){
+    try{
+      var o=JSON.parse(localStorage.getItem(EDK)||'null'); if(!o) return false;
+      IDS.forEach(function(id){var el=f(id); if(el && typeof o[id]==='string') el.value=o[id];});
+      var st=o._s||{};
+      if(st.occ) S.occ=st.occ;
+      if(st.pal!==undefined && st.pal!==null) S.pal=Number(st.pal);
+      if(st.dn) S.dn=st.dn;
+      if(st.order && st.order.length===S.order.length) S.order=st.order;
+      return true;
+    }catch(e){ return false; }
+  }
   var LBL={cover:'الغلاف',story:'حكايتكم',program:'البرنامج',venue:'المكان',dress:'دريس كود',faq:'أسئلة شائعة',rsvp:'تأكيد الحضور'};
   var f=function(id){return document.getElementById(id)};
   var v=function(id){return (f(id)||{}).value||''};
@@ -453,12 +473,13 @@
     if(b.dataset.d){pals();}
     if(b.dataset.up){var i=Number(b.dataset.up);if(i>0){var t=S.order[i-1];S.order[i-1]=S.order[i];S.order[i]=t;ord();preview();}}
     if(b.dataset.dn){var j=Number(b.dataset.dn);if(j<S.order.length-1){var u=S.order[j+1];S.order[j+1]=S.order[j];S.order[j]=u;ord();preview();}}
+    if(b.dataset.o||b.dataset.d||b.dataset.p!==undefined||b.dataset.up||b.dataset.dn) edSave();
   });
   var IDS=['groom','bride','tagline','date','time','venue','addr','s1','s2','s3','p1','p2','p3','p4','dress','dressx','note','q1','a1','q2','a2','q3','a3','rsvp','rsvpd','slug'];
   IDS.forEach(function(id){
     var el=f(id); if(!el) return;
-    el.addEventListener('input',function(){preview();reqs();if(id==='groom'||id==='bride'||id==='date')designs();});
-    el.addEventListener('change',function(){preview();reqs();if(id==='groom'||id==='bride'||id==='date')designs();});
+    el.addEventListener('input',function(){preview();reqs();edSave();if(id==='groom'||id==='bride'||id==='date')designs();});
+    el.addEventListener('change',function(){preview();reqs();edSave();if(id==='groom'||id==='bride'||id==='date')designs();});
   });
   function finish(){
     var m=missing();
@@ -525,7 +546,12 @@
   f('pvbtn').addEventListener('click',function(){f('ed').classList.add('pvo')});
   f('pvx').addEventListener('click',function(){f('ed').classList.remove('pvo')});
 
+  var restored=edLoad();
+  document.querySelectorAll('#occ button').forEach(function(x){x.classList.toggle('on',x.dataset.o===S.occ)});
   loadPrice();designs();pals();ord();preview();reqs();
+  if(restored){
+    var t=document.querySelector('.tb .save'); if(t) t.innerHTML='<b></b> رجعنا اللي كتبتوه قبل كده';
+  }
   var dc=document.getElementById('dcount'); if(dc) dc.textContent=DES.length+' تصميم جاهز هنا';
 })();
 </script>
