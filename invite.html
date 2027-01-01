@@ -228,12 +228,19 @@ body{padding-bottom:100px}
     var p2=function(n){return (n<10?'0':'')+n};
     return p2(h)+':'+p2(m);
   }
+  function dropStale(o){
+    if(!o||!o.date) return o;
+    var pd=new Date(String(o.date)+'T23:59:59+02:00');
+    if(isNaN(pd.getTime())||pd.getTime()<Date.now()) o.date='';
+    return o;
+  }
   var target=new Date((function(){
-    var o=null;
+    var o=null, ipDate=false;
     try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
-    try{ var ip=new URLSearchParams(location.search).get('i'); if(ip){ var u=JSON.parse(ip); if(u&&u.date) o=Object.assign({}, o||{}, u); } }catch(e){}
+    try{ var ip=new URLSearchParams(location.search).get('i'); if(ip){ var u=JSON.parse(ip); if(u&&u.date){ o=Object.assign({}, o||{}, u); ipDate=true; } } }catch(e){}
+    if(!ipDate) o=dropStale(o);
     if(o&&o.date) return o.date+'T'+cdTime(o.time)+':00+02:00';
-    return '2027-03-19T20:00:00+02:00';
+    return '2027-04-12T20:00:00+02:00';
   })()).getTime();
   if(isNaN(target)) target=new Date('2027-03-19T20:00:00+02:00').getTime();
   function tick(){
@@ -357,6 +364,10 @@ body{padding-bottom:100px}
     var ip=new URLSearchParams(location.search).get('i');
     if(ip){ var u=JSON.parse(ip); if(u&&u.groom&&u.bride) o=Object.assign({}, o||{}, u); }
   }catch(e){}
+  if(o&&o.date){
+    var pd2=new Date(String(o.date)+'T23:59:59+02:00');
+    if(isNaN(pd2.getTime())||pd2.getTime()<Date.now()) o.date='';
+  }
   if(!o) return;
   var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var DY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
