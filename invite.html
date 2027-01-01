@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="site.css">
 <style>
   .inv-cover .date{color:color-mix(in srgb,var(--tx) 84%,transparent)!important}
-  .inv-cover .eyebrow{color:var(--ac)!important}
+  .inv-cover .eyebrow{color:var(--ac-text,var(--ac))!important}
 </style>
 <script>
 (function(){
@@ -44,6 +44,20 @@
   R.setProperty('--bg',bg);
   R.setProperty('--tx',tx);
   R.setProperty('--ac',ac);
+  /* نسخة أغمق من لون التصميم للنصوص الصغيرة على الخلفية الفاتحة، لحد ما توصل 4.5:1 */
+  (function(){
+    function hex2rgb(h){h=h.replace('#','');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+    function lin(c){c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
+    function lum(rgb){return 0.2126*lin(rgb[0])+0.7152*lin(rgb[1])+0.0722*lin(rgb[2])}
+    function cr(a,b){var l1=lum(a),l2=lum(b);if(l1<l2){var t=l1;l1=l2;l2=t}return (l1+0.05)/(l2+0.05)}
+    var bgRgb=hex2rgb(bg), acRgb=hex2rgb(ac), cur=acRgb.slice(), k=0;
+    while(cr(cur,bgRgb)<4.5 && k<10){
+      cur=cur.map(function(v){return Math.round(v*0.85)});
+      k++;
+    }
+    var hx='#'+cur.map(function(v){v=Math.max(0,Math.min(255,v));return ('0'+v.toString(16)).slice(-2)}).join('');
+    R.setProperty('--ac-text', hx);
+  })();
   R.setProperty('--ac-ink',dark?'#0d0d0d':'#ffffff');
   R.setProperty('--sf',dark?mixTo(bg,'#ffffff',0.09):'#ffffff');
   R.setProperty('--sf2',dark?mixTo(bg,'#ffffff',0.15):mixTo(bg,'#000000',0.05));
