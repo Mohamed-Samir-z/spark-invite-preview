@@ -412,6 +412,10 @@ document.getElementById('pv').addEventListener('load', function(){
   var w = this.contentWindow;
   if (!DES.length && w && w.DES){
     DES = w.DES;
+    try{
+      var want=new URLSearchParams(location.search).get('d');
+      if(want && DES.filter(function(x){return x.id===want}).length) S.design=want;
+    }catch(e){}
     var seen = {}, cats = [];
     DES.forEach(function(d){ if (!seen[d.cat]){ seen[d.cat] = 1; cats.push(d.cat); } });
     CATS = cats;
