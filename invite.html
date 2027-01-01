@@ -413,9 +413,17 @@ body{padding-bottom:100px}
   var q=encodeURIComponent((venue||'')+(addr?' '+addr:''));
   document.querySelectorAll('a[href*="maps.google.com"]').forEach(function(a){ if(q) a.href='https://maps.google.com/?q='+q; });
   if(dt){
-    var g1=dt.toISOString().slice(0,10).replace(/-/g,'');
+    var ct=time||'20:00';
+    var chm=ct.match(/(\d{1,2})\s*[:.\u066B]\s*(\d{1,2})/);
+    var chh=chm?+chm[1]:20, cmm=chm?+chm[2]:0;
+    if(/(\u0645|PM|pm)/.test(ct) && chh<12) chh+=12;
+    if(/(\u0635|AM|am)/.test(ct) && chh===12) chh=0;
+    var pzz=function(n){return (n<10?'0':'')+n};
+    var s2=new Date(Date.UTC(+dd[0], +dd[1]-1, +dd[2], chh-2, cmm));
+    var e2=new Date(s2.getTime()+4*3600*1000);
+    var f2=function(x){return pzz(x.getUTCFullYear())+pzz(x.getUTCMonth()+1)+pzz(x.getUTCDate())+'T'+pzz(x.getUTCHours())+pzz(x.getUTCMinutes())+'00Z'};
     document.querySelectorAll('a[href*="calendar.google.com"]').forEach(function(a){
-      a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زفاف '+(n1||'')+' و'+(n2||''))+'&dates='+g1+'T170000Z/'+g1+'T210000Z&location='+q;
+      a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زفاف '+(n1||'')+' و'+(n2||''))+'&dates='+f2(s2)+'/'+f2(e2)+'&location='+q+'&details='+encodeURIComponent(tag||'');
     });
   }
   function secByEyebrow(name){
