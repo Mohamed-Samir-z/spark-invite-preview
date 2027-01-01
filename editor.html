@@ -319,6 +319,11 @@
       if(st.pal!==undefined && st.pal!==null) S.pal=Number(st.pal);
       if(st.dn) S.dn=st.dn;
       if(st.order && st.order.length===S.order.length) S.order=st.order;
+      var dEl=f('date');
+      if(dEl && dEl.value){
+        var pd=new Date(dEl.value+'T23:59:59');
+        if(!isNaN(pd.getTime()) && pd.getTime()<Date.now()){ dEl.value='2027-04-12'; edSave(); }
+      }
       return true;
     }catch(e){ return false; }
   }
