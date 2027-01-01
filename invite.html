@@ -173,7 +173,7 @@
         <p class="muted" style="font-size:11.5px;margin-top:4px">نفس الدعوة بتفتح من الكارت المطبوع، ومعاها الخريطة والتقويم.</p>
       </div>
     </div>
-    <div style="margin-top:14px"><a class="btn ghost" href="card.html" style="width:100%">شوف الكارت الشخصي</a></div>
+    <div style="margin-top:14px"><a class="btn ghost" id="cardLink" href="card.html" style="width:100%">شوف الكارت الشخصي</a></div>
   </section>
 
   <div style="text-align:center;padding:24px 0 6px">
@@ -193,7 +193,13 @@
 <script src="app.js"></script>
 <script>
 (function(){
-  var target=new Date((function(){try{var o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null');if(o&&o.date) return o.date+'T'+((o.time||'19:00')+':00')+'+02:00';}catch(e){}return '2027-03-19T20:00:00+02:00';})()).getTime();
+  var target=new Date((function(){
+    var o=null;
+    try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+    try{ var ip=new URLSearchParams(location.search).get('i'); if(ip){ var u=JSON.parse(ip); if(u&&u.date) o=Object.assign({}, o||{}, u); } }catch(e){}
+    if(o&&o.date) return o.date+'T'+((o.time||'19:00')+':00')+'+02:00';
+    return '2027-03-19T20:00:00+02:00';
+  })()).getTime();
   function tick(){
     var diff=target-Date.now(); if(diff<0) diff=0;
     var d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1000);
@@ -398,6 +404,17 @@
 (function(){
   var b=document.getElementById('shareInv'); if(!b) return;
   var msg=document.getElementById('shareMsg');
+  try{
+    var ip0=new URLSearchParams(location.search).get('i');
+    var o0=null; try{ o0=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
+    if(ip0) o0=Object.assign({}, o0||{}, JSON.parse(ip0));
+    var pl0={};
+    ['groom','bride','tagline','date','time','venue','addr','note','rsvpd'].forEach(function(k){ if(o0&&o0[k]) pl0[k]=o0[k]; });
+    if(pl0.groom&&pl0.bride){
+      var cl=document.getElementById('cardLink');
+      if(cl) cl.href='card.html?i='+encodeURIComponent(JSON.stringify(pl0));
+    }
+  }catch(e){}
   b.addEventListener('click',function(){
     var o=null; try{ o=JSON.parse(localStorage.getItem('spark.editor.v1')||'null'); }catch(e){}
     var n1=(o&&o.groom)||'وليد', n2=(o&&o.bride)||'مريم';
