@@ -153,6 +153,14 @@
       font-size:13px;margin-top:8px}
   .modal button span{color:var(--ac);font-size:12px}
   .modal button.x{justify-content:center;color:var(--mu);background:none;border:0}
+  .modal .orow{display:flex;gap:8px;margin:10px 0 4px}
+  .modal .orow label{flex:1;font-size:11px;color:var(--mu);display:block}
+  .modal .orow input{width:100%;border:1px solid var(--line2);border-radius:10px;padding:9px 10px;font-size:13px;margin-top:4px}
+  .modal .oprice{display:flex;align-items:baseline;gap:6px;background:var(--ac-soft);border-radius:12px;padding:10px 12px;margin:8px 0}
+  .modal .oprice b{font-size:20px}
+  .modal .oprice small{font-size:11px;color:var(--mu)}
+  .modal .omsg{font-size:11.5px;color:#B23F1C;min-height:16px;margin-top:6px}
+  .modal a.obtn{display:block;text-align:center;text-decoration:none;background:var(--ac);color:var(--ac-ink);border-radius:999px;padding:11px;font-size:13.5px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -182,7 +190,7 @@
         <button class="on" data-o="all">الكل</button><button data-o="wed">فرح</button><button data-o="eng">خطوبة</button><button data-o="katb">كتب كتاب</button><button data-o="bday">عيد ميلاد</button><button data-o="baby">بيبي شاور</button>
       </div>
       <div class="dg" id="designs"></div>
-      <p class="hint">١٥ تصميم، كل واحد بخطه وألوانه. تقدروا تغيّروا الألوان من تحت.</p>
+      <p class="hint"><span id="dcount">تصميمات</span>، كل واحد بخطه وألوانه. تقدروا تغيّروا الألوان من تحت، أو تشوفوا <a href="library.html" style="color:var(--ac)">كل التصميمات في المكتبة</a>.</p>
     </div></details>
 
     <details class="sec"><summary>الألوان<span class="pl">▾</span></summary><div class="body">
@@ -352,6 +360,15 @@
     }
     return h+'</div>';
   }
+  var API='https://spark-invite-preview.mo2868417.workers.dev';
+  var PRICE={base:null,currency:'ج.م'};
+  function loadPrice(){
+    fetch(API+'/api/settings?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      var st=(j&&j.settings)||{};
+      if(typeof st.base==='number') PRICE.base=st.base;
+      if(st.currency) PRICE.currency=st.currency;
+    }).catch(function(){});
+  }
   function designs(){
     var g=f('designs');
     g.innerHTML=DES.filter(function(d){return S.occ==='all'||d[1]===S.occ}).map(function(d){
@@ -442,7 +459,7 @@
   });
   function finish(){
     var m=missing();
-    if(!m.length){location.href='invite.html';return;}
+    if(!m.length){orderStep();return;}
     var d=document.createElement('div'); d.className='modal';
     d.innerHTML='<div class="bx"><h3>فاضل حاجات بسيطة</h3><p>كمّلوا دي وموقعكم يبقى جاهز للنشر.</p>'
       +m.map(function(x){return '<button type="button" data-go="'+x[1]+'">'+x[0]+'<span>كمّل</span></button>'}).join('')
@@ -454,12 +471,59 @@
       if(g){d.remove();var det=f(g.dataset.go);det.open=true;det.scrollIntoView({block:'center',behavior:'smooth'});var inp=det.querySelector('input');if(inp)setTimeout(function(){inp.focus()},300);}
     });
   }
+  function waText(){
+    var d=design();
+    var L=['طلب جديد — Spark','الاسم: '+v('groom')+' و '+v('bride'),'التصميم: '+d[0],
+      'التاريخ: '+v('date')+' · '+v('time'),'المكان: '+v('venue'),
+      'اللينك: '+v('slug')];
+    if(PRICE.base) L.push('السعر الأساسي: '+PRICE.base+' '+PRICE.currency);
+    return encodeURIComponent(L.join('\n'));
+  }
+  function orderStep(){
+    var d=design();
+    var priceLine = PRICE.base ? ('<div class="oprice"><b>'+PRICE.base+'</b><small>'+PRICE.currency+' · سعر الباقة الأساسية، والإضافات بتتحسب قبل الدفع</small></div>')
+      : '<div class="oprice"><small>السعر بيظهر بعد ما نتأكد من الإعدادات</small></div>';
+    var w=document.createElement('div'); w.className='modal';
+    w.innerHTML='<div class="bx"><h3>موقعكم جاهز</h3>'
+      +'<p>'+esc(v('groom'))+' و '+esc(v('bride'))+' · '+esc(d[0])+' · '+esc(v('date'))+'</p>'
+      +priceLine
+      +'<div class="orow"><label>اسمك<input id="onm" autocomplete="name"></label>'
+      +'<label>رقم الواتساب<input id="oph" inputmode="tel" autocomplete="tel" dir="ltr"></label></div>'
+      +'<div class="omsg" id="omsg"></div>'
+      +'<button type="button" id="osend">اطلب دلوقتي<span>بيوصلنا الطلب في نفس اللحظة</span></button>'
+      +'<a class="obtn" id="osite" href="invite.html">شوف الموقع</a>'
+      +'<button type="button" class="x" data-close="1">لسه هرجع أعدّل</button></div>';
+    document.body.appendChild(w);
+    w.addEventListener('click',function(e){ if(e.target===w||e.target.dataset.close) w.remove(); });
+    document.getElementById('osend').addEventListener('click',function(){
+      var nm=(document.getElementById('onm').value||'').trim();
+      var ph=(document.getElementById('oph').value||'').trim();
+      var msg=document.getElementById('omsg');
+      if(!nm){ msg.textContent='اكتب اسمك الأول'; return; }
+      if(ph.replace(/\D/g,'').length<8){ msg.textContent='رقم الواتساب ناقص'; return; }
+      msg.textContent='بيتبعت…';
+      var extras=['الموقع: '+v('slug'),'التاريخ: '+v('date')+' · '+v('time'),'المكان: '+v('venue'),'الدعوة: '+(v('tagline')||'')];
+      fetch(API+'/api/order',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({customer:nm,phone:ph,designId:d[0],designName:d[0],extras:extras,
+          total:PRICE.base||0,custom:{editor:true,slug:v('slug'),date:v('date'),time:v('time'),venue:v('venue')}})
+      }).then(function(r){return r.json()}).then(function(j){
+        if(j&&j.ok){
+          var bx=w.querySelector('.bx');
+          bx.innerHTML='<h3>طلبك وصل</h3><p>سجلناه باسم '+esc(nm)+'. كمّل على واتساب عشان نأكد التفاصيل والدفع.</p>'
+            +'<a class="obtn" href="https://wa.me/201007569287?text='+waText()+'">افتح واتساب وابعت التفاصيل</a>'
+            +'<a class="obtn" style="background:none;color:var(--ac);border:1px solid var(--line2)" href="invite.html">شوف الموقع</a>';
+        } else { msg.textContent='حصلت مشكلة، جرب تاني'; }
+      }).catch(function(){ msg.textContent='حصلت مشكلة، جرب تاني'; });
+    });
+  }
+
   f('fin').addEventListener('click',finish);
   f('fin2').addEventListener('click',finish);
   f('pvbtn').addEventListener('click',function(){f('ed').classList.add('pvo')});
   f('pvx').addEventListener('click',function(){f('ed').classList.remove('pvo')});
 
-  designs();pals();ord();preview();reqs();
+  loadPrice();designs();pals();ord();preview();reqs();
+  var dc=document.getElementById('dcount'); if(dc) dc.textContent=DES.length+' تصميم جاهز هنا';
 })();
 </script>
 </body>
