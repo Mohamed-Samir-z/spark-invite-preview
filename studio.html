@@ -111,7 +111,7 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
 <body>
 
 <div class="top">
-  <a class="brand" href="index.html" style="text-decoration:none;color:inherit"><span class="dot"></span><b>SPARK</b><span>STUDIO</span></a><nav style="display:flex;gap:12px;font-size:12px;margin-inline-start:12px"><a href="library.html" style="color:inherit;opacity:.7;text-decoration:none">المكتبة</a><a href="pricing.html" style="color:inherit;opacity:.7;text-decoration:none">السعر</a><a href="editor.html" style="color:inherit;opacity:.7;text-decoration:none">المحرر</a></nav>
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit"><span class="dot"></span><b>SPARK</b><span>STUDIO</span></a><nav style="display:flex;gap:12px;font-size:12px;margin-inline-start:12px"><a href="library.html" style="color:inherit;opacity:.7;text-decoration:none">المكتبة</a><a href="pricing.html" style="color:inherit;opacity:.7;text-decoration:none">السعر</a><a href="editor.html" id="toEditor" style="color:inherit;opacity:.7;text-decoration:none">المحرر</a></nav>
   <div class="nm">التصميم الحالي: <b id="curName">—</b></div>
   <div class="saved" id="savedTag"></div>
 </div>
@@ -426,6 +426,15 @@ if (!reduce){
   });
   saveBtn.addEventListener('pointerleave', function(){ saveBtn.style.transform = ''; });
 }
+(function(){
+  var te=document.getElementById('toEditor');
+  if(te) te.addEventListener('click', function(){
+    try{
+      var dd=DES.filter(function(x){return x.id===S.design})[0];
+      te.href='editor.html'+(dd&&dd.nm? '?d='+encodeURIComponent(dd.nm) : '');
+    }catch(e){}
+  });
+})();
 saveBtn.onclick = function(){
   var fill = saveBtn.querySelector('.fill'), lbl = saveBtn.querySelector('.lbl');
   var cnEl = document.getElementById('cname'), cpEl = document.getElementById('cphone');
