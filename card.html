@@ -65,7 +65,9 @@
     var base=location.href.split('?')[0].replace(/card\.html$/,'invite.html');
     var pl={};
     ['groom','bride','tagline','date','time','venue','addr','note','rsvpd'].forEach(function(k){ if(o&&o[k]) pl[k]=o[k]; });
-    if(pl.groom&&pl.bride) return base+'?i='+encodeURIComponent(JSON.stringify(pl));
+    var dn='';
+    try{ dn=new URLSearchParams(location.search).get('d')||''; }catch(e){}
+    if(pl.groom&&pl.bride) return base+'?'+(dn?'d='+encodeURIComponent(dn)+'&':'')+'i='+encodeURIComponent(JSON.stringify(pl));
     return base;
   })();
   var shortUrl=url.replace(/^https?:\/\//,'').replace(/\?.*$/,'');
@@ -107,7 +109,8 @@
     var ip=new URLSearchParams(location.search).get('i');
     if(!ip) return;
     var a=document.getElementById('backInv');
-    if(a) a.href='invite.html?i='+encodeURIComponent(ip);
+    var dn2=''; try{ dn2=new URLSearchParams(location.search).get('d')||''; }catch(e){}
+    if(a) a.href='invite.html?'+(dn2?'d='+encodeURIComponent(dn2)+'&':'')+'i='+encodeURIComponent(ip);
   }catch(e){}
 })();
 </script>
