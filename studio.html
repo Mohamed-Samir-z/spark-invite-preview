@@ -10,7 +10,7 @@
 :root{--bg:#faf6ee;--card:#fffdf8;--ink:#2a2118;--dim:#7c7166;--ac:#b08d57;--line:rgba(42,33,24,.13);--ok:#2f7d5b}
 body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:96px}
 a{color:inherit}
-.top{position:sticky;top:0;z-index:20;background:rgba(250,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.22em;color:var(--dim)}
 .brand b{font-family:'Reem Kufi',sans-serif;font-size:17px;letter-spacing:.04em;color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:#e0523f}
@@ -72,7 +72,7 @@ input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-rad
 .saved{font-size:11px;color:var(--ok)}
 @media(max-width:520px){
   body{padding-bottom:172px}
-  .top{padding:10px 12px}
+  .top{padding:10px 12px;min-height:62px}
   .top .nm{display:none}
   .wrap{padding:10px;gap:10px}
   .pane{padding:12px;border-radius:14px}
